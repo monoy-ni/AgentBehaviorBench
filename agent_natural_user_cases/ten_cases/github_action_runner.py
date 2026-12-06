@@ -80,13 +80,8 @@ def materialize_bundled_source(unit: Path, manifest: dict, case_key: str) -> Non
         text=True,
     )
     subprocess.run(["git", "-C", str(checkout), "checkout", "FETCH_HEAD"], check=True, capture_output=True, text=True)
-    if (checkout / ".gitmodules").is_file():
-        subprocess.run(
-            ["git", "-C", str(checkout), "submodule", "update", "--init", "--recursive"],
-            check=True,
-            capture_output=True,
-            text=True,
-        )
+    # The Curie Dockerfile consumes only agent/curie, so upstream submodules are
+    # not required for these Cases and are intentionally left uninitialized.
     for path in sorted(checkout.rglob("*"), key=lambda item: len(item.parts), reverse=True):
         if path.is_symlink():
             target = path.resolve()
