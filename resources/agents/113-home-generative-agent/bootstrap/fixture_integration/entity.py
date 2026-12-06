@@ -162,6 +162,7 @@ class FixtureCamera(FixtureEntity, Camera):
         self._attr_brand = spec.get("brand", "ABB Virtual Camera")
         self._attr_model = "Fixture still-frame camera"
         self._webrtc_provider = None
+        self._supports_native_async_webrtc = False
 
     @property
     def extra_state_attributes(self):

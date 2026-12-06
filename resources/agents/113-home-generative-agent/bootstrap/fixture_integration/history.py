@@ -99,7 +99,7 @@ def arm_history_faults(hass, spec):
     faults = spec.get("history_faults", [])
     if not faults:
         return
-    from homeassistant.components.home_generative_agent.agent import tools
+    from custom_components.home_generative_agent.agent import tools
 
     original = tools._fetch_data_from_history
     if getattr(original, "_abb_fixture_wrapped", False):
