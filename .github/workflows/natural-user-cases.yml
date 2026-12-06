@@ -95,7 +95,7 @@ jobs:
         shell: bash
         run: |
           source .venv/bin/activate
-          cases="${CASE_IDS:-}"
+          cases="${CASE_IDS//,/ }"
           if [ -z "$cases" ]; then
             cases=$(python - <<'PY'
           import json
