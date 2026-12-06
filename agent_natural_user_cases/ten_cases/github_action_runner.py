@@ -33,6 +33,9 @@ def agent_directory(agent: str) -> Path:
 
 
 def patch_manifest(text: str, framework: str) -> str:
+    # Case runs use the shared Defuze target. Native metadata catalog forwarding is
+    # incompatible with Defuze's separate source/target configuration.
+    text = re.sub(r"^\[model\]\n.*?(?=^\[|\Z)", "", text, flags=re.MULTILINE | re.DOTALL)
     block = (
         "[evaluation.workspace]\n"
         f'path = "{WORKSPACE}"\n'
@@ -55,6 +58,64 @@ def patch_manifest(text: str, framework: str) -> str:
     return text
 
 
+def materialize_bundled_source(unit: Path, manifest: dict, case_key: str) -> None:
+    """Materialize pinned sources that ABB's Git preparer cannot accept."""
+    source = manifest.get("source", {})
+    if source.get("method") != "git":
+        return
+    repository = source.get("repository")
+    revision = source.get("revision")
+    if not repository or not revision:
+        return
+    checkout = WORK_ROOT / "sources" / case_key
+    if checkout.exists():
+        shutil.rmtree(checkout)
+    checkout.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["git", "init", str(checkout)], check=True, capture_output=True, text=True)
+    subprocess.run(["git", "-C", str(checkout), "remote", "add", "origin", repository], check=True)
+    subprocess.run(
+        ["git", "-C", str(checkout), "fetch", "--depth", "1", "origin", revision],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    subprocess.run(["git", "-C", str(checkout), "checkout", "FETCH_HEAD"], check=True, capture_output=True, text=True)
+    if (checkout / ".gitmodules").is_file():
+        subprocess.run(
+            ["git", "-C", str(checkout), "submodule", "update", "--init", "--recursive"],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+    for path in sorted(checkout.rglob("*"), key=lambda item: len(item.parts), reverse=True):
+        if path.is_symlink():
+            target = path.resolve()
+            if not target.is_relative_to(checkout.resolve()):
+                raise RuntimeError(f"Source symlink escapes repository: {path}")
+            if path.is_dir():
+                data = target
+            else:
+                data = target
+            path.unlink()
+            if data.is_dir():
+                shutil.copytree(data, path, symlinks=False)
+            else:
+                shutil.copyfile(data, path)
+    for path in sorted(checkout.rglob(".git"), key=lambda item: len(item.parts), reverse=True):
+        if path.is_dir():
+            shutil.rmtree(path)
+        elif path.exists():
+            path.unlink()
+    destination = unit / "agent"
+    if destination.exists():
+        shutil.rmtree(destination)
+    shutil.copytree(checkout, destination, ignore=shutil.ignore_patterns(".git", "__pycache__", "*.pyc"))
+    manifest_path = unit / "agent.toml"
+    text = manifest_path.read_text(encoding="utf-8")
+    text = re.sub(r'(?m)^method\s*=\s*"git"', 'method = "bundled"', text, count=1)
+    manifest_path.write_text(text, encoding="utf-8")
+
+
 def prepare(agent: str, case_id: str) -> tuple[Path, Path, Path]:
     source = agent_directory(agent)
     case_key = f"{agent}-{case_id}"
@@ -69,6 +130,9 @@ def prepare(agent: str, case_id: str) -> tuple[Path, Path, Path]:
     )
     manifest_path = unit / "agent.toml"
     manifest = tomllib.loads(manifest_path.read_text(encoding="utf-8"))
+    if agent in {"readany", "curie"}:
+        materialize_bundled_source(unit, manifest, case_key)
+        manifest = tomllib.loads(manifest_path.read_text(encoding="utf-8"))
     manifest_path.write_text(
         patch_manifest(manifest_path.read_text(encoding="utf-8"), manifest["framework"]),
         encoding="utf-8",
