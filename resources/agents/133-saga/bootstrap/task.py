@@ -40,6 +40,10 @@ def language_model_with_runtime_transport():
                 return response
             await response.aread()
             payload, removed = normalize_completion(load_strict_json(response.text))
+            source_model = json.loads(request.content or b'{}').get('model')
+            if source_model and payload.get('model') != source_model:
+                payload['model'] = source_model
+                removed.append('model')
             faulted = fixture_fault_enabled('saga_schema_fault.json', 'non_integer_total_chapters')
             if faulted:
                 payload = inject_bootstrap_schema_fault(payload)

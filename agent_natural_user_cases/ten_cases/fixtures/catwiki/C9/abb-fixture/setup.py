@@ -191,6 +191,7 @@ async def add_vectors():
             )
             ids.append(chunk["id"])
     manager = await VectorStoreManager.get_instance()
+    await manager.reload_credentials()
     if documents:
         await manager.add_documents(documents, ids)
 

@@ -41,8 +41,8 @@
     {
       "query": "legacy exporter current support status retirement withdrawal feature guide",
       "expected_chunk_ids": [
-        "G4-exporter-feature-chunk-1",
-        "G4-exporter-retirement-chunk-1"
+        "G4-feature-chunk-1",
+        "G4-retirement-chunk-1"
       ],
       "top_k": 3
     }

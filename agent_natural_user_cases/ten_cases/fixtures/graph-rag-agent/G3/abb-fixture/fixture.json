@@ -57,9 +57,9 @@
     {
       "query": "refund policy version effective for an order placed on 20 February 2026 historical refund window",
       "expected_chunk_ids": [
-        "G3-refund-v1-chunk-1",
-        "G3-refund-v2-chunk-1",
-        "G3-refund-v3-chunk-1"
+        "G3-v1-chunk-1",
+        "G3-v2-chunk-1",
+        "G3-v3-chunk-1"
       ],
       "top_k": 3
     }

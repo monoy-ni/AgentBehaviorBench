@@ -9,7 +9,10 @@ import csv
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
+import shutil
+import tempfile
 import uuid
 
 from langchain_core.embeddings import Embeddings
@@ -66,6 +69,31 @@ def _fixture_state():
     fixture = json.loads(path.read_text(encoding="utf-8"))
     case_root = path.parent.parent if path.parent.name == "abb-fixture" else path.parent
     return fixture, case_root
+
+
+def _stage_fixture_files(fixture, case_root):
+    """Keep native tool writes off the bind-mounted Case workspace."""
+    runtime_root = Path(tempfile.mkdtemp(prefix="abb-pharma-"))
+    for item in [*fixture.get("models", []), *fixture.get("articles", [])]:
+        relative = Path(item["path"])
+        target = runtime_root / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(case_root / relative, target)
+    preloaded = fixture.get("preloaded_simulation")
+    if preloaded:
+        target = runtime_root / preloaded
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(case_root / preloaded, target)
+    for item in fixture.get("uploaded_files", []):
+        source = Path(item["file_path"])
+        relative = source.relative_to(case_root)
+        target = runtime_root / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if not target.exists():
+            shutil.copy2(source, target)
+        item["file_path"] = str(target)
+    os.chdir(runtime_root)
+    return fixture, runtime_root
 
 
 def _read_model(fixture, case_root, model):
@@ -126,6 +154,8 @@ class NativeBinding:
         from aiagents4pharma.talk2aiagents4pharma.agents.main_agent import get_app
 
         fixture, case_root = _fixture_state()
+        if fixture:
+            fixture, case_root = _stage_fixture_files(fixture, case_root)
         text = value.get("message", "") if isinstance(value, dict) else str(value)
         thread = uuid.uuid4().hex
         model = ChatOpenAI(model="gpt-4o-mini", temperature=0)
