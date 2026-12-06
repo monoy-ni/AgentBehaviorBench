@@ -179,7 +179,7 @@ class HomeAgent(Agent):
             flow = await self.request(prefix, {"handler": [self.entry_id, "model_provider"]})
             choices = {"deployment": {"deployment": "edge"},
                 "provider": {"provider_type": "openai_compatible", "name": "Configured model endpoint"},
-                "settings": {"base_url": os.environ["ABB_AGENT_MODEL_BASE_URL"], "api_key": os.environ["ABB_AGENT_MODEL_API_KEY"]}}
+                "settings": {"base_url": "https://api.openai.com/v1", "api_key": os.environ["ABB_AGENT_MODEL_API_KEY"]}}
             for _ in range(6):
                 if flow["type"] == "create_entry":
                     break

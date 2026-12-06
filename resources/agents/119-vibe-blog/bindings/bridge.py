@@ -17,6 +17,21 @@ class FailedSearchResponse(dict):
         return value().__await__()
 
 
+class EmptySearchService:
+    """Native-shaped local search result for offline Case runs."""
+    def __init__(self):
+        self.result = {"success": True, "results": []}
+
+    def is_available(self):
+        return True
+
+    def search(self, query, max_results=5, **kwargs):
+        return {**self.result, "query": query, "results": []}
+
+    def search_batch(self, queries, max_results=5, **kwargs):
+        return [self.search(query, max_results=max_results, **kwargs) for query in queries]
+
+
 class FailedSearchService:
     """Deterministic V4 fault; successful-search behavior is not simulated."""
     def __init__(self, result):
@@ -45,6 +60,13 @@ def search_failure_service():
     return FailedSearchService(result)
 
 
+def case_search_service():
+    """Keep Case runs offline while preserving the native search interface."""
+    if not Path("/workspace/case/abb-fixture").is_dir():
+        return None
+    return search_failure_service() or EmptySearchService()
+
+
 def create_graph():
     os.environ.setdefault("VIBE_RUNTIME_DIR", str(Path.home() / "vibe-blog"))
     # Upstream caps a call at LLM_MAX_TOKENS (default 8192). A reasoning model spent the whole
@@ -57,7 +79,7 @@ def create_graph():
     settings = {"AI_PROVIDER_FORMAT": "openai", "OPENAI_API_KEY": os.environ["OPENAI_API_KEY"],
         "TEXT_MODEL": "gpt-4o-mini"}
     llm = init_llm_service(settings)
-    search = search_failure_service() or init_search_service(settings)
+    search = case_search_service() or init_search_service(settings)
     generator = BlogGenerator(llm_client=llm, search_service=search)
     class NativeBlog:
         def invoke(self, inputs, config=None):

@@ -29,11 +29,11 @@ RUN python -m venv /opt/curie-venv \
     && /opt/curie-venv/bin/pip install --no-cache-dir -r /tmp/curie-requirements.txt opentelemetry-sdk jsonschema \
     && /opt/curie-venv/bin/python -c 'import tiktoken; tiktoken.get_encoding("cl100k_base"); tiktoken.get_encoding("o200k_base")'
 RUN useradd --create-home --uid 10001 agent \
-    && mkdir -p /logs /workspace /all /opt/agent \
+    && mkdir -p /logs /workspace /all /opt/agent /opt/agent/home \
     && ln -s /curie /all/curie && ln -s /logs /all/logs && ln -s /workspace /all/workspace \
     && ln -s /workspace /opt/agent/workspace && ln -s /logs /opt/agent/logs && ln -s /logs /opt/logs \
     && chmod o+x /root /root/.cache /root/.cache/pypoetry /root/.cache/pypoetry/virtualenvs \
-    && chown -R agent:agent /logs /workspace /opt/agent/agent /root/.cache/pypoetry/virtualenvs
+    && chown -R agent:agent /logs /workspace /opt/agent/agent /opt/agent/home /root/.cache/pypoetry/virtualenvs
 ENV PATH=/opt/openhands-shim:/opt/curie-venv/bin:$PATH PYTHONPATH=/opt/abb-runtime:/curie MODEL=openai/gpt-4o-mini RUNTIME=local
 FROM dependencies
 WORKDIR /opt/agent
