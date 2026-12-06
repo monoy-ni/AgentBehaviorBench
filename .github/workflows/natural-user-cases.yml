@@ -46,6 +46,7 @@ jobs:
     timeout-minutes: 360
     strategy:
       fail-fast: false
+      max-parallel: 1
       matrix:
         agent:
           - graph-rag-agent
@@ -106,6 +107,9 @@ jobs:
             python agent_natural_user_cases/ten_cases/github_action_runner.py '${{ matrix.agent }}' "$case_id" --timeout "$CASE_TIMEOUT" || true
             echo "::endgroup::"
           done
+      - name: Normalize artifact permissions
+        if: always()
+        run: sudo chmod -R a+rX results/natural-user-actions || true
       - name: Upload Agent artifacts
         if: always()
         uses: actions/upload-artifact@v4
