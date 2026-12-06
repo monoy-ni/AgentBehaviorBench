@@ -15,6 +15,10 @@ on:
         description: JSON array of Agent IDs to run
         required: true
         default: '["graph-rag-agent","datagen","readany","aiagents4pharma","saga","catwiki","vibe-blog","curie","home-generative-agent"]'
+      cases:
+        description: Optional comma-separated Case IDs
+        required: false
+        default: ""
   push:
     branches:
       - natural-user-cases-action-v1
@@ -58,6 +62,7 @@ jobs:
       DEFUZE_MODEL_FAMILY: deepseek
       DEFUZE_MODEL: ${{ inputs.model || 'deepseek-flash' }}
       CASE_TIMEOUT: ${{ inputs.timeout || '1800' }}
+      CASE_IDS: ${{ inputs.cases }}
       KUMA_API_KEY: ${{ secrets.KUMA_API_KEY }}
       ABB_EGRESS: open
       ABB_MAX_PARALLEL_CASES: "1"
@@ -90,13 +95,16 @@ jobs:
         shell: bash
         run: |
           source .venv/bin/activate
-          cases=$(python - <<'PY'
+          cases="${CASE_IDS:-}"
+          if [ -z "$cases" ]; then
+            cases=$(python - <<'PY'
           import json
           from pathlib import Path
           cases=json.loads(Path('agent_natural_user_cases/ten_cases/case_index.json').read_text())
           print(' '.join(c['case_id'] for c in cases if c['agent']=='${{ matrix.agent }}'))
           PY
           )
+          fi
           for case_id in $cases; do
             echo "::group::${{ matrix.agent }} $case_id"
             python agent_natural_user_cases/ten_cases/github_action_runner.py '${{ matrix.agent }}' "$case_id" --timeout "$CASE_TIMEOUT" || true

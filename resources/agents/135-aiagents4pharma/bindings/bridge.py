@@ -202,6 +202,7 @@ class NativeBinding:
             state["dic_source_graph"] = [{"name": knowledge_graph["name"]}]
         run_config = dict(config or {})
         run_config["configurable"] = {**run_config.get("configurable", {}), "thread_id": thread}
+        run_config["recursion_limit"] = 100
         return app.invoke(state, config=run_config)
 
 

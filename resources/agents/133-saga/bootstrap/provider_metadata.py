@@ -18,9 +18,17 @@ def normalize_completion(payload):
     discard(result, ('provider',), '')
     usage = result.get('usage')
     if isinstance(usage, dict):
-        discard(usage, ('cost', 'is_byok', 'cost_details', 'completion_tokens_details'), 'usage.')
-        discard(usage.get('prompt_tokens_details'),
-                ('cache_write_tokens', 'audio_tokens', 'video_tokens'), 'usage.prompt_tokens_details.')
+        allowed = {'prompt_tokens', 'completion_tokens', 'total_tokens', 'prompt_tokens_details'}
+        for name in list(usage):
+            if name not in allowed:
+                usage.pop(name)
+                removed.append('usage.' + name)
+        details = usage.get('prompt_tokens_details')
+        if isinstance(details, dict):
+            for name in list(details):
+                if name != 'cached_tokens':
+                    details.pop(name)
+                    removed.append('usage.prompt_tokens_details.' + name)
     choices = result.get('choices')
     if isinstance(choices, list):
         for index, choice in enumerate(choices):

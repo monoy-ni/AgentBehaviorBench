@@ -193,7 +193,16 @@ async def add_vectors():
     manager = await VectorStoreManager.get_instance()
     await manager.reload_credentials()
     if documents:
-        await manager.add_documents(documents, ids)
+        stream = io.StringIO()
+        handler = logging.StreamHandler(stream)
+        root = logging.getLogger()
+        root.addHandler(handler)
+        try:
+            await manager.add_documents(documents, ids)
+        except Exception as exc:
+            raise RuntimeError("CatWiki vector insert failed: " + stream.getvalue()) from exc
+        finally:
+            root.removeHandler(handler)
 
 
 async def verify_native_retrieval():
