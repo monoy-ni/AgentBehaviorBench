@@ -8,7 +8,7 @@ from homeassistant.components.camera import Camera
 from homeassistant.components.light import ATTR_BRIGHTNESS, ATTR_HS_COLOR, ColorMode, LightEntity
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorStateClass
 from homeassistant.const import ATTR_UNIT_OF_MEASUREMENT
-from homeassistant.helpers import area_registry as ar, entity_registry as er
+from homeassistant.helpers import area_registry as ar, device_registry as dr, entity_registry as er
 from homeassistant.helpers.entity import Entity
 
 from .const import DOMAIN
@@ -43,7 +43,10 @@ class FixtureEntity(Entity):
         area = areas.async_get_area_by_name(self._spec.get("area", ""))
         registry = er.async_get(self.hass)
         if area is not None:
-            registry.async_update_entity(self.entity_id, area_id=area.id)
+            devices = dr.async_get(self.hass)
+            device = devices.async_get_device(identifiers={(DOMAIN, self._spec["unique_id"])})
+            if device is not None:
+                devices.async_update_device(device.id, area_id=area.id)
         # Home Assistant 2026 stores Assist exposure in entity options.
         registry.async_update_entity_options(
             self.entity_id, "conversation", {"should_expose": True}
