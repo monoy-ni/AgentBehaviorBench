@@ -11,6 +11,7 @@ import subprocess
 import sys
 import time
 import urllib.request
+import uuid
 from pathlib import Path
 
 import asyncpg
@@ -191,7 +192,7 @@ async def add_vectors():
             documents.append(
                 LangChainDocument(page_content=chunk["content"], metadata=metadata)
             )
-            ids.append(chunk["id"])
+            ids.append(str(uuid.uuid5(uuid.NAMESPACE_URL, chunk["id"])))
     manager = await VectorStoreManager.get_instance()
     await manager.reload_credentials()
     if documents:
