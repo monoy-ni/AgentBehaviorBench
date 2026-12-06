@@ -39,7 +39,7 @@ def apply_fixture_environment():
         )
 
 
-def dataset_settings(deployment, text, run, *, dataset=DATASET, workspace=Path("/workspace")):
+def dataset_settings(deployment, text, run, *, dataset=DATASET, workspace=Path("/tmp/curie-workspace")):
     """Configuration the native launcher adds when the user supplies a dataset.
 
     The launcher mounts the dataset at ``workspace/<job_name>_dataset`` and keeps
@@ -48,6 +48,7 @@ def dataset_settings(deployment, text, run, *, dataset=DATASET, workspace=Path("
     """
     if not dataset.is_dir() or not any(dataset.iterdir()):
         return {}
+    workspace.mkdir(parents=True, exist_ok=True)
     mounted = workspace / f"{deployment['job_name']}_dataset"
     if not mounted.exists():
         mounted.symlink_to(dataset, target_is_directory=True)

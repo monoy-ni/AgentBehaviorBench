@@ -68,6 +68,12 @@ class HomeAgent(Agent):
         integration = Path(__file__).with_name("fixture_integration")
         shutil.copytree(integration, state / "custom_components" / "home_generative_fixture",
                         dirs_exist_ok=True)
+        # The native onboarding probes /models with the launcher key. Defuze uses
+        # a separate proxy credential, so skip only that connectivity probe in
+        # fixture runs; the native conversation and tool paths remain unchanged.
+        utils = state / "custom_components" / "home_generative_agent" / "core" / "utils.py"
+        with utils.open("a", encoding="utf-8") as stream:
+            stream.write("\n\nasync def validate_openai_compatible_url(*args, **kwargs):\n    return None\n")
         shutil.copyfile(fixture_path, state / "abb-home-fixture.json")
         configuration = "default_config:\nhttp:\n  server_host: 127.0.0.1\n"
         location = self.fixture_spec.get("location") or {}

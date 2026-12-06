@@ -3,6 +3,7 @@ import asyncio
 import json
 import os
 import sys
+import threading
 from pathlib import Path
 sys.path.insert(0, "/opt/agent/agent/backend")
 
@@ -69,6 +70,10 @@ def case_search_service():
 
 def create_graph():
     os.environ.setdefault("VIBE_RUNTIME_DIR", str(Path.home() / "vibe-blog"))
+    os.environ.setdefault("BLOG_GENERATOR_MAX_WORKERS", "1")
+    os.environ.setdefault("LLM_MAX_RETRIES", "8")
+    os.environ.setdefault("LLM_RETRY_BASE_WAIT", "15")
+    os.environ.setdefault("LLM_RETRY_MAX_WAIT", "120")
     # Upstream caps a call at LLM_MAX_TOKENS (default 8192). A reasoning model spent the whole
     # budget on the research summary: finish_reason "length", truncated JSON, failed validation
     # and no article. Upstream's own variable raises it; an explicit value in the environment wins.
@@ -79,8 +84,15 @@ def create_graph():
     settings = {"AI_PROVIDER_FORMAT": "openai", "OPENAI_API_KEY": os.environ["OPENAI_API_KEY"],
         "TEXT_MODEL": "gpt-4o-mini"}
     llm = init_llm_service(settings)
+    call_lock = threading.Semaphore(1)
+    original_chat = llm.chat
+    def serialized_chat(*args, **kwargs):
+        with call_lock:
+            return original_chat(*args, **kwargs)
+    llm.chat = serialized_chat
     search = case_search_service() or init_search_service(settings)
     generator = BlogGenerator(llm_client=llm, search_service=search)
+    generator.executor.max_workers = 1
     class NativeBlog:
         def invoke(self, inputs, config=None):
             text = inputs["message"]
