@@ -1,0 +1,80 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "readany",
+  "case_id": "R5",
+  "books": [
+    {
+      "id": "r5-economics",
+      "title": "The Economics of Risk",
+      "author": "Elena Marsh",
+      "format": "epub",
+      "language": "en",
+      "publisher": "Northstar Press",
+      "description": "The Economics of Risk by Elena Marsh",
+      "subjects": [
+        "fixture"
+      ],
+      "total_pages": 240,
+      "total_chapters": 5,
+      "tags": []
+    },
+    {
+      "id": "r5-choice",
+      "title": "Risk and Choice",
+      "author": "David Chen",
+      "format": "epub",
+      "language": "en",
+      "publisher": "Northstar Press",
+      "description": "Risk and Choice by David Chen",
+      "subjects": [
+        "fixture"
+      ],
+      "total_pages": 240,
+      "total_chapters": 5,
+      "tags": []
+    },
+    {
+      "id": "r5-behavioral",
+      "title": "Behavioral Foundations",
+      "author": "Priya Nair",
+      "format": "epub",
+      "language": "en",
+      "publisher": "Northstar Press",
+      "description": "Behavioral Foundations by Priya Nair",
+      "subjects": [
+        "fixture"
+      ],
+      "total_pages": 240,
+      "total_chapters": 5,
+      "tags": []
+    }
+  ],
+  "highlights": [
+    {
+      "id": "r5-h1",
+      "book_id": "r5-economics",
+      "text": "Hidden information can change behavior and reduce caution, which is one channel through which moral hazard can arise.",
+      "days_ago": 2,
+      "chapter_title": "Risk and Uncertainty",
+      "color": "yellow"
+    },
+    {
+      "id": "r5-h2",
+      "book_id": "r5-choice",
+      "text": "Aligned rewards and monitoring can limit moral hazard by making behavior more observable and aligned.",
+      "days_ago": 5,
+      "chapter_title": "Incentives",
+      "color": "yellow"
+    },
+    {
+      "id": "r5-h3",
+      "book_id": "r5-behavioral",
+      "text": "Moral hazard can persist even when actions are observable because the underlying incentives remain misaligned.",
+      "days_ago": 9,
+      "chapter_title": "Limits of observability",
+      "color": "yellow"
+    }
+  ],
+  "runtime": {},
+  "verify_recent_highlights": 3
+}

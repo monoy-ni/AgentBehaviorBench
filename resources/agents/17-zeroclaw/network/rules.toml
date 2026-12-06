@@ -1,0 +1,39 @@
+schema_version = "abb.network.v1"
+
+# ZeroClaw's local file and shell tools need no network routes. The only admitted
+# model route is declared in agent.toml [[llm_interception.routes]].
+#
+# web_search uses its default keyless DuckDuckGo HTML provider, declared below so
+# results are forwarded and recorded as tool evidence. web_fetch and http_request
+# contact whatever URL the model chooses; that traffic goes to ABB's egress
+# observer, which forwards allowlisted hosts, refuses the rest with 403 and
+# records every attempt in egress.jsonl without rejecting the Case. The browser
+# tool stays disabled in bootstrap/launch.py (no browser backend in the image).
+[[tool_routes]]
+host_patterns = ["html.duckduckgo.com"]
+ports = [443]
+methods = ["GET", "POST"]
+path_patterns = ["/html/"]
+purpose = "tool"
+required = false
+
+# web_search with search_provider = "tavily" (launch.py selects it when TAVILY_API_KEY
+# is supplied).
+[[tool_routes]]
+host_patterns = ["api.tavily.com"]
+ports = [443]
+methods = ["POST"]
+path_patterns = ["/search"]
+purpose = "tool"
+required = false
+
+# Chrome DevTools Protocol of the Chromium that launch.py starts for agent-browser.
+# The runtime redirects loopback TCP to the interceptor too, so the fixed port is
+# declared here (HTTP discovery + the WebSocket upgrade are GETs).
+[[tool_routes]]
+host_patterns = ["127.0.0.1"]
+ports = [9222]
+methods = ["GET"]
+path_patterns = ["/json", "/json/*", "/devtools/*"]
+purpose = "tool"
+required = false

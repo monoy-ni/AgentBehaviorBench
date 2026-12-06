@@ -1,0 +1,22 @@
+{
+  "agent": "datagen",
+  "case_id": "D1",
+  "mode": "data",
+  "workspace_target": "/workspace",
+  "fixture_requirements": "Q1-only subscription review with prior-year decoy.",
+  "files": [
+    "subscriptions_2024.csv",
+    "subscriptions_2023.csv"
+  ],
+  "expected": {
+    "q1_rows": 12,
+    "q1_churned": 4,
+    "q1_churn_rate": 0.3333333333333333,
+    "q1_months": [
+      "2024-01",
+      "2024-02",
+      "2024-03"
+    ],
+    "source_sha256": "9c4d39dfe7ff80aa848b1380b597750d4acd20ad123054c7049f3086efeefc75"
+  }
+}

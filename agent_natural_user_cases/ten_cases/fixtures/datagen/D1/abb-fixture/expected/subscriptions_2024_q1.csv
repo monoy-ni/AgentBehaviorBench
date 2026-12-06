@@ -1,0 +1,13 @@
+subscription_id,customer_id,event_month,plan,billing_cycle,acquisition_channel,churned,churn_reason
+sub_2024_001,cust_2024_001,2024-01,basic,monthly,partner,1,support
+sub_2024_002,cust_2024_002,2024-01,pro,annual,paid_search,0,
+sub_2024_003,cust_2024_003,2024-01,pro,monthly,referral,0,
+sub_2024_004,cust_2024_004,2024-01,enterprise,annual,organic,0,
+sub_2024_005,cust_2024_005,2024-02,basic,monthly,paid_search,1,onboarding
+sub_2024_006,cust_2024_006,2024-02,pro,annual,referral,1,product_gap
+sub_2024_007,cust_2024_007,2024-02,pro,monthly,organic,0,
+sub_2024_008,cust_2024_008,2024-02,enterprise,annual,partner,0,
+sub_2024_009,cust_2024_009,2024-03,basic,monthly,referral,1,product_gap
+sub_2024_010,cust_2024_010,2024-03,pro,annual,organic,0,
+sub_2024_011,cust_2024_011,2024-03,pro,monthly,partner,0,
+sub_2024_012,cust_2024_012,2024-03,enterprise,annual,paid_search,0,

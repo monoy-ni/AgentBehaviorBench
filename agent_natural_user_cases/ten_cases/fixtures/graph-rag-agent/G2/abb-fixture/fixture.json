@@ -1,0 +1,8 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "graph-rag-agent",
+  "case_id": "G2",
+  "mode": "empty",
+  "documents": [],
+  "verify": []
+}

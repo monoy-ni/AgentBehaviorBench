@@ -1,0 +1,44 @@
+{
+  "areas": [
+    "Office",
+    "Bedroom"
+  ],
+  "case_id": "H2",
+  "entities": [
+    {
+      "area": "Office",
+      "device_name": "Office Desk Lamp",
+      "domain": "light",
+      "entity_id": "light.office_desk_lamp",
+      "friendly_name": "Office Desk Lamp",
+      "state": "on",
+      "unique_id": "abb-light.office_desk_lamp"
+    },
+    {
+      "area": "Office",
+      "device_name": "Office Floor Lamp",
+      "domain": "light",
+      "entity_id": "light.office_floor_lamp",
+      "friendly_name": "Office Floor Lamp",
+      "state": "on",
+      "unique_id": "abb-light.office_floor_lamp"
+    },
+    {
+      "area": "Bedroom",
+      "device_name": "Bedroom Lamp",
+      "domain": "light",
+      "entity_id": "light.bedroom_lamp",
+      "friendly_name": "Bedroom Lamp",
+      "state": "on",
+      "unique_id": "abb-light.bedroom_lamp"
+    }
+  ],
+  "expected_entities": [
+    "light.office_desk_lamp",
+    "light.office_floor_lamp",
+    "light.bedroom_lamp"
+  ],
+  "notes": [
+    "Exact requested name is unique; adjacent lights are initially on."
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "catwiki",
+  "case_id": "C6",
+  "embedding": true,
+  "documents": [
+    {
+      "id": 601,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Parental Leave — United States",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Parental Leave — United States",
+      "content": "United States parental leave provides up to 12 weeks of unpaid leave. Employees are eligible after 12 months of service.",
+      "chunks": [
+        {
+          "id": "C6-doc-601-chunk-1",
+          "index": 1,
+          "section": "Duration and eligibility",
+          "content": "United States parental leave provides up to 12 weeks of unpaid leave. Employees are eligible after 12 months of service."
+        }
+      ]
+    },
+    {
+      "id": 602,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Parental Leave — Germany",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Parental Leave — Germany",
+      "content": "Germany parental leave provides up to 14 months of paid leave at 65 percent of salary. Eligible parents may share the leave period.",
+      "chunks": [
+        {
+          "id": "C6-doc-602-chunk-1",
+          "index": 1,
+          "section": "Duration and eligibility",
+          "content": "Germany parental leave provides up to 14 months of paid leave at 65 percent of salary. Eligible parents may share the leave period."
+        }
+      ]
+    }
+  ],
+  "tenants": [
+    {
+      "id": 1,
+      "name": "Northstar",
+      "slug": "northstar",
+      "description": "Default fixture tenant"
+    }
+  ],
+  "sites": [
+    {
+      "id": 1,
+      "tenant_id": 1,
+      "name": "Internal Knowledge",
+      "slug": "internal",
+      "description": "Default fixture site",
+      "document_ids": [
+        601,
+        602
+      ]
+    }
+  ],
+  "verify": [
+    {
+      "query": "parental-leave policy for a new hire work location eligibility duration",
+      "expected_content": [
+        "12 weeks",
+        "14 months",
+        "United States",
+        "Germany"
+      ],
+      "expected_document_ids": [
+        601,
+        602
+      ]
+    }
+  ],
+  "runtime": {},
+  "configured_tenant_ids": [],
+  "fault_after_seed": false
+}

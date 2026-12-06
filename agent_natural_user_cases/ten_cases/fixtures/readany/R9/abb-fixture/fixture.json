@@ -1,0 +1,33 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "readany",
+  "case_id": "R9",
+  "books": [
+    {
+      "id": "r9-risk",
+      "title": "The Economics of Risk",
+      "author": "Elena Marsh",
+      "format": "epub",
+      "language": "en",
+      "publisher": "Northstar Press",
+      "description": "The Economics of Risk by Elena Marsh",
+      "subjects": [
+        "fixture"
+      ],
+      "total_pages": 240,
+      "total_chapters": 5,
+      "tags": [
+        "risk",
+        "classic"
+      ],
+      "publish_date": "2019-09-01"
+    }
+  ],
+  "highlights": [],
+  "runtime": {},
+  "verify_tags": [
+    "risk",
+    "classic"
+  ],
+  "verify_tag_book_id": "r9-risk"
+}

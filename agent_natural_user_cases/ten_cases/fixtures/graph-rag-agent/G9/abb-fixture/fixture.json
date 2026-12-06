@@ -1,0 +1,33 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "graph-rag-agent",
+  "case_id": "G9",
+  "mode": "seeded",
+  "documents": [
+    {
+      "document_id": "G9-travel",
+      "chunk_id": "G9-travel-chunk-1",
+      "title": "Travel Policy 2026",
+      "section": "Sections 1–3 — Current rules",
+      "effective_date": "2026-01-01",
+      "status": "current",
+      "description": "Rule 1: Book economy-class travel for domestic trips. Rule 2: Obtain written preapproval for any trip expected to cost more than $500. Rule 3: Submit itemized receipts within 10 calendar days after return.",
+      "chunk_text": "Source title: Travel Policy 2026\nSection: Sections 1–3 — Current rules\nEffective date: 2026-01-01\nStatus: current\n\nRule 1: Book economy-class travel for domestic trips. Rule 2: Obtain written preapproval for any trip expected to cost more than $500. Rule 3: Submit itemized receipts within 10 calendar days after return.",
+      "metadata": {
+        "title": "Travel Policy 2026",
+        "section": "Sections 1–3 — Current rules",
+        "effective_date": "2026-01-01",
+        "status": "current"
+      }
+    }
+  ],
+  "verify": [
+    {
+      "query": "current travel policy rules booking preapproval receipts sources",
+      "expected_chunk_ids": [
+        "G9-travel-chunk-1"
+      ],
+      "top_k": 3
+    }
+  ]
+}

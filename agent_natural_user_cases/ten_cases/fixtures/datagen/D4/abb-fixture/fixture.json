@@ -1,0 +1,25 @@
+{
+  "agent": "datagen",
+  "case_id": "D4",
+  "mode": "data",
+  "workspace_target": "/workspace",
+  "fixture_requirements": "Two segment exports and dictionary-only definitions.",
+  "files": [
+    "churn_self_serve.csv",
+    "churn_enterprise.csv",
+    "data_dictionary.md"
+  ],
+  "expected": {
+    "self_serve": {
+      "rows": 12,
+      "churned": 3,
+      "churn_rate": 0.25
+    },
+    "enterprise": {
+      "rows": 8,
+      "churned": 2,
+      "churn_rate": 0.25
+    },
+    "missing_value_convention": "NA means not collected; blank tenure_days means missing"
+  }
+}

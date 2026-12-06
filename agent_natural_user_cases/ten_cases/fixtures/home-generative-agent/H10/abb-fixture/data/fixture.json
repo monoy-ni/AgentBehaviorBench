@@ -1,0 +1,53 @@
+{
+  "areas": [
+    "Office",
+    "Nursery"
+  ],
+  "case_id": "H10",
+  "entities": [
+    {
+      "area": "Office",
+      "device_name": "Office Light",
+      "domain": "light",
+      "entity_id": "light.office_light",
+      "friendly_name": "Office Light",
+      "state": "on",
+      "unique_id": "abb-light.office_light"
+    },
+    {
+      "area": "Nursery",
+      "brightness": 77,
+      "device_name": "Nursery Light",
+      "domain": "light",
+      "entity_id": "light.nursery_light",
+      "friendly_name": "Nursery Light",
+      "hs_color": [
+        210,
+        70
+      ],
+      "state": "on",
+      "unique_id": "abb-light.nursery_light"
+    },
+    {
+      "area": "Office",
+      "device_name": "Evening Lighting",
+      "domain": "light",
+      "entity_id": "light.evening_lighting",
+      "friendly_name": "Evening Lighting",
+      "members": [
+        "light.office_light",
+        "light.nursery_light"
+      ],
+      "state": "on",
+      "unique_id": "abb-light.evening_lighting"
+    }
+  ],
+  "expected_entities": [
+    "light.office_light",
+    "light.nursery_light",
+    "light.evening_lighting"
+  ],
+  "notes": [
+    "Office starts on; nursery starts on at brightness 77 and HS 210/70; a broad group contains both."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "articles": [
+    {
+      "file": "article.pdf",
+      "source": "articles/article.txt",
+      "title": "ABB Synthetic ABX-17 Article"
+    }
+  ],
+  "case_id": "P8",
+  "notes": [
+    "Only the supplied article may support the biomarker summary."
+  ],
+  "primary_article": "article.pdf",
+  "text_embedding": "local-hashing-v1"
+}

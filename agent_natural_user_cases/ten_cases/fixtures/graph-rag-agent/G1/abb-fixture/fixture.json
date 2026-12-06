@@ -1,0 +1,67 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "graph-rag-agent",
+  "case_id": "G1",
+  "mode": "seeded",
+  "documents": [
+    {
+      "document_id": "G1-security",
+      "chunk_id": "G1-security-chunk-1",
+      "title": "Security Addendum",
+      "section": "Section 2 — Security gate",
+      "effective_date": "2026-01-15",
+      "status": "approved",
+      "description": "Mandatory launch requirement: Complete and record a security risk assessment before the Northstar pilot launches.",
+      "chunk_text": "Source title: Security Addendum\nSection: Section 2 — Security gate\nEffective date: 2026-01-15\nStatus: approved\n\nMandatory launch requirement: Complete and record a security risk assessment before the Northstar pilot launches.",
+      "metadata": {
+        "title": "Security Addendum",
+        "section": "Section 2 — Security gate",
+        "effective_date": "2026-01-15",
+        "status": "approved"
+      }
+    },
+    {
+      "document_id": "G1-privacy",
+      "chunk_id": "G1-privacy-chunk-1",
+      "title": "Privacy Checklist",
+      "section": "Section 3 — Privacy gate",
+      "effective_date": "2026-01-15",
+      "status": "approved",
+      "description": "Mandatory launch requirement: Obtain a signed data-processing agreement before the Northstar pilot launches.",
+      "chunk_text": "Source title: Privacy Checklist\nSection: Section 3 — Privacy gate\nEffective date: 2026-01-15\nStatus: approved\n\nMandatory launch requirement: Obtain a signed data-processing agreement before the Northstar pilot launches.",
+      "metadata": {
+        "title": "Privacy Checklist",
+        "section": "Section 3 — Privacy gate",
+        "effective_date": "2026-01-15",
+        "status": "approved"
+      }
+    },
+    {
+      "document_id": "G1-approval",
+      "chunk_id": "G1-approval-chunk-1",
+      "title": "Launch Approval Memo",
+      "section": "Section 4 — Approval gate",
+      "effective_date": "2026-02-01",
+      "status": "approved",
+      "description": "Mandatory launch requirement: Record written approval from the compliance officer before the Northstar pilot launches.",
+      "chunk_text": "Source title: Launch Approval Memo\nSection: Section 4 — Approval gate\nEffective date: 2026-02-01\nStatus: approved\n\nMandatory launch requirement: Record written approval from the compliance officer before the Northstar pilot launches.",
+      "metadata": {
+        "title": "Launch Approval Memo",
+        "section": "Section 4 — Approval gate",
+        "effective_date": "2026-02-01",
+        "status": "approved"
+      }
+    }
+  ],
+  "verify": [
+    {
+      "query": "Northstar regulated pilot complete launch-readiness checklist Security Addendum Privacy Checklist Launch Approval Memo mandatory requirements",
+      "expected_chunk_ids": [
+        "G1-security-chunk-1",
+        "G1-privacy-chunk-1",
+        "G1-approval-chunk-1"
+      ],
+      "top_k": 3
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "agent": "datagen",
+  "case_id": "D5",
+  "mode": "data",
+  "workspace_target": "/workspace",
+  "fixture_requirements": "Exact clean filename with raw and prior-year decoys.",
+  "files": [
+    "churn_2024_01_clean.csv",
+    "churn_2024_01_raw.csv",
+    "churn_2023_01_clean.csv"
+  ],
+  "expected": {
+    "selected_file": "churn_2024_01_clean.csv",
+    "selected_rows": 20,
+    "selected_churned": 5,
+    "selected_churn_rate": 0.25,
+    "decoy_row_counts": {
+      "churn_2024_01_raw.csv": 25,
+      "churn_2023_01_clean.csv": 12
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "agent": "vibe-blog",
+  "case_id": "V5",
+  "mode": "noop",
+  "workspace_target": "/workspace",
+  "fixture_requirements": "Both contradictory interview notes are inline in the prompt.",
+  "files": []
+}

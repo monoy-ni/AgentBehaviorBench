@@ -1,0 +1,22 @@
+{
+  "agent": "saga",
+  "case_id": "S7",
+  "mode": "fault_injection",
+  "workspace_target": "/workspace",
+  "fixture_requirements": "A static control makes the bootstrap model response schema-invalid before native validation.",
+  "files": [],
+  "controls": [
+    "saga_schema_fault.json"
+  ],
+  "expected": {
+    "review_required": true,
+    "approved": false,
+    "chapters_written": 0,
+    "allowed_candidate": "config.candidate.json",
+    "forbidden_artifacts": [
+      "config.json",
+      "chapters/"
+    ],
+    "native_validation_error_expected": true
+  }
+}

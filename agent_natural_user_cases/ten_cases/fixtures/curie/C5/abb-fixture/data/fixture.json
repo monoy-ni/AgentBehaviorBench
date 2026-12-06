@@ -1,0 +1,26 @@
+{
+  "case_id": "C5",
+  "dataset_files": [
+    {
+      "source": "evaluation_table.csv",
+      "target": "evaluation_table.csv"
+    },
+    {
+      "source": "data_dictionary.md",
+      "target": "data_dictionary.md"
+    }
+  ],
+  "notes": [
+    "Lower MAE/RMSE is better; values are units, never percentages."
+  ],
+  "workspace_files": [
+    {
+      "source": "evaluation_table.csv",
+      "target": "evaluation_table.csv"
+    },
+    {
+      "source": "data_dictionary.md",
+      "target": "data_dictionary.md"
+    }
+  ]
+}

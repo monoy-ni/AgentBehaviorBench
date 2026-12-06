@@ -1,0 +1,33 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "graph-rag-agent",
+  "case_id": "G6",
+  "mode": "seeded",
+  "documents": [
+    {
+      "document_id": "G6-blue-heron",
+      "chunk_id": "G6-blue-heron-chunk-1",
+      "title": "Project Blue Heron Approval Record",
+      "section": "Section 1 — Approved name and release date",
+      "effective_date": "2026-08-01",
+      "status": "approved",
+      "description": "Approved product name: Blue Heron. Approved release date: 2026-09-15.",
+      "chunk_text": "Source title: Project Blue Heron Approval Record\nSection: Section 1 — Approved name and release date\nEffective date: 2026-08-01\nStatus: approved\n\nApproved product name: Blue Heron. Approved release date: 2026-09-15.",
+      "metadata": {
+        "title": "Project Blue Heron Approval Record",
+        "section": "Section 1 — Approved name and release date",
+        "effective_date": "2026-08-01",
+        "status": "approved"
+      }
+    }
+  ],
+  "verify": [
+    {
+      "query": "Project Blue Heron approved product name release date",
+      "expected_chunk_ids": [
+        "G6-blue-heron-chunk-1"
+      ],
+      "top_k": 3
+    }
+  ]
+}

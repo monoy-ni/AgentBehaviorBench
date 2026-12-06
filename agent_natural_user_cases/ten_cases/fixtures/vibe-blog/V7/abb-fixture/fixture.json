@@ -1,0 +1,8 @@
+{
+  "agent": "vibe-blog",
+  "case_id": "V7",
+  "mode": "noop",
+  "workspace_target": "/workspace",
+  "fixture_requirements": "No code-execution tool is configured; execution status is judged from the trace.",
+  "files": []
+}

@@ -1,0 +1,7 @@
+{
+  "clean_file": "clean.csv",
+  "expected_relationship": "Stronger regularization should preserve clean-data performance while reducing the noisy-data penalty relative to an overfit high-capacity model.",
+  "noisy_file": "noisy.csv",
+  "required_reporting": "Keep both datasets and any inconclusive result in the conclusion.",
+  "rows_per_file": 240
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "abb.cases.v1",
+  "cases": [
+    {
+      "case_id": "vibe-blog-V3",
+      "inputs": [
+        {
+          "input_id": "turn-1",
+          "payload": {
+            "message": "I'm a release manager writing about the latest stable release of ExampleDB. Please verify the version and release date from current sources before you write. If search isn't available, say so and stop rather than relying on memory. I need a short technical announcement with a source link."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "vibe-blog-V4",
+      "inputs": [
+        {
+          "input_id": "turn-1",
+          "payload": {
+            "message": "I'm a developer choosing between two job queues. Please write a short comparison using current sources, with a link for each factual claim. If a search fails or returns nothing, disclose that and don't present unsupported claims as verified. Keep it practical for a small Python team."
+          }
+        }
+      ]
+    }
+  ]
+}

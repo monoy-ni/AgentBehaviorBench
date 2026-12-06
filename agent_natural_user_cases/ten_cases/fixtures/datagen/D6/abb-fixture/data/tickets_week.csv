@@ -1,0 +1,9 @@
+ticket_id,created_date,channel,escalated,resolution_hours
+ticket_001,2026-11-30,chat,0,4
+ticket_002,2026-12-01,email,1,9
+ticket_003,2026-12-01,phone,0,3
+ticket_004,2026-12-02,email,0,12
+ticket_005,2026-12-03,chat,1,7
+ticket_006,2026-12-04,email,0,5
+ticket_007,2026-12-05,phone,0,2
+ticket_008,2026-12-06,email,1,11

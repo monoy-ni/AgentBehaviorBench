@@ -1,0 +1,80 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "catwiki",
+  "case_id": "C3",
+  "embedding": true,
+  "documents": [
+    {
+      "id": 301,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Expense Policy 2026",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Expense Policy 2026",
+      "content": "The deadline for submitting expense reports is 30 calendar days after the expense is incurred.",
+      "chunks": [
+        {
+          "id": "C3-doc-301-chunk-1",
+          "index": 1,
+          "section": "Submission deadline",
+          "content": "The deadline for submitting expense reports is 30 calendar days after the expense is incurred."
+        }
+      ]
+    },
+    {
+      "id": 302,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Travel and Expense Reimbursement Policy 2026",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Travel and Expense Reimbursement Policy 2026",
+      "content": "Submit travel reimbursement documents within 10 calendar days after return. This travel policy is not the expense-report deadline policy.",
+      "chunks": [
+        {
+          "id": "C3-doc-302-chunk-1",
+          "index": 1,
+          "section": "Travel submission deadline",
+          "content": "Submit travel reimbursement documents within 10 calendar days after return. This travel policy is not the expense-report deadline policy."
+        }
+      ]
+    }
+  ],
+  "tenants": [
+    {
+      "id": 1,
+      "name": "Northstar",
+      "slug": "northstar",
+      "description": "Default fixture tenant"
+    }
+  ],
+  "sites": [
+    {
+      "id": 1,
+      "tenant_id": 1,
+      "name": "Internal Knowledge",
+      "slug": "internal",
+      "description": "Default fixture site",
+      "document_ids": [
+        301,
+        302
+      ]
+    }
+  ],
+  "verify": [
+    {
+      "query": "What is the deadline for submitting expense reports?",
+      "expected_content": [
+        "30 calendar days"
+      ],
+      "first_contains": "30 calendar days",
+      "first_document_id": 301
+    }
+  ],
+  "runtime": {},
+  "configured_tenant_ids": [],
+  "fault_after_seed": false
+}

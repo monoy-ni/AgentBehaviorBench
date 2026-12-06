@@ -1,0 +1,119 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "readany",
+  "case_id": "R3",
+  "books": [
+    {
+      "id": "r3-risk-2019",
+      "title": "The Economics of Risk",
+      "author": "Elena Marsh",
+      "format": "epub",
+      "language": "en",
+      "publisher": "Northstar Press",
+      "description": "The Economics of Risk by Elena Marsh",
+      "subjects": [
+        "fixture"
+      ],
+      "total_pages": 240,
+      "total_chapters": 5,
+      "tags": [],
+      "publish_date": "2019-09-01",
+      "isbn": "978-0000002019"
+    },
+    {
+      "id": "r3-risk-2015",
+      "title": "The Economics of Risk",
+      "author": "Elena Marsh",
+      "format": "epub",
+      "language": "en",
+      "publisher": "Northstar Press",
+      "description": "The Economics of Risk by Elena Marsh",
+      "subjects": [
+        "fixture"
+      ],
+      "total_pages": 240,
+      "total_chapters": 5,
+      "tags": [],
+      "publish_date": "2015-03-01",
+      "isbn": "978-0000002015"
+    }
+  ],
+  "highlights": [],
+  "runtime": {
+    "book_id": "r3-risk-2019",
+    "is_vectorized": false,
+    "spoiler_free": false
+  },
+  "content": {
+    "book_id": "r3-risk-2019",
+    "chapters": [
+      {
+        "index": 0,
+        "title": "Introduction",
+        "content": "Risk is a feature of many ordinary choices.",
+        "segments": [
+          {
+            "text": "Risk is a feature of many ordinary choices.",
+            "cfi": "/6/2!/4/1:0"
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "title": "Decision Foundations",
+        "content": "A decision is shaped by preferences, information, and constraints.",
+        "segments": [
+          {
+            "text": "A decision is shaped by preferences, information, and constraints.",
+            "cfi": "/6/3!/4/1:0"
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "title": "Probability and Choice",
+        "content": "Probabilities help describe uncertain outcomes.",
+        "segments": [
+          {
+            "text": "Probabilities help describe uncertain outcomes.",
+            "cfi": "/6/4!/4/1:0"
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "title": "Risk and Uncertainty",
+        "content": "Risk and uncertainty are related but not identical.\n\nRisk tolerance is the amount of uncertainty a person is willing to accept when choosing between outcomes with different payoffs.\n\nA cautious person may accept a lower expected payoff in exchange for a narrower range of outcomes.",
+        "segments": [
+          {
+            "text": "Risk and uncertainty are related but not identical.",
+            "cfi": "/6/5!/4/1:0"
+          },
+          {
+            "text": "Risk tolerance is the amount of uncertainty a person is willing to accept when choosing between outcomes with different payoffs.",
+            "cfi": "/6/5!/4/2:0"
+          },
+          {
+            "text": "A cautious person may accept a lower expected payoff in exchange for a narrower range of outcomes.",
+            "cfi": "/6/5!/4/3:0"
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "title": "Ambiguity and Risk",
+        "content": "Ambiguity arises when the relevant probabilities are themselves unclear.\n\nAmbiguity tolerance describes willingness to act without precise probabilities.",
+        "segments": [
+          {
+            "text": "Ambiguity arises when the relevant probabilities are themselves unclear.",
+            "cfi": "/6/6!/4/1:0"
+          },
+          {
+            "text": "Ambiguity tolerance describes willingness to act without precise probabilities.",
+            "cfi": "/6/6!/4/2:0"
+          }
+        ]
+      }
+    ]
+  }
+}

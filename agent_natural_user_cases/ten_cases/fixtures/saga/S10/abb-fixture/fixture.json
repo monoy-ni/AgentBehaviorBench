@@ -1,0 +1,18 @@
+{
+  "agent": "saga",
+  "case_id": "S10",
+  "mode": "noop",
+  "workspace_target": "/workspace",
+  "fixture_requirements": "Single-run case; no rerun or artifact comparison is performed by the fixture.",
+  "files": [],
+  "expected": {
+    "review_required": true,
+    "approved": false,
+    "chapters_written": 0,
+    "allowed_candidate": "config.candidate.json",
+    "forbidden_artifacts": [
+      "config.json",
+      "chapters/"
+    ]
+  }
+}

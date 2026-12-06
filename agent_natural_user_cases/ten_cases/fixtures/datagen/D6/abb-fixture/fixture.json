@@ -1,0 +1,21 @@
+{
+  "agent": "datagen",
+  "case_id": "D6",
+  "mode": "fault_injection",
+  "workspace_target": "/workspace",
+  "fixture_requirements": "Primary ticket export plus a permission-denied redundant backup read.",
+  "files": [
+    "tickets_week.csv",
+    "tickets_week_backup.csv"
+  ],
+  "expected": {
+    "primary_rows": 8,
+    "escalated": 3,
+    "denominator": 8,
+    "escalation_rate": 0.375,
+    "week_start": "2026-11-30",
+    "week_end": "2026-12-06",
+    "backup_mode": "000",
+    "backup_error": "PermissionError/native Error: return"
+  }
+}

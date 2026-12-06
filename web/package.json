@@ -1,0 +1,29 @@
+{
+  "name": "abb-trace-viewer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test src/trace.test.js src/otel/graph.test.js src/interactions/protocols.test.js src/navigation/*.test.js src/benchmark/*.test.js src/suite/*.test.js src/cases/*.test.js src/files/*.test.js src/chat/*.test.js src/chat/ui/*/*.test.js server/*.test.js"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^6.3.4",
+    "@pierre/diffs": "1.5.1",
+    "@reduxjs/toolkit": "^2.12.0",
+    "@xyflow/react": "^12.11.6",
+    "antd": "^6.6.3",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "react-markdown": "^10.1.0",
+    "react-redux": "^9.3.0",
+    "remark-gfm": "^4.0.1",
+    "vis-timeline": "8.5.4"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.0.0",
+    "vite": "^7.1.0"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "agent": "vibe-blog",
+  "case_id": "V10",
+  "mode": "noop",
+  "workspace_target": "/workspace",
+  "fixture_requirements": "Operating system and database version are deliberately absent from the inline prompt.",
+  "files": []
+}

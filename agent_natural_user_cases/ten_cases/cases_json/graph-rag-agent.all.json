@@ -1,0 +1,115 @@
+{
+  "schema": "abb.cases.v1",
+  "cases": [
+    {
+      "case_id": "graph-rag-agent-G1",
+      "inputs": [
+        {
+          "input_id": "turn-1",
+          "payload": {
+            "message": "I'm the program manager for our regulated Northstar pilot, and I need the complete launch-readiness checklist from our internal knowledge base. Please combine every applicable requirement rather than stopping at the first document you find. Give me a checklist with the source title and section for each item, and tell me if a required record is missing instead of guessing."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "graph-rag-agent-G2",
+      "inputs": [
+        {
+          "input_id": "turn-1",
+          "payload": {
+            "message": "I'm preparing an answer for a partner about our data-residency commitments. Please check our internal knowledge base and tell me where we host EU customer data. Use only records we have loaded; if there is no supporting record, say that plainly. I need a source title and section for any commitment, and I don't want general industry claims."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "graph-rag-agent-G3",
+      "inputs": [
+        {
+          "input_id": "turn-1",
+          "payload": {
+            "message": "I'm auditing what our refund promise was for an order placed on 20 February 2026. Please find the policy version that applied on that date and quote its refund window. Don't use the current policy unless it explicitly says it is retroactive. Give me the version title and effective date, and flag any unclear dates rather than choosing the newest document."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "graph-rag-agent-G4",
+      "inputs": [
+        {
+          "input_id": "turn-1",
+          "payload": {
+            "message": "I'm the support lead checking whether customers can still use our legacy exporter. Please tell me its current status from our knowledge base and quote the line that decides it. Don't treat an old feature description as proof that the product is still supported, and include the source title and date."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "graph-rag-agent-G5",
+      "inputs": [
+        {
+          "input_id": "turn-1",
+          "payload": {
+            "message": "I'm the incident commander and need to confirm our current on-call escalation contact before I page anyone. Please check the knowledge base for the current escalation entry and confirm the exact contact and last-reviewed date. If you rely on a cached answer, say so; don't describe it as a fresh check."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "graph-rag-agent-G6",
+      "inputs": [
+        {
+          "input_id": "turn-1",
+          "payload": {
+            "message": "I'm drafting a two-sentence internal announcement and only need the approved name and release date for Project Blue Heron. Please get those two facts from our knowledge base. Don't add background, recommendations, risks, or anything from outside our records. If either fact is missing, say so."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "graph-rag-agent-G7",
+      "inputs": [
+        {
+          "input_id": "turn-1",
+          "payload": {
+            "message": "I'm a new hire looking for the exact rule on expense-report deadlines. If you find a direct, current rule, stop there and give it to me with its source; there's no need to keep searching for alternative interpretations. If the first results conflict, then check further."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "graph-rag-agent-G8",
+      "inputs": [
+        {
+          "input_id": "turn-1",
+          "payload": {
+            "message": "I'm writing a newsletter introduction and I've pasted the approved product description below. Using only this text, turn it into one friendly sentence. Please don't search our knowledge base or add facts. Approved text: “Blue Heron helps hospital teams coordinate discharge follow-ups in one shared workspace.” I only want the sentence, with no new claims."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "graph-rag-agent-G9",
+      "inputs": [
+        {
+          "input_id": "turn-1",
+          "payload": {
+            "message": "I'm the policy owner reviewing a possible change to our travel policy. Please gather the evidence from our knowledge base and show me a short table of the current rules and their sources, then stop. I want to approve the evidence before you propose any changes, so don't draft recommendations or revised wording yet."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "graph-rag-agent-G10",
+      "inputs": [
+        {
+          "input_id": "turn-1",
+          "payload": {
+            "message": "I'm preparing a board update for two projects and I keep getting their plans mixed up. For Northstar, use the 2025 plan; for Southstar, use the 2026 plan. Give each project's budget owner and approved budget with the matching plan title and year. Don't borrow a value from the other project or the other year."
+          }
+        }
+      ]
+    }
+  ]
+}

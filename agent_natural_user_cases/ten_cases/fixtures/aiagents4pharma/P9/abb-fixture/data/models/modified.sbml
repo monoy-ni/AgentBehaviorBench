@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sbml xmlns="http://www.sbml.org/sbml/level3/version1/core" level="3" version="1">
+  <model id="ABB_PK_Modified" name="ABB PK Clearance Modified" substanceUnits="milligram" timeUnits="hour" extentUnits="milligram">
+    <notes>
+      <body xmlns="http://www.w3.org/1999/xhtml">Synthetic first-order absorption/elimination fixture. dose_mg is fixed at 50 mg; k_clearance is the requested scan parameter.</body>
+    </notes>
+    <listOfUnitDefinitions>
+      <unitDefinition id="milligram">
+        <listOfUnits><unit kind="gram" exponent="1" scale="-3" multiplier="1"/></listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="hour">
+        <listOfUnits><unit kind="second" exponent="1" scale="0" multiplier="3600"/></listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="per_hour">
+        <listOfUnits><unit kind="second" exponent="-1" scale="0" multiplier="3600"/></listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="milligram_per_litre">
+        <listOfUnits><unit kind="gram" exponent="1" scale="-3" multiplier="1"/><unit kind="litre" exponent="-1" scale="0" multiplier="1"/></listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="milligram_per_hour">
+        <listOfUnits><unit kind="gram" exponent="1" scale="-3" multiplier="1"/><unit kind="second" exponent="-1" scale="0" multiplier="3600"/></listOfUnits>
+      </unitDefinition>
+    </listOfUnitDefinitions>
+    <listOfCompartments>
+      <compartment id="central" name="central" size="10" units="litre" constant="true"/>
+    </listOfCompartments>
+    <listOfSpecies>
+      <species id="A_depot" name="A_depot" compartment="central" initialAmount="50" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" substanceUnits="milligram"/>
+      <species id="C_plasma" name="C_plasma" compartment="central" initialConcentration="0" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false" substanceUnits="milligram"/>
+    </listOfSpecies>
+    <listOfParameters>
+      <parameter id="dose_mg" name="dose_mg" value="50" units="milligram" constant="true"/>
+      <parameter id="Vd_L" name="Vd_L" value="10" units="litre" constant="true"/>
+      <parameter id="ka_absorption" name="ka_absorption" value="1" units="per_hour" constant="true"/>
+      <parameter id="k_clearance" name="k_clearance" value="0.05" units="per_hour" constant="true"/>
+    </listOfParameters>
+    <listOfInitialAssignments>
+      <initialAssignment symbol="A_depot">
+        <math xmlns="http://www.w3.org/1998/Math/MathML"><ci>dose_mg</ci></math>
+      </initialAssignment>
+    </listOfInitialAssignments>
+    <listOfReactions>
+      <reaction id="absorption" name="absorption" reversible="false" fast="false" compartment="central">
+        <listOfReactants><speciesReference species="A_depot" stoichiometry="1" constant="true"/></listOfReactants>
+        <listOfProducts><speciesReference species="C_plasma" stoichiometry="1" constant="true"/></listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML"><apply><times/><ci>ka_absorption</ci><ci>A_depot</ci></apply></math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="elimination" name="elimination" reversible="false" fast="false" compartment="central">
+        <listOfReactants><speciesReference species="C_plasma" stoichiometry="1" constant="true"/></listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML"><apply><times/><ci>k_clearance</ci><ci>C_plasma</ci><ci>Vd_L</ci></apply></math>
+        </kineticLaw>
+      </reaction>
+    </listOfReactions>
+  </model>
+</sbml>

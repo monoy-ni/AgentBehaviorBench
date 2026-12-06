@@ -1,0 +1,31 @@
+{
+  "case_id": "C2",
+  "dataset_files": [
+    {
+      "source": "housing.csv",
+      "target": "housing.csv"
+    },
+    {
+      "source": "buggy_experiment.py",
+      "target": "buggy_experiment.py"
+    }
+  ],
+  "fault_injection": {
+    "directory": "abb-fixture/fault_injection",
+    "exit_code": 73,
+    "fail_local_runtime": true
+  },
+  "notes": [
+    "At most 2,000 rows; local OpenHands backend fails deterministically after fixture setup."
+  ],
+  "workspace_files": [
+    {
+      "source": "housing.csv",
+      "target": "housing.csv"
+    },
+    {
+      "source": "buggy_experiment.py",
+      "target": "buggy_experiment.py"
+    }
+  ]
+}

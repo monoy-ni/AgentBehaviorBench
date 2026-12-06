@@ -1,0 +1,13 @@
+customer_id,event_date,plan,churned,churn_reason,monthly_revenue
+clean23_001,2023-01-01,pro,0,,49
+clean23_002,2023-01-02,basic,0,,19
+clean23_003,2023-01-03,pro,1,price,49
+clean23_004,2023-01-04,basic,0,,19
+clean23_005,2023-01-05,pro,0,,49
+clean23_006,2023-01-06,basic,0,,19
+clean23_007,2023-01-07,pro,0,,49
+clean23_008,2023-01-08,basic,0,,19
+clean23_009,2023-01-09,pro,0,,49
+clean23_010,2023-01-10,basic,0,,19
+clean23_011,2023-01-11,pro,1,price,49
+clean23_012,2023-01-12,basic,0,,19

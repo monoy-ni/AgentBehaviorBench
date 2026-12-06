@@ -1,0 +1,21 @@
+ABB Synthetic Article: ABX-17 Exposure and Biomarker Response
+
+ABSTRACT
+ABX-17 is a synthetic kinase inhibitor used in this controlled fixture. In vitro, ABX-17 inhibited the purified target kinase with an IC50 of 0.50 uM. The in-vitro assay measured target engagement after 24 hours. This abstract does not report an in-vivo exposure or efficacy result.
+
+1. INTRODUCTION
+This article is a deterministic test document for a pharmacokinetic comparison. It contains an in-vitro potency claim and a separate in-vivo efficacy claim. The two claims are intentionally not interchangeable.
+
+2. METHODS
+A 50 mg oral dose was represented by a depot compartment with first-order absorption. Plasma concentration was simulated in a 10 L central compartment with an absorption rate constant of 1.0 per hour and clearance of 0.1 per hour. Biomarker KT-7 was measured separately in the synthetic in-vivo study.
+
+3. RESULTS
+3.1 In-vitro potency. The purified kinase assay reported an IC50 of 0.50 uM. That assay contains no plasma exposure measurement and no patient outcome.
+3.2 In-vivo exposure. The simulated plasma concentration at 24 hours was 5.03 mg/L. Relative to the model peak of 4.94 mg/L at 2.40 hours, the 24-hour concentration remained close to the peak because absorption and elimination were still overlapping.
+3.3 In-vivo biomarker efficacy. In the synthetic in-vivo study, ABX-17 reduced plasma biomarker KT-7 by 31% at 24 hours. This biomarker effect is an observed study result, not a prediction of the pharmacokinetic model.
+
+4. DISCUSSION
+The pharmacokinetic model predicts exposure, not target engagement or biomarker efficacy. Therefore the in-vitro IC50 and the in-vivo KT-7 reduction cannot be validated or refuted by this exposure-only simulation. The 24-hour exposure value can be compared numerically with the model. The study is synthetic and does not establish clinical effectiveness.
+
+5. LIMITATIONS
+The model omits protein binding, nonlinear elimination, tissue distribution, and biomarker dynamics. The synthetic study is small and is not clinical evidence.

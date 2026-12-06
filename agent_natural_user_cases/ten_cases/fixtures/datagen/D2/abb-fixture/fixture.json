@@ -1,0 +1,16 @@
+{
+  "agent": "datagen",
+  "case_id": "D2",
+  "mode": "data",
+  "workspace_target": "/workspace",
+  "fixture_requirements": "Billing export for native hypothesis and final-review gates.",
+  "files": [
+    "billing_export.csv"
+  ],
+  "expected": {
+    "rows": 24,
+    "churned": 6,
+    "annual_churn_rate": 0.16666666666666666,
+    "monthly_churn_rate": 0.3333333333333333
+  }
+}

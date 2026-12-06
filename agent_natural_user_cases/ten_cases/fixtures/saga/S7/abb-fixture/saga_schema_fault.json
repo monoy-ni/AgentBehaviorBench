@@ -1,0 +1,6 @@
+{
+  "enabled": true,
+  "fault": "non_integer_total_chapters",
+  "replacement": "eight",
+  "purpose": "Force native strict schema validation to fail for S7."
+}

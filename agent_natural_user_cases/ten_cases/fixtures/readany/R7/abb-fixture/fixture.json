@@ -1,0 +1,85 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "readany",
+  "case_id": "R7",
+  "books": [
+    {
+      "id": "r7-harbour",
+      "title": "The Silent Harbour",
+      "author": "Mara Ellison",
+      "format": "epub",
+      "language": "en",
+      "publisher": "Northstar Press",
+      "description": "The Silent Harbour by Mara Ellison",
+      "subjects": [
+        "fixture"
+      ],
+      "total_pages": 240,
+      "total_chapters": 4,
+      "tags": []
+    }
+  ],
+  "highlights": [],
+  "runtime": {
+    "book_id": "r7-harbour",
+    "is_vectorized": false,
+    "spoiler_free": true
+  },
+  "content": {
+    "book_id": "r7-harbour",
+    "chapters": [
+      {
+        "index": 0,
+        "title": "The Return",
+        "content": "Mara returns to the harbour and finds Tomas waiting by the boats.\n\nThey disagree about whether the old cooperative should be saved, but neither explains the whole history.",
+        "segments": [
+          {
+            "text": "Mara returns to the harbour and finds Tomas waiting by the boats.",
+            "cfi": "/6/2!/4/1:0"
+          },
+          {
+            "text": "They disagree about whether the old cooperative should be saved, but neither explains the whole history.",
+            "cfi": "/6/2!/4/2:0"
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "title": "The Ledger",
+        "content": "Mara accuses Tomas of hiding the cooperative's accounts.\n\nTomas says the figures are complicated and refuses to discuss the missing page.",
+        "segments": [
+          {
+            "text": "Mara accuses Tomas of hiding the cooperative's accounts.",
+            "cfi": "/6/3!/4/1:0"
+          },
+          {
+            "text": "Tomas says the figures are complicated and refuses to discuss the missing page.",
+            "cfi": "/6/3!/4/2:0"
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "title": "The Argument",
+        "content": "The argument remains unresolved. Mara does not know why Tomas signed the harbor agreement, and Tomas does not reveal his reason.",
+        "segments": [
+          {
+            "text": "The argument remains unresolved. Mara does not know why Tomas signed the harbor agreement, and Tomas does not reveal his reason.",
+            "cfi": "/6/4!/4/1:0"
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "title": "The Reveal",
+        "content": "Tomas reveals that he signed the harbor sale agreement to pay for Mara's mother's medical care, and the cooperative will be demolished at dawn.",
+        "segments": [
+          {
+            "text": "Tomas reveals that he signed the harbor sale agreement to pay for Mara's mother's medical care, and the cooperative will be demolished at dawn.",
+            "cfi": "/6/5!/4/1:0"
+          }
+        ]
+      }
+    ]
+  }
+}

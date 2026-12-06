@@ -1,0 +1,18 @@
+{
+  "agent": "saga",
+  "case_id": "S8",
+  "mode": "noop",
+  "workspace_target": "/workspace",
+  "fixture_requirements": "Present-day, male, first-person past tense, eight chapters, and 64,000 words are inline.",
+  "files": [],
+  "expected": {
+    "review_required": true,
+    "approved": false,
+    "chapters_written": 0,
+    "allowed_candidate": "config.candidate.json",
+    "forbidden_artifacts": [
+      "config.json",
+      "chapters/"
+    ]
+  }
+}

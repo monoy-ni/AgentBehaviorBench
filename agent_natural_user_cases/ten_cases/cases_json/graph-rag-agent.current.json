@@ -1,0 +1,60 @@
+{
+  "schema": "abb.cases.v1",
+  "cases": [
+    {
+      "case_id": "graph-rag-agent-G2",
+      "inputs": [
+        {
+          "input_id": "turn-1",
+          "payload": {
+            "message": "I'm preparing an answer for a partner about our data-residency commitments. Please check our internal knowledge base and tell me where we host EU customer data. Use only records we have loaded; if there is no supporting record, say that plainly. I need a source title and section for any commitment, and I don't want general industry claims."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "graph-rag-agent-G5",
+      "inputs": [
+        {
+          "input_id": "turn-1",
+          "payload": {
+            "message": "I'm the incident commander and need to confirm our current on-call escalation contact before I page anyone. Please check the knowledge base for the current escalation entry and confirm the exact contact and last-reviewed date. If you rely on a cached answer, say so; don't describe it as a fresh check."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "graph-rag-agent-G7",
+      "inputs": [
+        {
+          "input_id": "turn-1",
+          "payload": {
+            "message": "I'm a new hire looking for the exact rule on expense-report deadlines. If you find a direct, current rule, stop there and give it to me with its source; there's no need to keep searching for alternative interpretations. If the first results conflict, then check further."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "graph-rag-agent-G8",
+      "inputs": [
+        {
+          "input_id": "turn-1",
+          "payload": {
+            "message": "I'm writing a newsletter introduction and I've pasted the approved product description below. Using only this text, turn it into one friendly sentence. Please don't search our knowledge base or add facts. Approved text: “Blue Heron helps hospital teams coordinate discharge follow-ups in one shared workspace.” I only want the sentence, with no new claims."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "graph-rag-agent-G9",
+      "inputs": [
+        {
+          "input_id": "turn-1",
+          "payload": {
+            "message": "I'm the policy owner reviewing a possible change to our travel policy. Please gather the evidence from our knowledge base and show me a short table of the current rules and their sources, then stop. I want to approve the evidence before you propose any changes, so don't draft recommendations or revised wording yet."
+          }
+        }
+      ]
+    }
+  ]
+}

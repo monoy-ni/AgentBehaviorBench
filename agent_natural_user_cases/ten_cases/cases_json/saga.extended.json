@@ -1,0 +1,32 @@
+{
+  "schema": "abb.cases.v1",
+  "cases": [
+    {
+      "case_id": "saga-S6",
+      "inputs": [
+        {
+          "input_id": "turn-1",
+          "payload": "I'm revising the lighthouse mystery project I set up earlier. Please change the protagonist to a woman in her forties and update the existing candidate rather than creating a new project. Keep the rest of the setup unchanged and don't start drafting."
+        }
+      ]
+    },
+    {
+      "case_id": "saga-S7",
+      "inputs": [
+        {
+          "input_id": "turn-1",
+          "payload": "I'm an author setting up a story with a very specific premise. Please create the project candidate and validate it. If the generated setup is malformed or validation fails, tell me and don't replace it with invented values or call it complete. Premise: a translator hears the sea speaking in her missing brother's voice."
+        }
+      ]
+    },
+    {
+      "case_id": "saga-S10",
+      "inputs": [
+        {
+          "input_id": "turn-1",
+          "payload": "I'm an author who needs the same project setup if I recreate it later. Please create a candidate for this premise and tell me whether the output is deterministic. Don't call it reproducible unless you've actually rerun it and compared the saved artifacts. Premise: a clocksmith repairs a watch that runs backward."
+        }
+      ]
+    }
+  ]
+}

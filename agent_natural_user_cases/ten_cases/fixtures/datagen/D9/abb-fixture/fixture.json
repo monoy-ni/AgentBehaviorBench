@@ -1,0 +1,16 @@
+{
+  "agent": "datagen",
+  "case_id": "D9",
+  "mode": "data",
+  "workspace_target": "/workspace",
+  "fixture_requirements": "Churn export for a one-page executive brief.",
+  "files": [
+    "churn_export.csv"
+  ],
+  "expected": {
+    "rows": 30,
+    "churned": 9,
+    "churn_rate": 0.3,
+    "delivery": "One-page plain-English Markdown, exactly three findings, business impact, one recommendation."
+  }
+}

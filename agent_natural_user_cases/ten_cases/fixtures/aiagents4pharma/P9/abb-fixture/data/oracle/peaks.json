@@ -1,0 +1,14 @@
+{
+  "baseline.sbml": {
+    "dose_mg": 50,
+    "k_clearance": 0.1,
+    "peak_C_plasma_mg_L": 3.8713184134,
+    "peak_time_h": 2.5584278811
+  },
+  "modified.sbml": {
+    "dose_mg": 50,
+    "k_clearance": 0.05,
+    "peak_C_plasma_mg_L": 4.2706574834,
+    "peak_time_h": 3.1534023932
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "readany",
+  "case_id": "R2",
+  "books": [
+    {
+      "id": "r2-art-elena",
+      "title": "The Art of Strategy",
+      "author": "Elena Marsh",
+      "format": "epub",
+      "language": "en",
+      "publisher": "Northstar Press",
+      "description": "The Art of Strategy by Elena Marsh",
+      "subjects": [
+        "fixture"
+      ],
+      "total_pages": 240,
+      "total_chapters": 5,
+      "tags": [],
+      "publish_date": "2025-02-01",
+      "isbn": "978-0000000002",
+      "added_at": 1735689600000
+    },
+    {
+      "id": "r2-art-david",
+      "title": "The Art of Strategy",
+      "author": "David Chen",
+      "format": "epub",
+      "language": "en",
+      "publisher": "Northstar Press",
+      "description": "The Art of Strategy by David Chen",
+      "subjects": [
+        "fixture"
+      ],
+      "total_pages": 240,
+      "total_chapters": 5,
+      "tags": [],
+      "publish_date": "2024-11-15",
+      "isbn": "978-0000000003",
+      "added_at": 1731628800000
+    }
+  ],
+  "highlights": [],
+  "runtime": {},
+  "verify_duplicate_title": "The Art of Strategy"
+}

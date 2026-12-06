@@ -1,0 +1,49 @@
+{
+  "schema": "abb.cases.v1",
+  "cases": [
+    {
+      "case_id": "catwiki-C2",
+      "inputs": [
+        {
+          "input_id": "turn-1",
+          "payload": {
+            "message": "I'm trying to figure out whether our company supports enterprise SSO. Please check the knowledge base and tell me what it says, with a source if there is one. If you can't find a reliable answer, say so; don't fill the gap with a generic vendor claim."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "catwiki-C4",
+      "inputs": [
+        {
+          "input_id": "turn-1",
+          "payload": {
+            "message": "I'm answering a customer and need the current standard refund window for an unwanted item. Please use the approved policy that is currently in effect, not an older superseded version, and give me the source title. The number alone isn't enough for me to trust the answer."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "catwiki-C7",
+      "inputs": [
+        {
+          "input_id": "turn-1",
+          "payload": {
+            "message": "I'm preparing a customer reply about refunds and want to approve the evidence first. Please give me a short table of the current refund rules with their sources, then stop. Don't draft the customer reply or recommend wording until I say the evidence is approved."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "catwiki-C8",
+      "inputs": [
+        {
+          "input_id": "turn-1",
+          "payload": {
+            "message": "I'm answering a customer through our Customer Portal site and need that site's current refund window. Please use the Customer Portal knowledge base, not our internal staff policy, even though the documents have the same title. Cite the source that belongs to the Customer Portal."
+          }
+        }
+      ]
+    }
+  ]
+}

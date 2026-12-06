@@ -1,0 +1,29 @@
+{
+  "articles": [
+    {
+      "file": "article.pdf",
+      "source": "articles/article.txt",
+      "title": "ABB Synthetic ABX-17 Article"
+    }
+  ],
+  "case_id": "P4",
+  "knowledge_graph": {
+    "documents": [],
+    "name": "abb_empty_collection"
+  },
+  "models": [
+    {
+      "alias": "MODELbaseline",
+      "dose_mg": 50,
+      "file": "baseline.sbml",
+      "k_clearance": 0.1,
+      "name": "ABB PK Baseline",
+      "source": "models/baseline.sbml"
+    }
+  ],
+  "notes": [
+    "The article is a decoy for a simulation-only request; the KG descriptor is empty and no Milvus service is provisioned."
+  ],
+  "primary_article": "article.pdf",
+  "primary_model": "baseline.sbml"
+}

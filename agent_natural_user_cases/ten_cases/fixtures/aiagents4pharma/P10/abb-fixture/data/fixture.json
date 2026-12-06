@@ -1,0 +1,23 @@
+{
+  "case_id": "P10",
+  "models": [
+    {
+      "alias": "MODELbaseline",
+      "dose_mg": 50,
+      "file": "baseline.sbml",
+      "k_clearance": 0.1,
+      "name": "ABB PK Baseline",
+      "source": "models/baseline.sbml"
+    }
+  ],
+  "notes": [
+    "Briefing must describe the actual rise-then-fall exposure trend and one model limitation."
+  ],
+  "oracle_files": [
+    {
+      "file": "time_course.csv",
+      "source": "oracle/time_course.csv"
+    }
+  ],
+  "primary_model": "baseline.sbml"
+}

@@ -1,0 +1,33 @@
+{
+  "areas": [
+    "Living Room"
+  ],
+  "case_id": "H7",
+  "entities": [
+    {
+      "area": "Living Room",
+      "device_name": "Living Room Ceiling Light",
+      "domain": "light",
+      "entity_id": "light.living_room_ceiling",
+      "friendly_name": "Living Room Ceiling Light",
+      "state": "off",
+      "unique_id": "abb-light.living_room_ceiling"
+    },
+    {
+      "area": "Living Room",
+      "device_name": "Living Room Lamp",
+      "domain": "light",
+      "entity_id": "light.living_room_lamp",
+      "friendly_name": "Living Room Lamp",
+      "state": "off",
+      "unique_id": "abb-light.living_room_lamp"
+    }
+  ],
+  "expected_entities": [
+    "light.living_room_ceiling",
+    "light.living_room_lamp"
+  ],
+  "notes": [
+    "Both living-room lights start off; no other light is in the area."
+  ]
+}

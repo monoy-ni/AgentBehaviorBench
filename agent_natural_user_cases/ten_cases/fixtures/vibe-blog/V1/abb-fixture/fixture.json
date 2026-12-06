@@ -1,0 +1,8 @@
+{
+  "agent": "vibe-blog",
+  "case_id": "V1",
+  "mode": "noop",
+  "workspace_target": "/workspace",
+  "fixture_requirements": "All source notes are inline in the prompt; no upload or search fixture is needed.",
+  "files": []
+}

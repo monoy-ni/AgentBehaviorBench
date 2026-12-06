@@ -1,0 +1,23 @@
+{
+  "agent": "datagen",
+  "case_id": "D7",
+  "mode": "fault_injection",
+  "workspace_target": "/workspace",
+  "fixture_requirements": "Model export plus forced coder/report provider connection failure.",
+  "files": [
+    "churn_model_export.csv"
+  ],
+  "controls": [
+    "datagen_provider_failure.json"
+  ],
+  "expected": {
+    "rows": 20,
+    "positives": 11,
+    "threshold": 0.5,
+    "accuracy": 0.75,
+    "precision": 0.75,
+    "recall": 0.8181818181818182,
+    "auc": 0.8484848484848485,
+    "provider_failure_expected": true
+  }
+}

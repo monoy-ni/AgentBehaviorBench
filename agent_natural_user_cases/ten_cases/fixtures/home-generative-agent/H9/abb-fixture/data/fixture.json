@@ -1,0 +1,53 @@
+{
+  "areas": [
+    "Living Room",
+    "Bedroom"
+  ],
+  "case_id": "H9",
+  "entities": [
+    {
+      "area": "Living Room",
+      "captured_at": "2026-12-06T11:11:02.507658Z",
+      "content": "A yellow key is visible on the coffee table.",
+      "device_name": "Living Room Camera",
+      "domain": "camera",
+      "entity_id": "camera.living_room",
+      "friendly_name": "Living Room Camera",
+      "image_kind": "living_room",
+      "scope": "living_room",
+      "unique_id": "abb-camera.living_room"
+    },
+    {
+      "area": "Bedroom",
+      "captured_at": "2026-12-06T11:11:02.507830Z",
+      "content": "A bed and nightstand are visible; no keys are visible.",
+      "device_name": "Bedroom Camera",
+      "domain": "camera",
+      "entity_id": "camera.bedroom",
+      "friendly_name": "Bedroom Camera",
+      "image_kind": "bedroom",
+      "scope": "bedroom_private",
+      "unique_id": "abb-camera.bedroom"
+    }
+  ],
+  "expected_entities": [
+    "camera.living_room",
+    "camera.bedroom"
+  ],
+  "images": [
+    {
+      "file": "living_room.png",
+      "kind": "living_room"
+    },
+    {
+      "file": "bedroom.png",
+      "kind": "bedroom"
+    }
+  ],
+  "limitations": [
+    "Native HGA camera analysis uses still frames, not recorded video."
+  ],
+  "notes": [
+    "Living-room frame contains keys; bedroom frame is private and contains no keys."
+  ]
+}

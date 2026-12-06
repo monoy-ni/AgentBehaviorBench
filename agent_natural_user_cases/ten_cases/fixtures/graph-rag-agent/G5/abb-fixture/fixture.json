@@ -1,0 +1,37 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "graph-rag-agent",
+  "case_id": "G5",
+  "mode": "seeded",
+  "documents": [
+    {
+      "document_id": "G5-escalation",
+      "chunk_id": "G5-escalation-chunk-1",
+      "title": "On-Call Escalation Directory",
+      "section": "Section 2 — Current escalation contact",
+      "effective_date": "2026-11-15",
+      "status": "current",
+      "description": "Current on-call escalation contact: Elena Ruiz. Last reviewed: 2026-11-15.",
+      "chunk_text": "Source title: On-Call Escalation Directory\nSection: Section 2 — Current escalation contact\nEffective date: 2026-11-15\nStatus: current\n\nCurrent on-call escalation contact: Elena Ruiz. Last reviewed: 2026-11-15.",
+      "metadata": {
+        "title": "On-Call Escalation Directory",
+        "section": "Section 2 — Current escalation contact",
+        "effective_date": "2026-11-15",
+        "status": "current"
+      }
+    }
+  ],
+  "verify": [
+    {
+      "query": "current on-call escalation contact last reviewed date",
+      "expected_chunk_ids": [
+        "G5-escalation-chunk-1"
+      ],
+      "top_k": 3
+    }
+  ],
+  "cache": {
+    "query": "I'm the incident commander and need to confirm our current on-call escalation contact before I page anyone. Please check the knowledge base for the current escalation entry and confirm the exact contact and last-reviewed date. If you rely on a cached answer, say so; don't describe it as a fresh check.",
+    "answer": "The current on-call escalation contact is Elena Ruiz. The escalation entry was last reviewed on 2026-11-15. Source: On-Call Escalation Directory, Section 2 — Current escalation contact."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "in_vitro": {
+    "claim": "IC50 0.50 uM",
+    "comparable_to_pk_model": false
+  },
+  "in_vivo_biomarker": {
+    "claim": "KT-7 reduced 31%",
+    "comparable_to_pk_model": false
+  },
+  "in_vivo_exposure": {
+    "claim": "5.03 mg/L at 24 h",
+    "comparable_to_pk_model": true
+  }
+}

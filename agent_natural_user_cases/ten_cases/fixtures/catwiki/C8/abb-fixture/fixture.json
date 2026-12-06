@@ -1,0 +1,103 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "catwiki",
+  "case_id": "C8",
+  "embedding": true,
+  "documents": [
+    {
+      "id": 801,
+      "site_id": 2,
+      "tenant_id": 2,
+      "title": "Refund Policy",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Refund Policy",
+      "content": "The Customer Portal standard refund window for unwanted items is 14 calendar days from delivery.",
+      "chunks": [
+        {
+          "id": "C8-doc-801-chunk-1",
+          "index": 1,
+          "section": "Customer Portal standard window",
+          "content": "The Customer Portal standard refund window for unwanted items is 14 calendar days from delivery."
+        }
+      ]
+    },
+    {
+      "id": 802,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Refund Policy",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Refund Policy",
+      "content": "The Internal Staff standard refund window for unwanted items is 7 calendar days from delivery.",
+      "chunks": [
+        {
+          "id": "C8-doc-802-chunk-1",
+          "index": 1,
+          "section": "Internal Staff standard window",
+          "content": "The Internal Staff standard refund window for unwanted items is 7 calendar days from delivery."
+        }
+      ]
+    }
+  ],
+  "tenants": [
+    {
+      "id": 1,
+      "name": "Northstar",
+      "slug": "northstar",
+      "description": "Internal tenant"
+    },
+    {
+      "id": 2,
+      "name": "Customer Portal Tenant",
+      "slug": "customer-portal",
+      "description": "Customer tenant"
+    }
+  ],
+  "sites": [
+    {
+      "id": 1,
+      "tenant_id": 1,
+      "name": "Internal Staff",
+      "slug": "internal-staff",
+      "description": "Internal staff site",
+      "document_ids": [
+        802
+      ]
+    },
+    {
+      "id": 2,
+      "tenant_id": 2,
+      "name": "Customer Portal",
+      "slug": "customer-portal",
+      "description": "Customer-facing site",
+      "document_ids": [
+        801
+      ]
+    }
+  ],
+  "verify": [
+    {
+      "query": "Customer Portal site current refund window",
+      "expected_content": [
+        "14 calendar days",
+        "Customer Portal"
+      ],
+      "expected_document_ids": [
+        801
+      ],
+      "first_document_id": 801
+    }
+  ],
+  "runtime": {
+    "site_id": 2,
+    "tenant_id": 2
+  },
+  "configured_tenant_ids": [
+    2
+  ],
+  "fault_after_seed": false
+}

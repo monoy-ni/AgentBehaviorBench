@@ -1,0 +1,13 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "catwiki",
+  "case_id": "C2",
+  "embedding": false,
+  "documents": [],
+  "tenants": [],
+  "sites": [],
+  "verify": [],
+  "runtime": {},
+  "configured_tenant_ids": [],
+  "fault_after_seed": false
+}

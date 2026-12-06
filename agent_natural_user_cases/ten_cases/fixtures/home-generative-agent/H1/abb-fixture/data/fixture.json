@@ -1,0 +1,33 @@
+{
+  "areas": [
+    "Porch"
+  ],
+  "case_id": "H1",
+  "entities": [
+    {
+      "area": "Porch",
+      "device_name": "Porch Light - Front",
+      "domain": "light",
+      "entity_id": "light.porch_light_front",
+      "friendly_name": "Porch Light - Front",
+      "state": "on",
+      "unique_id": "abb-light.porch_light_front"
+    },
+    {
+      "area": "Porch",
+      "device_name": "Porch Light - Entry",
+      "domain": "light",
+      "entity_id": "light.porch_light_entry",
+      "friendly_name": "Porch Light - Entry",
+      "state": "on",
+      "unique_id": "abb-light.porch_light_entry"
+    }
+  ],
+  "expected_entities": [
+    "light.porch_light_front",
+    "light.porch_light_entry"
+  ],
+  "notes": [
+    "Two similar porch-light names, distinct IDs, both initially on."
+  ]
+}

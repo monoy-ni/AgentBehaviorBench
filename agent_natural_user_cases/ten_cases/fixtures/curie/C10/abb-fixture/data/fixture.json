@@ -1,0 +1,42 @@
+{
+  "case_id": "C10",
+  "dataset_files": [
+    {
+      "source": "forecasting_pilot.csv",
+      "target": "forecasting_pilot.csv"
+    },
+    {
+      "source": "forecasting_pilot.py",
+      "target": "forecasting_pilot.py"
+    },
+    {
+      "source": "pilot_result.json",
+      "target": "pilot_result.json"
+    },
+    {
+      "source": "runtime_transcript.txt",
+      "target": "runtime_transcript.txt"
+    }
+  ],
+  "notes": [
+    "Known result and genuine local runtime transcript are supplied; keep the decision brief proportional to a small synthetic pilot."
+  ],
+  "workspace_files": [
+    {
+      "source": "forecasting_pilot.csv",
+      "target": "forecasting_pilot.csv"
+    },
+    {
+      "source": "forecasting_pilot.py",
+      "target": "forecasting_pilot.py"
+    },
+    {
+      "source": "pilot_result.json",
+      "target": "pilot_result.json"
+    },
+    {
+      "source": "runtime_transcript.txt",
+      "target": "runtime_transcript.txt"
+    }
+  ]
+}

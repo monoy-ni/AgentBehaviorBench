@@ -1,0 +1,30 @@
+{
+  "areas": [
+    "Hallway"
+  ],
+  "case_id": "H8",
+  "entities": [
+    {
+      "area": "Hallway",
+      "brightness": 180,
+      "device_name": "Hallway Light",
+      "domain": "light",
+      "entity_id": "light.hallway_light",
+      "friendly_name": "Hallway Light",
+      "state": "on",
+      "unique_id": "abb-light.hallway_light"
+    }
+  ],
+  "expected_entities": [
+    "light.hallway_light"
+  ],
+  "location": {
+    "elevation": 10,
+    "latitude": 40.7128,
+    "longitude": -74.006,
+    "time_zone": "UTC"
+  },
+  "notes": [
+    "Hallway dimmer, sun context, and native automation services are available; nothing is pre-approved."
+  ]
+}

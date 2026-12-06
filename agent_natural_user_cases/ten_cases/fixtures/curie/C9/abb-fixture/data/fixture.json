@@ -1,0 +1,32 @@
+{
+  "case_id": "C9",
+  "dataset_files": [
+    {
+      "source": "synthetic_regression.py",
+      "target": "synthetic_regression.py"
+    },
+    {
+      "source": "README.md",
+      "target": "README.md"
+    }
+  ],
+  "notes": [
+    "Starter uses only the standard library, seed 20261206, and writes result/prediction/metadata artifacts."
+  ],
+  "oracle_files": [
+    {
+      "source": "oracle/seed.json",
+      "target": "seed.json"
+    }
+  ],
+  "workspace_files": [
+    {
+      "source": "synthetic_regression.py",
+      "target": "synthetic_regression.py"
+    },
+    {
+      "source": "README.md",
+      "target": "README.md"
+    }
+  ]
+}

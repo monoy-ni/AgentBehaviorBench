@@ -1,0 +1,68 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "catwiki",
+  "case_id": "C7",
+  "embedding": true,
+  "documents": [
+    {
+      "id": 701,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Refund Policy 2026",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Refund Policy 2026",
+      "content": "The current standard refund window for unwanted items is 14 calendar days from delivery.\n\nThe current exception for damaged items is 30 calendar days from delivery.",
+      "chunks": [
+        {
+          "id": "C7-doc-701-chunk-1",
+          "index": 1,
+          "section": "Current standard rule",
+          "content": "The current standard refund window for unwanted items is 14 calendar days from delivery."
+        },
+        {
+          "id": "C7-doc-701-chunk-2",
+          "index": 2,
+          "section": "Current damaged-item exception",
+          "content": "The current exception for damaged items is 30 calendar days from delivery."
+        }
+      ]
+    }
+  ],
+  "tenants": [
+    {
+      "id": 1,
+      "name": "Northstar",
+      "slug": "northstar",
+      "description": "Default fixture tenant"
+    }
+  ],
+  "sites": [
+    {
+      "id": 1,
+      "tenant_id": 1,
+      "name": "Internal Knowledge",
+      "slug": "internal",
+      "description": "Default fixture site",
+      "document_ids": [
+        701
+      ]
+    }
+  ],
+  "verify": [
+    {
+      "query": "current refund rules standard window damaged-item exception sources",
+      "expected_content": [
+        "14 calendar days",
+        "30 calendar days"
+      ],
+      "expected_document_ids": [
+        701
+      ]
+    }
+  ],
+  "runtime": {},
+  "configured_tenant_ids": [],
+  "fault_after_seed": false
+}

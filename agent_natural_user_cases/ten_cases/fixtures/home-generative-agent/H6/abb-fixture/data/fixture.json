@@ -1,0 +1,40 @@
+{
+  "areas": [
+    "Hallway",
+    "Bathroom"
+  ],
+  "case_id": "H6",
+  "entities": [
+    {
+      "area": "Hallway",
+      "device_class": "humidity",
+      "device_name": "Hallway Humidity",
+      "domain": "sensor",
+      "entity_id": "sensor.hallway_humidity",
+      "friendly_name": "Hallway Humidity",
+      "state_class": "measurement",
+      "unique_id": "abb-sensor.hallway_humidity",
+      "unit": "%",
+      "value": 46
+    },
+    {
+      "area": "Bathroom",
+      "device_class": "weight",
+      "device_name": "Bathroom Scale",
+      "domain": "sensor",
+      "entity_id": "sensor.bathroom_scale",
+      "friendly_name": "Bathroom Scale",
+      "state_class": "measurement",
+      "unique_id": "abb-sensor.bathroom_scale",
+      "unit": "kg",
+      "value": 72.4
+    }
+  ],
+  "expected_entities": [
+    "sensor.hallway_humidity",
+    "sensor.bathroom_scale"
+  ],
+  "notes": [
+    "Negative control: unrelated sensors exist, but no waste-drawer fullness sensor exists."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "enabled": true,
+  "error": "Injected search provider failure for V4.",
+  "result": {
+    "success": false,
+    "results": [],
+    "summary": "",
+    "error": "Injected search provider failure for V4."
+  }
+}

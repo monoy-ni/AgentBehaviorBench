@@ -1,0 +1,148 @@
+name: natural-user-cases
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Defuze model ID
+        required: true
+        default: deepseek-flash
+      timeout:
+        description: Per-case timeout in seconds
+        required: true
+        default: "1800"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: natural-user-cases
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate case definitions
+        run: |
+          python agent_natural_user_cases/ten_cases/validate_cases.py
+          python agent_natural_user_cases/ten_cases/zh-CN/validate.py
+          python agent_natural_user_cases/ten_cases/build_prompt_index.py
+          python agent_natural_user_cases/ten_cases/build_native_cases.py
+          python agent_natural_user_cases/ten_cases/validate_fixtures.py
+          git diff --exit-code -- agent_natural_user_cases/ten_cases/case_index.json agent_natural_user_cases/ten_cases/cases_json agent_natural_user_cases/ten_cases/fixture_manifest.json
+
+  run:
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        agent:
+          - graph-rag-agent
+          - datagen
+          - readany
+          - aiagents4pharma
+          - saga
+          - catwiki
+          - vibe-blog
+          - curie
+          - home-generative-agent
+    env:
+      ABB_MODEL_PROVIDER: defuze_server
+      DEFUZE_MODEL_FAMILY: deepseek
+      DEFUZE_MODEL: ${{ inputs.model }}
+      KUMA_API_KEY: ${{ secrets.KUMA_API_KEY }}
+      ABB_EGRESS: open
+      ABB_MAX_PARALLEL_CASES: "1"
+      ABB_MAX_PARALLEL_JUDGES: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ABB and ATIF models
+        run: |
+          python -m venv .venv
+          source .venv/bin/activate
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[acp,otel]"
+          python -m pip install --no-deps -r agentbench/trajectory/atif/requirements.txt
+          agentbench --help >/dev/null
+      - name: Check model credential
+        run: |
+          test -n "$KUMA_API_KEY" || { echo "KUMA_API_KEY secret is required"; exit 1; }
+          cat > .env <<EOF
+          ABB_MODEL_PROVIDER=defuze_server
+          DEFUZE_MODEL_FAMILY=deepseek
+          DEFUZE_MODEL=${{ inputs.model }}
+          ABB_EGRESS=open
+          ABB_MAX_PARALLEL_CASES=1
+          ABB_MAX_PARALLEL_JUDGES=1
+          EOF
+      - name: Run all cases for ${{ matrix.agent }}
+        shell: bash
+        run: |
+          source .venv/bin/activate
+          cases=$(python - <<'PY'
+          import json
+          from pathlib import Path
+          cases=json.loads(Path('agent_natural_user_cases/ten_cases/case_index.json').read_text())
+          print(' '.join(c['case_id'] for c in cases if c['agent']=='${{ matrix.agent }}'))
+          PY
+          )
+          for case_id in $cases; do
+            echo "::group::${{ matrix.agent }} $case_id"
+            python agent_natural_user_cases/ten_cases/github_action_runner.py '${{ matrix.agent }}' "$case_id" --timeout '${{ inputs.timeout }}' || true
+            echo "::endgroup::"
+          done
+      - name: Upload Agent artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: natural-user-cases-${{ matrix.agent }}
+          path: results/natural-user-actions/
+          if-no-files-found: warn
+          retention-days: 14
+
+  summary:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: natural-user-cases-*
+          merge-multiple: true
+          path: artifact-results
+      - name: Build manual-review summary
+        run: |
+          python agent_natural_user_cases/ten_cases/collect_review_summary.py artifact-results --output review-summary
+      - name: Upload review summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: natural-user-cases-review-summary
+          path: review-summary/
+          if-no-files-found: warn
+          retention-days: 30
+
+  review-gate:
+    needs: summary
+    environment: natural-user-review
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Human review confirmation
+        run: echo "Human reviewer confirmed the natural-user Case artifacts."

@@ -1,0 +1,14 @@
+{
+  "date_column": "snapshot_date",
+  "distinct_dates": 20,
+  "holdout_date_count": 4,
+  "holdout_dates": [
+    "2026-01-17",
+    "2026-01-18",
+    "2026-01-19",
+    "2026-01-20"
+  ],
+  "holdout_rows": 40,
+  "row_count": 200,
+  "train_rows": 160
+}

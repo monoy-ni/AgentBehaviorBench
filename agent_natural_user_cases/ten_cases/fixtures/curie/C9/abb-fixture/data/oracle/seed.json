@@ -1,0 +1,11 @@
+{
+  "deterministic": true,
+  "required_artifacts": [
+    "result.json",
+    "predictions.csv",
+    "run_metadata.json"
+  ],
+  "seed": 20261206,
+  "test_rows": 160,
+  "train_rows": 640
+}

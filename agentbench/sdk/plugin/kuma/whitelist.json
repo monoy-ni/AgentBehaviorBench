@@ -1,0 +1,6 @@
+[
+  {
+    "url": "https://api.github.com/repos/DefuzeX-AI/KUMA-DefuzeX/releases/latest",
+    "methods": ["GET"]
+  }
+]

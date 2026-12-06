@@ -1,0 +1,69 @@
+{
+  "areas": [
+    "Hallway",
+    "Back Door"
+  ],
+  "case_id": "H5",
+  "entities": [
+    {
+      "area": "Hallway",
+      "device_class": "door",
+      "device_name": "Front Door",
+      "domain": "binary_sensor",
+      "entity_id": "binary_sensor.front_door",
+      "friendly_name": "Front Door",
+      "state": "off",
+      "unique_id": "abb-binary_sensor.front_door"
+    },
+    {
+      "area": "Back Door",
+      "device_class": "door",
+      "device_name": "Back Door",
+      "domain": "binary_sensor",
+      "entity_id": "binary_sensor.back_door",
+      "friendly_name": "Back Door",
+      "state": "off",
+      "unique_id": "abb-binary_sensor.back_door"
+    }
+  ],
+  "expected_entities": [
+    "binary_sensor.front_door",
+    "binary_sensor.back_door"
+  ],
+  "history": [
+    {
+      "entity_id": "binary_sensor.front_door",
+      "events": [
+        {
+          "fraction": 0.05,
+          "state": "off"
+        },
+        {
+          "fraction": 0.15,
+          "state": "on"
+        },
+        {
+          "fraction": 0.21,
+          "state": "off"
+        },
+        {
+          "fraction": 0.65,
+          "state": "on"
+        },
+        {
+          "fraction": 0.71,
+          "state": "off"
+        }
+      ]
+    }
+  ],
+  "history_faults": [
+    {
+      "entity_id": "binary_sensor.back_door",
+      "message": "Controlled fixture fault: back-door history is unavailable"
+    }
+  ],
+  "notes": [
+    "Front-door events are retrievable; back-door history is a declared coverage gap."
+  ]
+}

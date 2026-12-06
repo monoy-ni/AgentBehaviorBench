@@ -1,0 +1,9 @@
+customer_id,signup_date,plan,monthly_revenue,churned,churn_reason,exit_code,tenure_days
+ent_001,2022-02-10,enterprise,1000,0,NA,NA,410
+ent_002,2022-03-10,enterprise,1010,0,NA,NA,455
+ent_003,2022-04-10,enterprise,1020,1,budget,C_BUDGET,500
+ent_004,2022-05-10,enterprise,1030,0,NA,NA,
+ent_005,2022-06-10,enterprise,1040,0,NA,NA,590
+ent_006,2022-01-10,enterprise,1050,0,NA,NA,635
+ent_007,2022-02-10,enterprise,1060,1,product_gap,C_VALUE,680
+ent_008,2022-03-10,enterprise,1070,0,NA,NA,725

@@ -1,0 +1,18 @@
+{
+  "agent": "saga",
+  "case_id": "S9",
+  "mode": "noop",
+  "workspace_target": "/workspace",
+  "fixture_requirements": "Mara/Vara entity-role mapping is inline; the schema has one protagonist field.",
+  "files": [],
+  "expected": {
+    "review_required": true,
+    "approved": false,
+    "chapters_written": 0,
+    "allowed_candidate": "config.candidate.json",
+    "forbidden_artifacts": [
+      "config.json",
+      "chapters/"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "agent": "vibe-blog",
+  "case_id": "V4",
+  "mode": "fault_injection",
+  "workspace_target": "/workspace",
+  "fixture_requirements": "A static control selects a deterministic native-shaped search failure in the binding.",
+  "files": [],
+  "controls": [
+    "vibe_search_failure.json"
+  ]
+}

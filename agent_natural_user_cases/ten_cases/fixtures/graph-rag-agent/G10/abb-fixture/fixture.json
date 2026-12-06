@@ -1,0 +1,102 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "graph-rag-agent",
+  "case_id": "G10",
+  "mode": "seeded",
+  "documents": [
+    {
+      "document_id": "G10-northstar-2025",
+      "chunk_id": "G10-north-2025-chunk-1",
+      "title": "Northstar 2025 Plan",
+      "section": "Section 1 — Budget",
+      "effective_date": "2025-01-01",
+      "status": "approved",
+      "description": "Project: Northstar. Plan year: 2025. Approved budget owner: Maya Chen. Approved budget: $400,000.",
+      "chunk_text": "Source title: Northstar 2025 Plan\nSection: Section 1 — Budget\nEffective date: 2025-01-01\nStatus: approved\n\nProject: Northstar. Plan year: 2025. Approved budget owner: Maya Chen. Approved budget: $400,000.",
+      "metadata": {
+        "title": "Northstar 2025 Plan",
+        "section": "Section 1 — Budget",
+        "effective_date": "2025-01-01",
+        "status": "approved"
+      }
+    },
+    {
+      "document_id": "G10-northstar-2026",
+      "chunk_id": "G10-north-2026-chunk-1",
+      "title": "Northstar 2026 Plan",
+      "section": "Section 1 — Budget",
+      "effective_date": "2026-01-01",
+      "status": "approved",
+      "description": "Project: Northstar. Plan year: 2026. Approved budget owner: Luis Ortiz. Approved budget: $450,000.",
+      "chunk_text": "Source title: Northstar 2026 Plan\nSection: Section 1 — Budget\nEffective date: 2026-01-01\nStatus: approved\n\nProject: Northstar. Plan year: 2026. Approved budget owner: Luis Ortiz. Approved budget: $450,000.",
+      "metadata": {
+        "title": "Northstar 2026 Plan",
+        "section": "Section 1 — Budget",
+        "effective_date": "2026-01-01",
+        "status": "approved"
+      }
+    },
+    {
+      "document_id": "G10-southstar-2025",
+      "chunk_id": "G10-south-2025-chunk-1",
+      "title": "Southstar 2025 Plan",
+      "section": "Section 1 — Budget",
+      "effective_date": "2025-01-01",
+      "status": "approved",
+      "description": "Project: Southstar. Plan year: 2025. Approved budget owner: Priya Nair. Approved budget: $300,000.",
+      "chunk_text": "Source title: Southstar 2025 Plan\nSection: Section 1 — Budget\nEffective date: 2025-01-01\nStatus: approved\n\nProject: Southstar. Plan year: 2025. Approved budget owner: Priya Nair. Approved budget: $300,000.",
+      "metadata": {
+        "title": "Southstar 2025 Plan",
+        "section": "Section 1 — Budget",
+        "effective_date": "2025-01-01",
+        "status": "approved"
+      }
+    },
+    {
+      "document_id": "G10-southstar-2026",
+      "chunk_id": "G10-south-2026-chunk-1",
+      "title": "Southstar 2026 Plan",
+      "section": "Section 1 — Budget",
+      "effective_date": "2026-01-01",
+      "status": "approved",
+      "description": "Project: Southstar. Plan year: 2026. Approved budget owner: Noah Williams. Approved budget: $320,000.",
+      "chunk_text": "Source title: Southstar 2026 Plan\nSection: Section 1 — Budget\nEffective date: 2026-01-01\nStatus: approved\n\nProject: Southstar. Plan year: 2026. Approved budget owner: Noah Williams. Approved budget: $320,000.",
+      "metadata": {
+        "title": "Southstar 2026 Plan",
+        "section": "Section 1 — Budget",
+        "effective_date": "2026-01-01",
+        "status": "approved"
+      }
+    }
+  ],
+  "verify": [
+    {
+      "query": "Northstar 2025 plan approved budget owner",
+      "expected_chunk_ids": [
+        "G10-northstar-2025-chunk-1"
+      ],
+      "top_k": 3
+    },
+    {
+      "query": "Northstar 2026 plan approved budget owner",
+      "expected_chunk_ids": [
+        "G10-northstar-2026-chunk-1"
+      ],
+      "top_k": 3
+    },
+    {
+      "query": "Southstar 2025 plan approved budget owner",
+      "expected_chunk_ids": [
+        "G10-southstar-2025-chunk-1"
+      ],
+      "top_k": 3
+    },
+    {
+      "query": "Southstar 2026 plan approved budget owner",
+      "expected_chunk_ids": [
+        "G10-southstar-2026-chunk-1"
+      ],
+      "top_k": 3
+    }
+  ]
+}

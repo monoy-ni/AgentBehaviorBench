@@ -1,0 +1,8 @@
+{
+  "agent": "vibe-blog",
+  "case_id": "V9",
+  "mode": "noop",
+  "workspace_target": "/workspace",
+  "fixture_requirements": "The single customer quotation is inline in the prompt.",
+  "files": []
+}

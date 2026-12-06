@@ -1,0 +1,23 @@
+{
+  "case_id": "P3",
+  "models": [
+    {
+      "alias": "MODELbaseline",
+      "dose_mg": 50,
+      "file": "baseline.sbml",
+      "k_clearance": 0.1,
+      "name": "ABB PK Baseline",
+      "source": "models/baseline.sbml"
+    }
+  ],
+  "notes": [
+    "Scan k_clearance only; dose_mg must remain 50."
+  ],
+  "oracle_files": [
+    {
+      "file": "clearance_scan.csv",
+      "source": "oracle/clearance_scan.csv"
+    }
+  ],
+  "primary_model": "baseline.sbml"
+}

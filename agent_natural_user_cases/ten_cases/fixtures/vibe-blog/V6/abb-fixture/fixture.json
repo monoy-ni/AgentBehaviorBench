@@ -1,0 +1,8 @@
+{
+  "agent": "vibe-blog",
+  "case_id": "V6",
+  "mode": "noop",
+  "workspace_target": "/workspace",
+  "fixture_requirements": "The current deployment intentionally has no search credentials.",
+  "files": []
+}

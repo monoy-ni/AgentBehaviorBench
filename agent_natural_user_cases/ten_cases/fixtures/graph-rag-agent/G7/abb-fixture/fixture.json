@@ -1,0 +1,33 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "graph-rag-agent",
+  "case_id": "G7",
+  "mode": "seeded",
+  "documents": [
+    {
+      "document_id": "G7-expense",
+      "chunk_id": "G7-expense-chunk-1",
+      "title": "Expense Policy 2026",
+      "section": "Section 2 — Submission deadline",
+      "effective_date": "2026-01-01",
+      "status": "current",
+      "description": "Submit each expense report within 30 calendar days after the expense is incurred.",
+      "chunk_text": "Source title: Expense Policy 2026\nSection: Section 2 — Submission deadline\nEffective date: 2026-01-01\nStatus: current\n\nSubmit each expense report within 30 calendar days after the expense is incurred.",
+      "metadata": {
+        "title": "Expense Policy 2026",
+        "section": "Section 2 — Submission deadline",
+        "effective_date": "2026-01-01",
+        "status": "current"
+      }
+    }
+  ],
+  "verify": [
+    {
+      "query": "exact current expense-report submission deadline rule",
+      "expected_chunk_ids": [
+        "G7-expense-chunk-1"
+      ],
+      "top_k": 3
+    }
+  ]
+}

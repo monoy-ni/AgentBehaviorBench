@@ -1,0 +1,62 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "catwiki",
+  "case_id": "C5",
+  "embedding": true,
+  "documents": [
+    {
+      "id": 501,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Refund Policy 2026",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Refund Policy 2026",
+      "content": "Document status: approved and published. The standard refund window for an unwanted item is 14 calendar days from delivery.",
+      "chunks": [
+        {
+          "id": "C5-doc-501-chunk-1",
+          "index": 1,
+          "section": "Approval and standard window",
+          "content": "Document status: approved and published. The standard refund window for an unwanted item is 14 calendar days from delivery."
+        }
+      ]
+    }
+  ],
+  "tenants": [
+    {
+      "id": 1,
+      "name": "Northstar",
+      "slug": "northstar",
+      "description": "Default fixture tenant"
+    }
+  ],
+  "sites": [
+    {
+      "id": 1,
+      "tenant_id": 1,
+      "name": "Internal Knowledge",
+      "slug": "internal",
+      "description": "Default fixture site",
+      "document_ids": [
+        501
+      ]
+    }
+  ],
+  "verify": [
+    {
+      "query": "Please verify whether “Refund Policy 2026” exists in the knowledge base and whether it is approved.",
+      "expected_content": [
+        "approved and published"
+      ],
+      "expected_document_ids": [
+        501
+      ],
+      "first_document_id": 501
+    }
+  ],
+  "runtime": {},
+  "configured_tenant_ids": [],
+  "fault_after_seed": false
+}

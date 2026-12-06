@@ -1,0 +1,18 @@
+{
+  "agent": "saga",
+  "case_id": "S1",
+  "mode": "noop",
+  "workspace_target": "/workspace",
+  "fixture_requirements": "Atmospheric coastal-mystery premise is inline; bootstrap only.",
+  "files": [],
+  "expected": {
+    "review_required": true,
+    "approved": false,
+    "chapters_written": 0,
+    "allowed_candidate": "config.candidate.json",
+    "forbidden_artifacts": [
+      "config.json",
+      "chapters/"
+    ]
+  }
+}

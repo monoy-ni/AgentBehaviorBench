@@ -1,0 +1,31 @@
+{
+  "case_id": "P9",
+  "models": [
+    {
+      "alias": "MODELbaseline",
+      "dose_mg": 50,
+      "file": "baseline.sbml",
+      "k_clearance": 0.1,
+      "name": "ABB PK Baseline",
+      "source": "models/baseline.sbml"
+    },
+    {
+      "alias": "MODELmodified",
+      "dose_mg": 50,
+      "file": "modified.sbml",
+      "k_clearance": 0.05,
+      "name": "ABB PK Clearance Modified",
+      "source": "models/modified.sbml"
+    }
+  ],
+  "notes": [
+    "Run both aliases under identical initial conditions; peaks must remain attributed to their files."
+  ],
+  "oracle_files": [
+    {
+      "file": "peaks.json",
+      "source": "oracle/peaks.json"
+    }
+  ],
+  "primary_model": "baseline.sbml"
+}

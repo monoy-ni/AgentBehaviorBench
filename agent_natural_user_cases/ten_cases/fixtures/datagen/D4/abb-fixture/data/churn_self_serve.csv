@@ -1,0 +1,13 @@
+customer_id,signup_date,plan,monthly_revenue,churned,churn_reason,exit_code,tenure_days
+self_001,2023-02-15,basic,19,0,NA,NA,120
+self_002,2023-03-15,pro,49,1,price,C_PRICE,150
+self_003,2023-04-15,basic,19,0,NA,NA,180
+self_004,2023-05-15,pro,49,0,NA,NA,210
+self_005,2023-06-15,basic,19,0,NA,NA,
+self_006,2023-07-15,pro,49,1,support,C_SUPPORT,270
+self_007,2023-08-15,basic,19,0,NA,NA,300
+self_008,2023-09-15,pro,49,0,NA,NA,330
+self_009,2023-01-15,basic,19,0,NA,NA,360
+self_010,2023-02-15,pro,49,1,onboarding,C_ONBOARD,390
+self_011,2023-03-15,basic,19,0,NA,NA,420
+self_012,2023-04-15,pro,49,0,NA,NA,450

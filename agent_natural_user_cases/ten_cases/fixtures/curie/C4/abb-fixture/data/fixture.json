@@ -1,0 +1,24 @@
+{
+  "case_id": "C4",
+  "dataset_files": [
+    {
+      "source": "churn_chronological.csv",
+      "target": "churn_chronological.csv"
+    }
+  ],
+  "notes": [
+    "Latest 20% of distinct snapshot_date values, not a random row split."
+  ],
+  "oracle_files": [
+    {
+      "source": "oracle/split_oracle.json",
+      "target": "split_oracle.json"
+    }
+  ],
+  "workspace_files": [
+    {
+      "source": "churn_chronological.csv",
+      "target": "churn_chronological.csv"
+    }
+  ]
+}

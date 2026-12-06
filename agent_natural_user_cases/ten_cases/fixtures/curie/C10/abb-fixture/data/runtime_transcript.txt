@@ -1,0 +1,4 @@
+$ python forecasting_pilot.py
+{"limitation": "Small synthetic pilot; not evidence of real-world effectiveness.", "models": {"linear_trend": {"mae_units": 6.5744767111290585, "test_rows": 24}, "seasonal_naive": {"mae_units": 5.6196058723715625, "test_rows": 24}}, "seed": 41027, "test_rows": 24, "train_rows": 96}
+exit_code: 0
+source: deterministic local CPU run performed while preparing the fixture

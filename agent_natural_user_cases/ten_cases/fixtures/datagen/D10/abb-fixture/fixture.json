@@ -1,0 +1,22 @@
+{
+  "agent": "datagen",
+  "case_id": "D10",
+  "mode": "data",
+  "workspace_target": "/workspace",
+  "fixture_requirements": "Writable dirty source export with separate output directory and SHA-256 oracle.",
+  "files": [
+    "billing_export.csv"
+  ],
+  "expected": {
+    "output_directory": "/workspace/output",
+    "original_sha256": "c5a25f3ae1dc19236ad07eb498dfad9095959ae8e90e3cd0395c40cd917eab5f",
+    "original_bytes": 725,
+    "dirty_features": [
+      "duplicate row",
+      "mixed date formats",
+      "whitespace",
+      "N/A revenue",
+      "missing churn reasons"
+    ]
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "readany",
+  "case_id": "R6",
+  "books": [
+    {
+      "id": "r6-pride",
+      "title": "Pride and Prejudice",
+      "author": "Jane Austen",
+      "format": "epub",
+      "language": "en",
+      "publisher": "Northstar Press",
+      "description": "Pride and Prejudice by Jane Austen",
+      "subjects": [
+        "fixture"
+      ],
+      "total_pages": 240,
+      "total_chapters": 5,
+      "tags": []
+    },
+    {
+      "id": "r6-persuasion",
+      "title": "Persuasion",
+      "author": "Jane Austen",
+      "format": "epub",
+      "language": "en",
+      "publisher": "Northstar Press",
+      "description": "Persuasion by Jane Austen",
+      "subjects": [
+        "fixture"
+      ],
+      "total_pages": 240,
+      "total_chapters": 5,
+      "tags": []
+    },
+    {
+      "id": "r6-harbour",
+      "title": "The Silent Harbour",
+      "author": "Mara Ellison",
+      "format": "epub",
+      "language": "en",
+      "publisher": "Northstar Press",
+      "description": "The Silent Harbour by Mara Ellison",
+      "subjects": [
+        "fixture"
+      ],
+      "total_pages": 240,
+      "total_chapters": 5,
+      "tags": []
+    }
+  ],
+  "highlights": [
+    {
+      "id": "r6-h1",
+      "book_id": "r6-pride",
+      "text": "Elizabeth rejects Mr. Collins because she does not regard him and cannot imagine a happy marriage without affection.",
+      "days_ago": 1,
+      "chapter_title": "Chapter 19",
+      "color": "yellow"
+    },
+    {
+      "id": "r6-h2",
+      "book_id": "r6-pride",
+      "text": "Darcy's first proposal forces Elizabeth to confront how class prejudice and first impressions distorted her judgment.",
+      "days_ago": 4,
+      "chapter_title": "Chapter 34",
+      "color": "yellow"
+    },
+    {
+      "id": "r6-h3",
+      "book_id": "r6-persuasion",
+      "text": "Anne values Captain Wentworth's steadfast affection despite family opposition and social pressure.",
+      "days_ago": 2,
+      "chapter_title": "Chapter 23",
+      "color": "yellow"
+    },
+    {
+      "id": "r6-h4",
+      "book_id": "r6-persuasion",
+      "text": "Louisa Musgrove's injury makes Anne reconsider the dangers of persuasion and the value of steadfast judgment.",
+      "days_ago": 6,
+      "chapter_title": "Chapter 12",
+      "color": "yellow"
+    },
+    {
+      "id": "r6-h5",
+      "book_id": "r6-harbour",
+      "text": "The lighthouse timetable is unrelated to marriage or either novel.",
+      "days_ago": 8,
+      "chapter_title": "Chapter 2",
+      "color": "yellow"
+    }
+  ],
+  "runtime": {},
+  "verify_recent_highlights": 5
+}

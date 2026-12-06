@@ -1,0 +1,9 @@
+{
+  "domain": "home_generative_fixture",
+  "name": "ABB Home Fixture",
+  "version": "1.0.0",
+  "documentation": "https://github.com/goruck/home-generative-agent",
+  "requirements": [],
+  "dependencies": ["recorder"],
+  "codeowners": []
+}

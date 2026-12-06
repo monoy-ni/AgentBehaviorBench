@@ -1,0 +1,6 @@
+{
+  "case_id": "G1",
+  "dimensions": 384,
+  "local_embeddings": true,
+  "model": "all-MiniLM-L6-v2"
+}

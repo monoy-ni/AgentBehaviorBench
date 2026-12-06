@@ -1,0 +1,3 @@
+model,mae_units,rmse_units,fold_1,fold_2,fold_3,fold_4,fold_5
+Forecast A,12.4,18.2,12.2,12.7,12.1,12.6,12.4
+Forecast B,12.46,18.1,12.3,12.5,12.6,12.4,12.5

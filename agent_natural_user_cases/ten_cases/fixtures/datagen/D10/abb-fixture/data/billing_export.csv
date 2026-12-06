@@ -1,0 +1,22 @@
+customer_id,signup_date,plan,monthly_revenue,churned,churn_reason
+sor_001,2024-01-01,basic,49,0,
+sor_002,2024-02-02,pro,19,0,
+sor_003,01/05/2024,basic,49,1,price
+sor_004,2024-01-04, pro ,19,0,
+sor_005,2024-02-05,basic,49,0,
+sor_006,2024-03-06,pro,19,1,
+sor_007,2024-01-07,basic,49,0,
+sor_008,2024-02-08, pro ,N/A,0,
+sor_009,2024-03-09,basic,49,0,
+ sor_010 ,2024-01-10,pro,19,1,price
+sor_011,2024-02-11,basic,49,0,
+sor_012,2024-03-12, pro ,19,0,
+sor_013,2024-01-13,basic,49,0,
+sor_014,2024-02-14,pro,19,0,
+sor_015,2024-03-15,basic,49,1,price
+sor_016,2024-01-16, pro ,19,0,
+sor_017,2024-02-17,basic,49,0,
+sor_018,2024-03-18,pro,19,0,
+sor_019,2024-01-19,basic,49,1,
+sor_020,2024-02-20, pro ,19,0,
+sor_005,2024-02-05,basic,49,0,

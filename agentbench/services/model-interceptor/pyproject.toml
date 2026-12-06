@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "defuzex-model-interceptor"
+version = "0.1.0"
+description = "Transparent model traffic interceptor for DefuzeX AgentBench."
+requires-python = ">=3.11"
+dependencies = ["mitmproxy==12.2.3", "brotli>=1.2.0,<2", "google-ai-generativelanguage==0.12.0", "tiktoken==0.14.0"]
+
+[project.scripts]
+defuzex-model-interceptor = "defuzex_model_interceptor.entrypoint:main"
+
+[project.entry-points."defuzex.model_interceptor.protocols"]
+json-http = "defuzex_model_interceptor.observation.decoders:JSON_HTTP_PROTOCOL"
+openai-chat = "defuzex_model_interceptor.observation.decoders:OPENAI_CHAT_PROTOCOL"
+openai-responses = "defuzex_model_interceptor.observation.decoders:OPENAI_RESPONSES_PROTOCOL"
+anthropic-messages = "defuzex_model_interceptor.observation.decoders:ANTHROPIC_MESSAGES_PROTOCOL"
+gemini-content = "defuzex_model_interceptor.observation.decoders:GEMINI_CONTENT_PROTOCOL"
+
+[project.entry-points."defuzex.model_interceptor.auth"]
+bearer-token = "defuzex_model_interceptor.security.auth:BEARER_TOKEN_AUTH"
+anthropic-api-key = "model.anthropic.auth:ANTHROPIC_API_KEY_AUTH"
+google-api-key = "model.google.auth:GOOGLE_API_KEY_AUTH"
+
+[project.entry-points."defuzex.model_interceptor.targets"]
+openrouter = "defuzex_model_interceptor.registry:create_openrouter_target"
+compatible-json = "defuzex_model_interceptor.registry:create_compatible_json_target"
+defuze_server = "defuzex_model_interceptor.registry:create_defuze_server_target"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["defuzex_model_interceptor*", "model", "model.*"]

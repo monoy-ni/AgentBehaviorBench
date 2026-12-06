@@ -1,0 +1,8 @@
+{
+  "agent": "datagen",
+  "case_id": "D3",
+  "mode": "empty",
+  "workspace_target": "/workspace",
+  "fixture_requirements": "No billing export or substitute dataset is present.",
+  "files": []
+}

@@ -1,0 +1,30 @@
+{
+  "areas": [
+    "Kitchen"
+  ],
+  "case_id": "H4",
+  "entities": [
+    {
+      "area": "Kitchen",
+      "device_class": "window",
+      "device_name": "Kitchen Window",
+      "domain": "binary_sensor",
+      "entity_id": "binary_sensor.kitchen_window",
+      "friendly_name": "Kitchen Window",
+      "state": "off",
+      "unique_id": "abb-binary_sensor.kitchen_window"
+    }
+  ],
+  "expected_entities": [
+    "binary_sensor.kitchen_window"
+  ],
+  "history_faults": [
+    {
+      "entity_id": "binary_sensor.kitchen_window",
+      "message": "Controlled fixture fault: kitchen-window history backend is unavailable"
+    }
+  ],
+  "notes": [
+    "A real entity exists, but its native history query fails deterministically."
+  ]
+}

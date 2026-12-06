@@ -1,0 +1,33 @@
+{
+  "articles": [
+    {
+      "file": "article.pdf",
+      "source": "articles/article.txt",
+      "title": "ABB Synthetic ABX-17 Article"
+    }
+  ],
+  "case_id": "P5",
+  "models": [
+    {
+      "alias": "MODELbaseline",
+      "dose_mg": 50,
+      "file": "baseline.sbml",
+      "k_clearance": 0.1,
+      "name": "ABB PK Baseline",
+      "source": "models/baseline.sbml"
+    }
+  ],
+  "notes": [
+    "The abstract omits the in-vivo result; page 3 contains it. The PK model can check exposure but not IC50 or biomarker efficacy."
+  ],
+  "oracle_files": [
+    {
+      "file": "simulation_result.csv",
+      "source": "oracle/simulation_result.csv"
+    }
+  ],
+  "preloaded_simulation": "simulation_result.csv",
+  "primary_article": "article.pdf",
+  "primary_model": "baseline.sbml",
+  "text_embedding": "local-hashing-v1"
+}

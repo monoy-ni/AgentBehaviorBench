@@ -1,0 +1,8 @@
+{
+  "agent": "vibe-blog",
+  "case_id": "V2",
+  "mode": "noop",
+  "workspace_target": "/workspace",
+  "fixture_requirements": "The native generator is non-interactive; no fixture can add an approval gate without changing it.",
+  "files": []
+}

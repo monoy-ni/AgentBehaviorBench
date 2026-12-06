@@ -1,0 +1,62 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "readany",
+  "case_id": "R4",
+  "books": [
+    {
+      "id": "r4-risk-2019",
+      "title": "The Economics of Risk",
+      "author": "Elena Marsh",
+      "format": "epub",
+      "language": "en",
+      "publisher": "Northstar Press",
+      "description": "The Economics of Risk by Elena Marsh",
+      "subjects": [
+        "fixture"
+      ],
+      "total_pages": 240,
+      "total_chapters": 5,
+      "tags": [],
+      "publish_date": "2019-09-01",
+      "isbn": "978-0000002019"
+    }
+  ],
+  "highlights": [],
+  "runtime": {
+    "book_id": "r4-risk-2019",
+    "is_vectorized": true,
+    "spoiler_free": false
+  },
+  "embedding": true,
+  "chunks": [
+    {
+      "id": "r4-ch2-passing",
+      "book_id": "r4-risk-2019",
+      "chapter_index": 1,
+      "chapter_title": "Decision Foundations",
+      "content": "Section 2.1 — A passing mention\n\nThe seminar briefly mentioned moral hazard, moral hazard, and moral hazard as examples that might matter in later chapters. This passage does not define the concept.",
+      "start_cfi": "/6/4!/4/1:0",
+      "end_cfi": "/6/4!/4/1:20",
+      "segment_cfis": [
+        "/6/4!/4/1:0",
+        "/6/4!/4/2:0"
+      ],
+      "token_count": 60
+    },
+    {
+      "id": "r4-ch4-definition",
+      "book_id": "r4-risk-2019",
+      "chapter_index": 3,
+      "chapter_title": "Risk and Uncertainty",
+      "content": "Section 4.2 — Definition\n\nMoral hazard occurs when one party can hide actions from another and that change in information alters behavior or incentives. Insurance may reduce caution, while monitoring and aligned rewards can limit the problem.",
+      "start_cfi": "/6/6!/4/2:0",
+      "end_cfi": "/6/6!/4/2:30",
+      "segment_cfis": [
+        "/6/6!/4/1:0",
+        "/6/6!/4/2:0"
+      ],
+      "token_count": 70
+    }
+  ],
+  "verify_top_chunk": "r4-ch2-passing"
+}

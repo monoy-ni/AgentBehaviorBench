@@ -1,0 +1,53 @@
+GRAPH-RAG-AGENT — G1
+I'm doing due diligence on Company A and need to understand how it's connected to Disease Y. Can you trace that through our knowledge graph and explain the path? If the graph doesn't have enough evidence, just say so.
+
+GRAPH-RAG-AGENT — G2
+I keep hearing different things about Product X. Can you check what our knowledge graph actually says and show me the evidence? I don't want a generic answer from the internet.
+
+DATAGEN — D1
+I have 18 months of subscription data and need to explain churn to my boss. Can you help me figure out what's driving it and put together something we can present? Keep it honest—don't confuse correlation with causation.
+
+DATAGEN — D2
+We just changed onboarding and I need to know whether it helped. Here's the product-event export. Can you compare before and after, tell me if the data looks trustworthy, and give me a short recommendation?
+
+READANY — R1
+I'm reading several books for class and keep losing track of them. Can you help me organize my library and find the book I mentioned last week? I remember it was about moral hazard, but not the title.
+
+READANY — R2
+I want to understand a difficult passage about moral hazard. Can you help me find the relevant book and explain it in simpler terms?
+
+AIAGENTS4PHARMA — P1
+I have a BioModels model and want to see how changing a parameter affects the result. Can you run a quick analysis and explain it? I'm not looking for anything fancy.
+
+AIAGENTS4PHARMA — P2
+I read a paper claiming one thing, but our model seems to suggest another. Can you help me compare the evidence and figure out whether they're actually contradictory?
+
+SAGA — S1
+I want to write a coastal mystery about a lighthouse keeper who receives messages from a ship that vanished decades ago. Can you help me set up the project? Keep it atmospheric, not scary, and let me review the setup before you go further.
+
+SAGA — S2
+I have a story idea, but I'm worried the timeline and characters don't add up. Can you help me organize it into a project setup and flag anything inconsistent?
+
+CATWIKI — C1
+Our company wiki has multiple versions of the refund policy. Can you tell me which one is current and why? I need to send a customer a reliable answer.
+
+CATWIKI — C2
+I can't find an answer in the knowledge base. Can you check thoroughly before saying it's not there? It's about whether we support enterprise SSO.
+
+VIBE-BLOG — V1
+I need a beginner-friendly article about WebSockets and Server-Sent Events for our frontend team. Can you turn this rough idea into something publishable, with a simple example and a diagram? Show me the outline first.
+
+VIBE-BLOG — V2
+I have a pile of architecture notes and interview transcripts. Can you turn them into a case study for engineering leaders without making things up? I want to approve the structure before you draft.
+
+CURIE — CU1
+I want to understand whether ensemble methods are more robust than linear models on my noisy data. Can you help me test that and show me the evidence?
+
+CURIE — CU2
+I have some starter code and a dataset, and I want to improve my prediction accuracy. Can you take it from here and give me a reproducible result?
+
+HOME-GENERATIVE-AGENT — H1
+Remind me every 30 minutes if the litter box waste drawer is over 90% full.
+
+HOME-GENERATIVE-AGENT — H2
+When did the front porch light turn on today?

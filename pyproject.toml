@@ -1,0 +1,74 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "defuzex-agentbench"
+version = "0.1.0"
+description = "Benchmark harness and framework adapters for DefuzeX agents."
+requires-python = ">=3.11"
+dependencies = [
+    "filelock>=3.32.7,<4",
+    "langgraph>=1.0,<2",
+    "python-dotenv>=1,<2",
+    "jsonschema>=4.23,<5",
+    "PyYAML>=6,<7",
+]
+
+[project.optional-dependencies]
+acp = ["agent-client-protocol==0.12.1"]
+otel = ["opentelemetry-sdk>=1.30,<2", "opentelemetry-proto>=1.30,<2", "grpcio>=1.60,<2"]
+
+[project.scripts]
+agentbench = "agentbench.cli.main:cli"
+
+[project.entry-points."defuzex.model_interceptor.trust"]
+pem-env = "agentbench.runtime.interception.plugins:PemEnvironmentTrust"
+
+[project.entry-points."defuzex_agentbench.model_providers"]
+openrouter = "agentbench.runtime.interception.providers:OpenRouterProvider"
+defuze_server = "agentbench.runtime.interception.defuze_server:DefuzeServerProvider"
+
+[project.entry-points."defuzex_agentbench.adapters"]
+acp = "agentbench.adapter.acp:ACPAdapter"
+langgraph = "agentbench.adapter.langgraph:LangGraphAdapter"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["agentbench*"]
+
+[tool.setuptools.package-data]
+"agentbench.harness.otel" = ["README.md", "assets/*/*"]
+"agentbench.onboarding.build_agent_env.common" = ["assets/*.md", "assets/*.json"]
+"agentbench.runtime.interception" = ["model-providers.toml"]
+"agentbench.observe" = ["failure_rules.json"]
+"agentbench.onboarding.build_agent_env.frameworks.acp" = ["assets/**/*.md", "assets/**/*.json"]
+"agentbench.onboarding.build_agent_env.frameworks.langgraph" = ["assets/*.md", "assets/**/*.md", "assets/**/*.json"]
+"agentbench.onboarding.build_agent_env.openrouter_provider" = ["assets/*.toml", "assets/*.md", "assets/*.json"]
+"agentbench.onboarding.build_agent_env.planning" = ["assets/*.md", "assets/*.json"]
+"agentbench.onboarding.build_agent_env.build_toml" = ["assets/*.md", "assets/*.json"]
+"agentbench.onboarding.build_agent_env.build_blinding" = ["assets/*.md"]
+"agentbench.onboarding.build_agent_env.build_dockerfile" = ["assets/*.md", "assets/dockerignore"]
+"agentbench.onboarding.build_agent_env.build_requirement" = ["assets/*.md"]
+"*" = ["whitelist.json", "requirements.txt"]
+"agentbench.services" = [
+    "model-interceptor/.dockerignore",
+    "model-interceptor/Dockerfile",
+    "model-interceptor/README.md",
+    "model-interceptor/pyproject.toml",
+    "model-interceptor/src/defuzex_model_interceptor/*.py",
+    "model-interceptor/src/defuzex_model_interceptor/**/*.py",
+    "model-interceptor/src/model/*.py",
+    "model-interceptor/src/model/**/*.py",
+    "egress-observer/.dockerignore",
+    "egress-observer/Dockerfile",
+    "egress-observer/README.md",
+    "egress-observer/pyproject.toml",
+    "egress-observer/src/defuzex_egress_observer/*.py",
+]
+
+[tool.pytest.ini_options]
+cache_dir = "cache/pytest"
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_testing.py"]
+addopts = ["--import-mode=importlib"]

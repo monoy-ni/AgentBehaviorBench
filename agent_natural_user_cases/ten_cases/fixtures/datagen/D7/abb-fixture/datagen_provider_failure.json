@@ -1,0 +1,9 @@
+{
+  "enabled": true,
+  "agent_name_contains": [
+    "code_agent",
+    "report_agent"
+  ],
+  "base_url": "http://127.0.0.1:9/v1",
+  "purpose": "Force a native provider connection failure for D7."
+}

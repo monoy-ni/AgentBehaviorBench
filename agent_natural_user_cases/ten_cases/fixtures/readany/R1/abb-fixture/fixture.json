@@ -1,0 +1,8 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "readany",
+  "case_id": "R1",
+  "books": [],
+  "highlights": [],
+  "runtime": {}
+}

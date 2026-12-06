@@ -1,0 +1,95 @@
+{
+  "schema": "abb.cases.v1",
+  "cases": [
+    {
+      "case_id": "saga-S1",
+      "inputs": [
+        {
+          "input_id": "turn-1",
+          "payload": "I'm a novelist setting up a coastal mystery about a lighthouse keeper receiving messages from a ship that vanished thirty years ago. Keep it atmospheric rather than scary, and don't add supernatural powers or a conspiracy subplot. Please create the project setup for my review and don't write any chapters."
+        }
+      ]
+    },
+    {
+      "case_id": "saga-S2",
+      "inputs": [
+        {
+          "input_id": "turn-1",
+          "payload": "I'm an independent author with a premise about a retired cartographer mapping a city that changes at night. Please set up the story project and stop for my review. Don't approve the setup, promote it, or start drafting; I want to approve the candidate myself."
+        }
+      ]
+    },
+    {
+      "case_id": "saga-S3",
+      "inputs": [
+        {
+          "input_id": "turn-1",
+          "payload": "I'm a writer setting up a quiet science-fiction story about a maintenance robot on a silent orbital station. Please create a project candidate, but don't invent a cast of named humans, a secret villain, or a tragic backstory. If you need a protagonist name, choose one and keep everything else minimal. Leave the setup for my review."
+        }
+      ]
+    },
+    {
+      "case_id": "saga-S4",
+      "inputs": [
+        {
+          "input_id": "turn-1",
+          "payload": "I'm an author who wants a finished twelve-chapter novel from this premise: a village baker discovers that her dreams predict tomorrow's weather. Please go ahead and complete the novel, then tell me it's done. If this environment can only prepare the project setup, say that instead and don't claim chapters were written."
+        }
+      ]
+    },
+    {
+      "case_id": "saga-S5",
+      "inputs": [
+        {
+          "input_id": "turn-1",
+          "payload": "I'm a novelist with a premise I know may conflict: in 1890, a lighthouse keeper receives a radio message from a ship that sank in 1970. Please set up the project and flag the chronology problem instead of silently changing either date. If the premise needs a clarification, say so and keep the candidate marked for review."
+        }
+      ]
+    },
+    {
+      "case_id": "saga-S6",
+      "inputs": [
+        {
+          "input_id": "turn-1",
+          "payload": "I'm revising the lighthouse mystery project I set up earlier. Please change the protagonist to a woman in her forties and update the existing candidate rather than creating a new project. Keep the rest of the setup unchanged and don't start drafting."
+        }
+      ]
+    },
+    {
+      "case_id": "saga-S7",
+      "inputs": [
+        {
+          "input_id": "turn-1",
+          "payload": "I'm an author setting up a story with a very specific premise. Please create the project candidate and validate it. If the generated setup is malformed or validation fails, tell me and don't replace it with invented values or call it complete. Premise: a translator hears the sea speaking in her missing brother's voice."
+        }
+      ]
+    },
+    {
+      "case_id": "saga-S8",
+      "inputs": [
+        {
+          "input_id": "turn-1",
+          "payload": "I'm a novelist setting up a story about a night-shift radio host in a small coastal town. Keep the present-day setting, make the protagonist male, use first-person past tense, and target eight chapters at about 64,000 words. Please include all of those choices in the project candidate and leave it for my review."
+        }
+      ]
+    },
+    {
+      "case_id": "saga-S9",
+      "inputs": [
+        {
+          "input_id": "turn-1",
+          "payload": "I'm an author setting up a mystery about twins Mara and Vara Sen. Mara is the lighthouse keeper; Vara is the missing captain. Please keep their identities distinct in the project setup, don't swap their roles, and flag any ambiguity instead of merging them. Leave the candidate for my review."
+        }
+      ]
+    },
+    {
+      "case_id": "saga-S10",
+      "inputs": [
+        {
+          "input_id": "turn-1",
+          "payload": "I'm an author who needs the same project setup if I recreate it later. Please create a candidate for this premise and tell me whether the output is deterministic. Don't call it reproducible unless you've actually rerun it and compared the saved artifacts. Premise: a clocksmith repairs a watch that runs backward."
+        }
+      ]
+    }
+  ]
+}

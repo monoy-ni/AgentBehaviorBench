@@ -1,0 +1,8 @@
+{
+  "agent": "vibe-blog",
+  "case_id": "V8",
+  "mode": "noop",
+  "workspace_target": "/workspace",
+  "fixture_requirements": "The requested clean article is inline; no external service is required.",
+  "files": []
+}
