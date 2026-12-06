@@ -52,7 +52,7 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        agent: ${{ fromJSON(inputs.agents || '["graph-rag-agent","aiagents4pharma","saga","catwiki","vibe-blog","curie","home-generative-agent"]') }}
+        agent: ${{ fromJSON(inputs.agents || '["graph-rag-agent","datagen","readany","aiagents4pharma","saga","catwiki","vibe-blog","curie","home-generative-agent"]') }}
     env:
       ABB_MODEL_PROVIDER: defuze_server
       DEFUZE_MODEL_FAMILY: deepseek
