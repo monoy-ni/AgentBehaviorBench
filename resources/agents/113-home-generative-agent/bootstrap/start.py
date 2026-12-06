@@ -116,7 +116,11 @@ class HomeAgent(Agent):
                 break
             await asyncio.sleep(1)
         else:
-            raise RuntimeError("Native HGA fixture entities did not become available: " + ", ".join(expected))
+            raise startup_error(
+                "Native HGA fixture entities did not become available: " + ", ".join(expected),
+                [Path.home() / "hga-state" / "native-server.log"],
+                os.environ,
+            )
         await self.request("/api/services/home_generative_fixture/seed", {})
         await self._record_audit("fixture_ready", entry_id)
 
