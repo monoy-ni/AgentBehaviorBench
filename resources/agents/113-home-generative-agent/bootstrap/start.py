@@ -89,17 +89,24 @@ class HomeAgent(Agent):
         if self.fixture_spec is None:
             return
         flow = await self.request("/api/config/config_entries/flow", {"handler": "home_generative_fixture"})
-        if flow["type"] == "form":
-            flow = await self.request("/api/config/config_entries/flow/" + flow["flow_id"], {})
-        if flow["type"] == "abort" and flow.get("reason") == "single_instance_allowed":
-            entries = await self.client.get("/api/config/config_entries/entry")
-            entries.raise_for_status()
-            entry_id = next(entry["entry_id"] for entry in entries.json()
-                            if entry["domain"] == "home_generative_fixture")
-        elif flow["type"] == "create_entry":
-            entry_id = flow["entry_id"]
-        else:
+        for _ in range(4):
+            if flow["type"] == "form":
+                flow = await self.request("/api/config/config_entries/flow/" + flow["flow_id"], {})
+                continue
+            if flow["type"] == "abort" and flow.get("reason") == "single_instance_allowed":
+                entries = await self.client.get("/api/config/config_entries/entry")
+                entries.raise_for_status()
+                entry_id = next(entry["entry_id"] for entry in entries.json()
+                                if entry["domain"] == "home_generative_fixture")
+                break
+            if flow["type"] == "create_entry":
+                entry_id = flow.get("entry_id") or flow.get("result", {}).get("entry_id")
+                if not entry_id:
+                    raise RuntimeError("Native HGA fixture entry missing: " + json.dumps(flow))
+                break
             raise RuntimeError("Native HGA fixture configuration failed: " + json.dumps(flow))
+        else:
+            raise RuntimeError("Native HGA fixture configuration did not finish: " + json.dumps(flow))
         expected = self.fixture_spec.get("expected_entities", [])
         for _ in range(60):
             response = await self.client.get("/api/states")

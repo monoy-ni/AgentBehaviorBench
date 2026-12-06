@@ -33,7 +33,7 @@ class NativeTask(Agent):
         if not text.strip():
             raise ValueError('Expected nonempty text')
         self.tasks[session_id] = asyncio.current_task()
-        work = self.sessions[session_id]/('native-'+uuid4().hex)
+        work = Path('/tmp')/('native-'+uuid4().hex)
         work.mkdir(parents=True)
         request, result = work/'request.json', work/'result.json'
         request.write_text(json.dumps({'text': text, 'workspace': str(work)}, ensure_ascii=False))

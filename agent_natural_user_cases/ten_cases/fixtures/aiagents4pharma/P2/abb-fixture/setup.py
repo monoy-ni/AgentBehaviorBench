@@ -9,7 +9,7 @@ import shutil
 import struct
 import xml.etree.ElementTree as ET
 
-CASE = Path.cwd()
+CASE = Path("/tmp/abb-pharma-case")
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
 UPLOADS = CASE / "uploads"

@@ -55,6 +55,7 @@ def _fixture_file():
         Path.cwd() / "fixture.json",
         Path("/workspace/case/abb-fixture/fixture.json"),
         Path("/workspace/case/fixture.json"),
+        Path("/tmp/abb-pharma-case/fixture.json"),
     ]
     for candidate in candidates:
         if candidate.is_file():
