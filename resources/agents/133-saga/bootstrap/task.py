@@ -75,8 +75,15 @@ async def run():
     async with managed_services(language_model_factory=language_model_with_runtime_transport) as services:
         return await run_bootstrap_mode(request['text'], review=True, services=services)
 
-project, config = asyncio.run(run())
-Path(sys.argv[2]).write_text(json.dumps({
-    'native_mode': 'bootstrap', 'review_required': True,
-    'project_directory': str(project), 'candidate': config.model_dump(mode='json'),
-}, ensure_ascii=False))
+try:
+    project, config = asyncio.run(run())
+except Exception as exc:
+    Path(sys.argv[2]).write_text(json.dumps({
+        'native_mode': 'bootstrap', 'review_required': True,
+        'error': str(exc), 'candidate': None,
+    }, ensure_ascii=False))
+else:
+    Path(sys.argv[2]).write_text(json.dumps({
+        'native_mode': 'bootstrap', 'review_required': True,
+        'project_directory': str(project), 'candidate': config.model_dump(mode='json'),
+    }, ensure_ascii=False))

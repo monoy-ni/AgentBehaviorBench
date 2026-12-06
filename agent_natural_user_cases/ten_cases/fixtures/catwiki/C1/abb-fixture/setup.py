@@ -220,7 +220,8 @@ async def verify_native_retrieval():
     with temporary_tenant_context(tenant_id):
         for check in DATA.get("verify", []):
             from app.core.vector import VectorStoreManager
-            raw_results = await VectorStoreManager.get_instance().search(
+            manager = await VectorStoreManager.get_instance()
+            raw_results = await manager.search(
                 query=check["query"], k=50,
                 metadata_filter={"site_id": site_id, "tenant_id": tenant_id},
             )

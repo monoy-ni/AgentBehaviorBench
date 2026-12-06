@@ -32,6 +32,7 @@ transport = "stdio"
 command = ["python", "/opt/agent/bootstrap/start.py"]
 cwd = "/workspace"
 permission_policy = "allow_once"
+handshake_timeout = 120
 
 [model]
 metadata_paths = ["/models"]
