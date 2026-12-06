@@ -11,6 +11,9 @@ on:
         description: Per-case timeout in seconds
         required: true
         default: "1800"
+  push:
+    branches:
+      - natural-user-cases-action-v1
 
 permissions:
   contents: read
