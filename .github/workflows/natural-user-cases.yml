@@ -111,7 +111,11 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: natural-user-cases-${{ matrix.agent }}
-          path: results/natural-user-actions/
+          path: |
+            results/natural-user-actions/
+            !results/natural-user-actions/**/sdk-repo/
+            !results/natural-user-actions/**/sdk-source/
+            !results/natural-user-actions/**/otel/raw/
           if-no-files-found: warn
           retention-days: 14
 
