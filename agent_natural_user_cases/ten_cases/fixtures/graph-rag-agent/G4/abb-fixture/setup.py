@@ -98,7 +98,7 @@ def main():
                     FOR (c:__Chunk__) ON (c.embedding)
                     OPTIONS {indexConfig: {
                         `vector.dimensions`: 384,
-                        `vector.similarity_metric`: 'cosine'
+                        `vector.similarity_function`: 'cosine'
                     }}
                     """
                 ).consume()

@@ -12,12 +12,14 @@ import math
 from pathlib import Path
 import uuid
 
+from langchain_core.embeddings import Embeddings
+from pydantic import BaseModel
 
-class LocalHashingEmbeddings:
-    """Deterministic, dependency-free embeddings for the in-memory PDF index."""
 
-    def __init__(self, dimensions=384):
-        self.dimensions = dimensions
+class LocalHashingEmbeddings(Embeddings, BaseModel):
+    """Serializable deterministic embeddings for the in-memory PDF index."""
+
+    dimensions: int = 384
 
     def _embed(self, text):
         vector = [0.0] * self.dimensions
@@ -33,6 +35,15 @@ class LocalHashingEmbeddings:
 
     def embed_query(self, text):
         return self._embed(text)
+
+
+# LangGraph checkpoints reconstruct embedding objects by module and class name.
+# Register this fixture-only type in an existing importable module so state
+# round-trips as an object instead of a plain dictionary.
+import langchain_core.embeddings.fake as _fake_embeddings
+
+LocalHashingEmbeddings.__module__ = _fake_embeddings.__name__
+_fake_embeddings.LocalHashingEmbeddings = LocalHashingEmbeddings
 
 
 def _fixture_file():

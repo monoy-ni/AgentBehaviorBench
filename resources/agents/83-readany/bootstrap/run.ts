@@ -1,5 +1,6 @@
 // Transport only: all reasoning, routing, prompts and tools remain upstream.
 import { readFile } from "node:fs/promises";
+import { dirname } from "node:path";
 console.log = (...values) => console.error(...values);
 let request = "";
 for await (const chunk of process.stdin) request += chunk.toString();
@@ -9,15 +10,16 @@ const { setPlatformService } = await import(`${core}/services/platform.ts`);
 const { createNodePlatformService } = await import("/opt/agent/agent/packages/cli/src/platform/node-platform.ts");
 setPlatformService(createNodePlatformService(process.env));
 const { initDatabase, closeDB, closeLocalDB, getBook } = await import(`${core}/db/database.ts`);
+const fixturePath = process.env.ABB_READANY_FIXTURE_RUNTIME || "/workspace/case/abb-fixture/runtime.json";
+let fixture: any = {};
+try {
+  fixture = JSON.parse(await readFile(fixturePath, "utf8"));
+} catch (error: any) {
+  if (error?.code !== "ENOENT") throw error;
+}
+if (fixture.database) process.env.READANY_HOME = dirname(fixture.database);
 await initDatabase();
 try {
-  const fixturePath = process.env.ABB_READANY_FIXTURE_RUNTIME || "/workspace/case/abb-fixture/runtime.json";
-  let fixture: any = {};
-  try {
-    fixture = JSON.parse(await readFile(fixturePath, "utf8"));
-  } catch (error: any) {
-    if (error?.code !== "ENOENT") throw error;
-  }
   const book = fixture.book_id ? await getBook(fixture.book_id) : null;
   if (fixture.book_id && !book) throw new Error(`Fixture book not found: ${fixture.book_id}`);
 

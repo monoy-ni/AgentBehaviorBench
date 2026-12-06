@@ -12,7 +12,10 @@ request = json.loads(Path(sys.argv[1]).read_text())
 os.environ.update(
     OPENAI_API_BASE=os.environ['ABB_AGENT_MODEL_BASE_URL'],
     OPENAI_API_KEY=os.environ['ABB_AGENT_MODEL_API_KEY'],
-    BASE_OUTPUT_DIR=request['workspace'],
+    # Keep generated project files off the bind-mounted Case workspace. The
+    # native bootstrap writes project metadata and may apply filesystem modes
+    # that are rejected on the mounted fixture directory.
+    BASE_OUTPUT_DIR='/tmp/saga-output',
     LARGE_MODEL=os.environ['ABB_AGENT_MODEL'],
     MEDIUM_MODEL=os.environ['ABB_AGENT_MODEL'],
     SMALL_MODEL=os.environ['ABB_AGENT_MODEL'],

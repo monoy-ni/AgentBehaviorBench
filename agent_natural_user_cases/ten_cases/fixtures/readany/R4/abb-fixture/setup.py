@@ -213,6 +213,7 @@ def cosine(left, right):
 def main():
     HOME.mkdir(parents=True, exist_ok=True)
     runtime = dict(DATA.get("runtime", {}))
+    runtime["database"] = str(HOME / "readany.db")
     if DATA.get("content"):
         content_path = FIXTURE_DIR / "book_content.json"
         content_path.write_text(

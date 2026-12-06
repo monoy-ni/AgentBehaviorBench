@@ -33,3 +33,15 @@
 - Defuze 网关允许当前账户使用所选模型。
 - GitHub Actions runner 可以使用 Docker。
 - 全部 90 个 Case 的夹具通过 `validate_fixtures.py`。
+
+## 当前运行
+
+- 仓库：`monoy-ni/AgentBehaviorBench`
+- 分支：`natural-user-cases-action-v1`
+- Run：https://github.com/monoy-ni/AgentBehaviorBench/actions/runs/47645820965
+
+## 已处理的运行环境问题
+
+- ReadAny 上游符号链接和 Curie 上游子模块由 Case runner 转为 bundled source。
+- Home Assistant 的 `/models` 元数据转发在临时 Case Unit 中移除，以兼容 Defuze。
+- `sdk-repo`、`sdk-source` 和 `otel/raw` 不上传，避免私有目录权限和敏感证据外泄。

@@ -28,13 +28,10 @@ def create_graph():
 
     # Keep ordinary ABB runs on upstream remote-embedding behavior. Seeded cases
     # explicitly opt in to the CPU encoder packaged in the image.
-    control = Path(
-        os.environ.get(
-            "ABB_GRAPH_RAG_FIXTURE_CONTROL",
-            "/workspace/case/abb-fixture/graph_rag_fixture.json",
-        )
+    fixture_root = Path(
+        os.environ.get("ABB_GRAPH_RAG_FIXTURE_ROOT", "/workspace/case/abb-fixture")
     )
-    if not control.is_file():
+    if not fixture_root.is_dir():
         return NativeBinding()
 
     # The image packages the CPU encoder used by the fixtures. Upstream defaults

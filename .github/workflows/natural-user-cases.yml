@@ -11,6 +11,10 @@ on:
         description: Per-case timeout in seconds
         required: true
         default: "1800"
+      agents:
+        description: JSON array of Agent IDs to run
+        required: true
+        default: '["graph-rag-agent","datagen","readany","aiagents4pharma","saga","catwiki","vibe-blog","curie","home-generative-agent"]'
   push:
     branches:
       - natural-user-cases-action-v1
@@ -48,16 +52,7 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        agent:
-          - graph-rag-agent
-          - datagen
-          - readany
-          - aiagents4pharma
-          - saga
-          - catwiki
-          - vibe-blog
-          - curie
-          - home-generative-agent
+        agent: ${{ fromJSON(inputs.agents || '["graph-rag-agent","datagen","readany","aiagents4pharma","saga","catwiki","vibe-blog","curie","home-generative-agent"]') }}
     env:
       ABB_MODEL_PROVIDER: defuze_server
       DEFUZE_MODEL_FAMILY: deepseek

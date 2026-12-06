@@ -144,7 +144,8 @@ async def seed_database(base_url):
                 """,
                 json.dumps(rerank_config),
             )
-            for tenant_id in DATA.get("configured_tenant_ids", []):
+            for tenant in DATA.get("tenants", []):
+                tenant_id = tenant["id"]
                 await connection.execute(
                     """
                     INSERT INTO system_configs (tenant_id, config_key, config_value, description, is_active, created_at, updated_at)
