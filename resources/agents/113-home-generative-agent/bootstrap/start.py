@@ -122,7 +122,14 @@ class HomeAgent(Agent):
                 [Path.home() / "hga-state" / "native-server.log"],
                 os.environ,
             )
-        await self.request("/api/services/home_generative_fixture/seed", {})
+        try:
+            await self.request("/api/services/home_generative_fixture/seed", {})
+        except Exception as exc:
+            raise startup_error(
+                f"Native HGA fixture seed failed: {exc}",
+                [Path.home() / "hga-state" / "native-server.log"],
+                os.environ,
+            ) from exc
         await self._record_audit("fixture_ready", entry_id)
 
     async def _record_audit(self, phase, identifier):

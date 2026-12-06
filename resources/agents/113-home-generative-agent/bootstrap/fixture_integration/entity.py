@@ -161,6 +161,7 @@ class FixtureCamera(FixtureEntity, Camera):
         self._image_path = Path(spec["image_path"])
         self._attr_brand = spec.get("brand", "ABB Virtual Camera")
         self._attr_model = "Fixture still-frame camera"
+        self._webrtc_provider = None
 
     @property
     def extra_state_attributes(self):
