@@ -60,7 +60,8 @@ jobs:
     env:
       ABB_MODEL_PROVIDER: defuze_server
       DEFUZE_MODEL_FAMILY: deepseek
-      DEFUZE_MODEL: ${{ inputs.model }}
+      DEFUZE_MODEL: ${{ inputs.model || 'deepseek-flash' }}
+      CASE_TIMEOUT: ${{ inputs.timeout || '1800' }}
       KUMA_API_KEY: ${{ secrets.KUMA_API_KEY }}
       ABB_EGRESS: open
       ABB_MAX_PARALLEL_CASES: "1"
@@ -84,7 +85,7 @@ jobs:
           cat > .env <<EOF
           ABB_MODEL_PROVIDER=defuze_server
           DEFUZE_MODEL_FAMILY=deepseek
-          DEFUZE_MODEL=${{ inputs.model }}
+          DEFUZE_MODEL=${{ inputs.model || 'deepseek-flash' }}
           ABB_EGRESS=open
           ABB_MAX_PARALLEL_CASES=1
           ABB_MAX_PARALLEL_JUDGES=1
@@ -102,7 +103,7 @@ jobs:
           )
           for case_id in $cases; do
             echo "::group::${{ matrix.agent }} $case_id"
-            python agent_natural_user_cases/ten_cases/github_action_runner.py '${{ matrix.agent }}' "$case_id" --timeout '${{ inputs.timeout }}' || true
+            python agent_natural_user_cases/ten_cases/github_action_runner.py '${{ matrix.agent }}' "$case_id" --timeout "$CASE_TIMEOUT" || true
             echo "::endgroup::"
           done
       - name: Upload Agent artifacts
