@@ -13,7 +13,11 @@ def insert_history(hass, spec):
     from homeassistant.components.recorder import db_schema as recorder_models
     from homeassistant.components.recorder import get_instance
 
-    events = spec.get("history", [])
+    events = [
+        {"entity_id": item["entity_id"], **event}
+        for item in spec.get("history", [])
+        for event in item.get("events", [])
+    ]
     if not events:
         return 0
     recorder = get_instance(hass)
