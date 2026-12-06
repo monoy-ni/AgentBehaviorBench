@@ -6,7 +6,7 @@ import json
 import struct
 import zlib
 
-CASE = Path.cwd()
+CASE = Path("/tmp/abb-home-case")
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
 

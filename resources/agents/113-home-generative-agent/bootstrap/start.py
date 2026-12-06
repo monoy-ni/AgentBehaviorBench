@@ -55,6 +55,7 @@ class HomeAgent(Agent):
             Path.cwd() / "case" / "runtime" / "home_fixture.json",
             Path.cwd() / "runtime" / "home_fixture.json",
             Path("/workspace/case/runtime/home_fixture.json"),
+            Path("/tmp/abb-home-case/runtime/home_fixture.json"),
         )
         return next((path for path in candidates if path.is_file()), None)
 
