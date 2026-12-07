@@ -219,6 +219,14 @@ async def verify_native_retrieval():
     verification = {"case_id": DATA["case_id"], "queries": []}
     with temporary_tenant_context(tenant_id):
         for check in DATA.get("verify", []):
+            from app.core.vector import VectorStoreManager
+            manager = await VectorStoreManager.get_instance()
+            raw_results = await manager.search(
+                query=check["query"], k=50,
+                metadata_filter={"site_id": site_id, "tenant_id": tenant_id},
+            )
+            print(json.dumps({"filtered_vector_results": len(raw_results),
+                              "filtered_scores": [item["score"] for item in raw_results]}))
             results = await RAGService.retrieve(
                 query=check["query"],
                 k=50,
