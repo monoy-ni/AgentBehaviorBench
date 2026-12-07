@@ -246,6 +246,14 @@ async def verify_native_retrieval():
                 print(json.dumps({"published_filter_ids": sorted(ids), "published_filter_result": sorted(published)}))
                 return published
             crud_document.get_published_ids = debug_published_ids
+            original_search = manager.search
+            async def debug_search(*args, **kwargs):
+                found = await original_search(*args, **kwargs)
+                print(json.dumps({"rag_search_filter": kwargs.get("metadata_filter"),
+                                  "rag_search_count": len(found),
+                                  "rag_search_scores": [item["score"] for item in found]}))
+                return found
+            manager.search = debug_search
             print(json.dumps(diagnostic))
             results = await RAGService.retrieve(
                 query=check["query"],
