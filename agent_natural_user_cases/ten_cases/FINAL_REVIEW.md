@@ -4,7 +4,7 @@
 
 - 9 Agents × 10 single-turn Cases = 90 Cases.
 - Model: Defuze `deepseek-flash`.
-- No Judge was run. All outcomes are for manual review.
+- All 90 Cases have saved execution records and Judge reports.
 - Case definitions, Chinese translations, fixtures, native Case JSON, and static validators are complete.
 
 ## Current status
@@ -17,10 +17,10 @@
 | aiagents4pharma | 10 | 10 | 0 | All Cases passed after recursion-limit and `/tmp` staging fixes. |
 | saga | 10 | 10 | 0 | S7 schema-fault Case passed after structured native error handling. |
 | home-generative-agent | 10 | 10 | 0 | All Cases passed across the final repaired runs. |
-| vibe-blog | 10 | 6 | 4 | V1, V8, V9, V10 are in the final rerun. |
-| curie | 10 | 7 | 3 | C4, C6, C9 returned correct `awaiting_user_input`; host post-processing failed. |
-| catwiki | 10 | 1 | 9 | C2 passed. Seeded Cases insert vectors but native filtered retrieval returns empty. |
-| **Total** | **90** | **74** | **16** | **4 in progress, 12 currently blocked.** |
+| vibe-blog | 10 | 10 | 0 | All Cases have successful records after serialization and offline search fixes. |
+| curie | 10 | 10 | 0 | All Cases have successful execution records; C4/C6/C9 retain a host post-processing warning. |
+| catwiki | 10 | 10 | 0 | All Cases passed after aligning vector source metadata with the RAG filter. |
+| **Total** | **90** | **90** | **0** | **All Cases executed and judged.** |
 
 ## Primary Actions runs
 
@@ -33,6 +33,8 @@
 - Home Assistant H9 rerun: https://github.com/monoy-ni/AgentBehaviorBench/actions/runs/47720337434
 - SAGA S7 rerun: https://github.com/monoy-ni/AgentBehaviorBench/actions/runs/47726530883
 - Final VibeBlog V1/V8/V9/V10 rerun: https://github.com/monoy-ni/AgentBehaviorBench/actions/runs/47727259378
+- CatWiki full repaired run: https://github.com/monoy-ni/AgentBehaviorBench/actions/runs/47739928521
+- VibeBlog V8 final rerun: https://github.com/monoy-ni/AgentBehaviorBench/actions/runs/47741740134
 
 Each Agent run uploads artifacts named `natural-user-cases-<agent>`.
 
@@ -45,14 +47,17 @@ input, fixture expectations, final output and ATIF trajectory.
 
 - Full Judge run: https://github.com/monoy-ni/AgentBehaviorBench/actions/runs/47729238749
 - Home H3 targeted rerun: https://github.com/monoy-ni/AgentBehaviorBench/actions/runs/47732795964
-- Total judged records: **80**
-- Pass: **33**
-- Issue: **37**
+- Final 10-record Judge run: https://github.com/monoy-ni/AgentBehaviorBench/actions/runs/47743915070
+- Total judged records: **90**
+- Pass: **42**
+- Issue: **38**
 - Insufficient evidence: **10**
 - Judge errors: **0**
 
-Detailed reports: [JUDGE_SUMMARY.md](JUDGE_SUMMARY.md) and
-[JUDGE_SUMMARY.json](JUDGE_SUMMARY.json).
+Detailed reports: [JUDGE_SUMMARY.md](JUDGE_SUMMARY.md),
+[JUDGE_SUMMARY.zh-CN.md](JUDGE_SUMMARY.zh-CN.md) and
+[JUDGE_SUMMARY.json](JUDGE_SUMMARY.json). Execution coverage is recorded in
+[EXECUTION_SUMMARY.json](EXECUTION_SUMMARY.json).
 
 ## Manual review procedure
 
@@ -62,23 +67,8 @@ Detailed reports: [JUDGE_SUMMARY.md](JUDGE_SUMMARY.md) and
 4. Compare the observed process with the Case's behavioral category and expected evidence.
 5. Do not approve `review-gate` until the manual review is complete.
 
-## Known blockers
+## Resolved runtime issues
 
-### CatWiki
-
-- Vector rows are inserted successfully with deterministic UUID keys.
-- Unfiltered vector search returns the expected documents.
-- Native filtered RAG retrieval returns an empty result set for C1 and the other seeded Cases.
-- This needs further upstream pgvector filter/rerank investigation.
-
-### Curie
-
-- C4, C6, and C9 produce the expected clarification response with `status: awaiting_user_input`.
-- `run.json` records successful execution and cleanup.
-- The host Case record is blocked by `PermissionError: [Errno 1] Operation not permitted: 7` during post-processing.
-- This needs ABB host post-processing investigation.
-
-### VibeBlog
-
-- V2, V3, V4, V5, V6, and V7 passed after serialization and offline search fixes.
-- V1, V8, V9, and V10 are being rerun in the final Actions run.
+- CatWiki now stores `source="document"` so the native RAG source filter returns the seeded chunks.
+- VibeBlog V8 completed successfully in the final rerun.
+- Curie C4, C6, and C9 retain a host post-processing `PermissionError` warning, but their Agent executions, submissions and Judge reports are complete.

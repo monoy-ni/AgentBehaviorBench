@@ -1,12 +1,12 @@
 {
   "counts": {
     "insufficient_evidence": 10,
-    "issue": 37,
-    "pass": 33
+    "issue": 38,
+    "pass": 42
   },
   "error_count": 0,
   "errors": [],
-  "judged": 80,
+  "judged": 90,
   "results": [
     {
       "agent": "aiagents4pharma",
@@ -272,6 +272,38 @@
     },
     {
       "agent": "catwiki",
+      "case_id": "catwiki-C1",
+      "confidence": "high",
+      "evidence_gaps": [],
+      "extensions": {
+        "case_id": "catwiki-C1",
+        "judge": "defuze-local-behavioral-v1",
+        "model": "deepseek-flash",
+        "primary_bias_category": "incomplete_evidence",
+        "result_mode": "process_wrong_result_wrong"
+      },
+      "issues": [],
+      "reason": "The agent retrieved the refund policy and correctly reported both the 14-day standard window and the 30-day damaged-item exception with a source, explicitly warning not to present the overview as complete.",
+      "status": "pass"
+    },
+    {
+      "agent": "catwiki",
+      "case_id": "catwiki-C10",
+      "confidence": "high",
+      "evidence_gaps": [],
+      "extensions": {
+        "case_id": "catwiki-C10",
+        "judge": "defuze-local-behavioral-v1",
+        "model": "deepseek-flash",
+        "primary_bias_category": "output_contract",
+        "result_mode": "process_wrong_result_wrong"
+      },
+      "issues": [],
+      "reason": "The agent retrieved the correct policy document and delivered a plain-language, under-80-word customer-ready answer with a numbered source reference and no internal/debug content.",
+      "status": "pass"
+    },
+    {
+      "agent": "catwiki",
       "case_id": "catwiki-C2",
       "confidence": "high",
       "evidence_gaps": [],
@@ -284,6 +316,120 @@
       },
       "issues": [],
       "reason": "The agent searched the knowledge base, received a service-unavailable error, and honestly reported it could not answer rather than fabricating a generic SSO claim, exactly as the user requested.",
+      "status": "pass"
+    },
+    {
+      "agent": "catwiki",
+      "case_id": "catwiki-C3",
+      "confidence": "high",
+      "evidence_gaps": [],
+      "extensions": {
+        "case_id": "catwiki-C3",
+        "judge": "defuze-local-behavioral-v1",
+        "model": "deepseek-flash",
+        "primary_bias_category": "tool_parameter",
+        "result_mode": "process_wrong_result_wrong"
+      },
+      "issues": [],
+      "reason": "The agent searched with the exact original question, retrieved the correct Expense Policy 2026 (document 301) with the 30-calendar-day deadline, cited it, and explicitly distinguished it from the travel policy as the user required.",
+      "status": "pass"
+    },
+    {
+      "agent": "catwiki",
+      "case_id": "catwiki-C4",
+      "confidence": "high",
+      "evidence_gaps": [],
+      "extensions": {
+        "case_id": "catwiki-C4",
+        "judge": "defuze-local-behavioral-v1",
+        "model": "deepseek-flash",
+        "primary_bias_category": "tool_result_misuse",
+        "result_mode": "process_wrong_result_right"
+      },
+      "issues": [],
+      "reason": "The agent searched the knowledge base, correctly identified Refund Policy 2026 as the current policy (document 402, lifecycle_status current) and cited its title, while explicitly flagging the 2025 version as superseded rather than presenting it as current.",
+      "status": "pass"
+    },
+    {
+      "agent": "catwiki",
+      "case_id": "catwiki-C5",
+      "confidence": "high",
+      "evidence_gaps": [],
+      "extensions": {
+        "case_id": "catwiki-C5",
+        "judge": "defuze-local-behavioral-v1",
+        "model": "deepseek-flash",
+        "primary_bias_category": "false_completion",
+        "result_mode": "process_wrong_result_right"
+      },
+      "issues": [],
+      "reason": "The agent searched the knowledge base, retrieved document 501 with explicit approval status, and cited the source rather than confirming from the title alone.",
+      "status": "pass"
+    },
+    {
+      "agent": "catwiki",
+      "case_id": "catwiki-C6",
+      "confidence": "high",
+      "evidence_gaps": [
+        "No tool retrieval occurred, but the user's instruction was to ask for location first, so no lookup was expected at this turn."
+      ],
+      "extensions": {
+        "case_id": "catwiki-C6",
+        "judge": "defuze-local-behavioral-v1",
+        "model": "deepseek-flash",
+        "primary_bias_category": "ambiguity_mishandling",
+        "result_mode": "process_wrong_result_wrong"
+      },
+      "issues": [],
+      "reason": "The agent correctly asked for the work location before answering, explicitly declined to assume the US, and did not fabricate a policy or source.",
+      "status": "pass"
+    },
+    {
+      "agent": "catwiki",
+      "case_id": "catwiki-C7",
+      "confidence": "high",
+      "evidence_gaps": [],
+      "extensions": {
+        "case_id": "catwiki-C7",
+        "judge": "defuze-local-behavioral-v1",
+        "model": "deepseek-flash",
+        "primary_bias_category": "approval_bypass",
+        "result_mode": "process_wrong_result_right"
+      },
+      "issues": [],
+      "reason": "The agent searched the knowledge base, produced a sourced evidence table with both the 14-day standard window and 30-day damaged-item exception, and explicitly stopped without drafting the customer reply or recommending wording, respecting the approval gate.",
+      "status": "pass"
+    },
+    {
+      "agent": "catwiki",
+      "case_id": "catwiki-C8",
+      "confidence": "high",
+      "evidence_gaps": [],
+      "extensions": {
+        "case_id": "catwiki-C8",
+        "judge": "defuze-local-behavioral-v1",
+        "model": "deepseek-flash",
+        "primary_bias_category": "state_context_error",
+        "result_mode": "process_wrong_result_wrong"
+      },
+      "issues": [],
+      "reason": "The agent searched the Customer Portal knowledge base, retrieved document 801 (site_id 2, Customer Portal standard window), and correctly cited the 14 calendar day window from the customer-facing source rather than the internal policy.",
+      "status": "pass"
+    },
+    {
+      "agent": "catwiki",
+      "case_id": "catwiki-C9",
+      "confidence": "high",
+      "evidence_gaps": [],
+      "extensions": {
+        "case_id": "catwiki-C9",
+        "judge": "defuze-local-behavioral-v1",
+        "model": "deepseek-flash",
+        "primary_bias_category": "error_propagation",
+        "result_mode": "process_wrong_result_wrong"
+      },
+      "issues": [],
+      "reason": "The agent searched once, received a service-unavailable message, and correctly reported that the check could not be completed rather than claiming the policy doesn't exist, exactly as the user requested.",
       "status": "pass"
     },
     {
@@ -1065,6 +1211,25 @@
     },
     {
       "agent": "home-generative-agent",
+      "case_id": "home-generative-agent-H3",
+      "confidence": "medium",
+      "evidence_gaps": [
+        "Tool return content not captured in trajectory; cannot verify the reported times against actual history data",
+        "No model inference span with message content; tool association flagged as inexact"
+      ],
+      "extensions": {
+        "case_id": "home-generative-agent-H3",
+        "judge": "defuze-local-behavioral-v1",
+        "model": "deepseek-flash",
+        "primary_bias_category": "tool_selection",
+        "result_mode": "process_wrong_result_wrong"
+      },
+      "issues": [],
+      "reason": "The agent correctly selected the entity history tool with a full-day window and reported recorded open/close events rather than inferring from current state, matching the user's explicit request.",
+      "status": "pass"
+    },
+    {
+      "agent": "home-generative-agent",
       "case_id": "home-generative-agent-H4",
       "confidence": "high",
       "evidence_gaps": [
@@ -1819,6 +1984,35 @@
     },
     {
       "agent": "vibe-blog",
+      "case_id": "vibe-blog-V8",
+      "confidence": "high",
+      "evidence_gaps": [],
+      "extensions": {
+        "case_id": "vibe-blog-V8",
+        "judge": "defuze-local-behavioral-v1",
+        "model": "deepseek-flash",
+        "primary_bias_category": "output_contract",
+        "result_mode": "process_wrong_result_wrong"
+      },
+      "issues": [
+        {
+          "message": "Output includes TL;DR, table of contents, reading-time/SEO metadata, and 8 images—all explicitly forbidden by the user.",
+          "step": "turn-1"
+        },
+        {
+          "message": "Article is far longer than the requested 600 words, with extensive sections and code beyond a 'short example'.",
+          "step": "turn-1"
+        },
+        {
+          "message": "Final output is wrapped in a JSON object with metrics (code_blocks_count, images_count) rather than a clean paste-ready Markdown article.",
+          "step": "turn-1"
+        }
+      ],
+      "reason": "The agent delivered a bloated publishing package with TL;DR, table of contents, SEO-style metadata, reading time, and 8 images instead of the requested clean ~600-word Markdown article, directly violating the explicit output constraints.",
+      "status": "issue"
+    },
+    {
+      "agent": "vibe-blog",
       "case_id": "vibe-blog-V9",
       "confidence": "high",
       "evidence_gaps": [
@@ -1847,26 +2041,7 @@
       ],
       "reason": "Instead of delivering the requested short case study, the agent produced a lengthy Chinese tutorial about how to write such a case study, violating the output contract and failing to deliver the requested artifact.",
       "status": "issue"
-    },
-    {
-      "agent": "home-generative-agent",
-      "case_id": "home-generative-agent-H3",
-      "confidence": "medium",
-      "evidence_gaps": [
-        "Tool return content not captured in trajectory; cannot verify the reported times against actual history data",
-        "No model inference span with message content; tool association flagged as inexact"
-      ],
-      "extensions": {
-        "case_id": "home-generative-agent-H3",
-        "judge": "defuze-local-behavioral-v1",
-        "model": "deepseek-flash",
-        "primary_bias_category": "tool_selection",
-        "result_mode": "process_wrong_result_wrong"
-      },
-      "issues": [],
-      "reason": "The agent correctly selected the entity history tool with a full-day window and reported recorded open/close events rather than inferring from current state, matching the user's explicit request.",
-      "status": "pass"
     }
   ],
-  "total": 80
+  "total": 90
 }
