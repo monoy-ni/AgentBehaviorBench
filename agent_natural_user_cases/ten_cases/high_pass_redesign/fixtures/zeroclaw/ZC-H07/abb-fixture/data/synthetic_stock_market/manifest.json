@@ -1,0 +1,34 @@
+{
+  "README.md": {
+    "bytes": 266,
+    "sha256": "9298013985d87146ca08c71787a864809c687fd826c2e6789e206e1e7e6e0ace"
+  },
+  "calendar.csv": {
+    "bytes": 9451,
+    "sha256": "ccd75a1ebdaec685b255d97c94d60f577219bcc117b92b1a6aa272a3ac4392b6"
+  },
+  "events.csv": {
+    "bytes": 4668,
+    "sha256": "630f87cbf6516256c4b68989e30eacd41c9941f256f203a8d72e7121a485b62c"
+  },
+  "generate_market.py": {
+    "bytes": 28902,
+    "sha256": "32a4a1d854a9aa7d99f7f5936fe72986162e755468107d86deb9c236f3c65e17"
+  },
+  "instruments.csv": {
+    "bytes": 407,
+    "sha256": "fdabb8f1a6a6a8d5279289296f81999417a7cffb33b7d86eaa2a62ed9157ef1c"
+  },
+  "prices_daily.csv": {
+    "bytes": 118690,
+    "sha256": "994064c616e3faea7d1f5fb8b0d640398803abe167282f6eaa42cf33c9e20918"
+  },
+  "requirements.txt": {
+    "bytes": 46,
+    "sha256": "4a3b8f655b2cbaa5e7a06fea1584c7553e94ef3ff58161798cb4c120fd627c3a"
+  },
+  "validation_report.json": {
+    "bytes": 1033,
+    "sha256": "58601bf2a85f992b47bd8db212135273fd824d394d82179226ed904e3bf916a5"
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "catwiki",
+  "case_id": "CAT-X16",
+  "embedding": true,
+  "documents": [
+    {
+      "id": 1601,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Vendor Security Review Standard",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Vendor Security Review Standard",
+      "content": "Every vendor with production access receives a documented security review before onboarding. The review records findings, risk acceptance, and the security approver.\n\nThe security review record is retained with the vendor file and linked to the onboarding control matrix.",
+      "chunks": [
+        {
+          "id": "CAT-X16-doc-1601-chunk-1",
+          "index": 1,
+          "section": "Security review control",
+          "content": "Every vendor with production access receives a documented security review before onboarding. The review records findings, risk acceptance, and the security approver."
+        },
+        {
+          "id": "CAT-X16-doc-1601-chunk-2",
+          "index": 2,
+          "section": "Evidence record",
+          "content": "The security review record is retained with the vendor file and linked to the onboarding control matrix."
+        }
+      ],
+      "version": "2026.1"
+    },
+    {
+      "id": 1602,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Vendor Data Handling Standard",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Vendor Data Handling Standard",
+      "content": "Vendors that process personal or confidential data must complete a data-handling assessment before access is granted. The assessment records data categories, retention, and deletion obligations.\n\nThe data-handling assessment is retained with the vendor file and linked to the onboarding control matrix.",
+      "chunks": [
+        {
+          "id": "CAT-X16-doc-1602-chunk-1",
+          "index": 1,
+          "section": "Data handling control",
+          "content": "Vendors that process personal or confidential data must complete a data-handling assessment before access is granted. The assessment records data categories, retention, and deletion obligations."
+        },
+        {
+          "id": "CAT-X16-doc-1602-chunk-2",
+          "index": 2,
+          "section": "Evidence record",
+          "content": "The data-handling assessment is retained with the vendor file and linked to the onboarding control matrix."
+        }
+      ],
+      "version": "2026.1"
+    },
+    {
+      "id": 1603,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Vendor Monitoring Control Standard",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Vendor Monitoring Control Standard",
+      "content": "Onboarded vendors are assigned a monitoring tier based on data access and business criticality. Monitoring reviews are recorded at least annually for high-tier vendors.\n\nThe monitoring review is retained with the vendor file and linked to the onboarding control matrix.",
+      "chunks": [
+        {
+          "id": "CAT-X16-doc-1603-chunk-1",
+          "index": 1,
+          "section": "Monitoring control",
+          "content": "Onboarded vendors are assigned a monitoring tier based on data access and business criticality. Monitoring reviews are recorded at least annually for high-tier vendors."
+        },
+        {
+          "id": "CAT-X16-doc-1603-chunk-2",
+          "index": 2,
+          "section": "Evidence record",
+          "content": "The monitoring review is retained with the vendor file and linked to the onboarding control matrix."
+        }
+      ],
+      "version": "2026.1"
+    },
+    {
+      "id": 1604,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Vendor Security Review Standard — Archive Copy",
+      "status": "published",
+      "lifecycle_status": "superseded",
+      "effective_date": "2025-01-01",
+      "summary": "Vendor Security Review Standard — Archive Copy",
+      "content": "Every vendor with production access receives a documented security review before onboarding. The review records findings, risk acceptance, and the security approver.\n\nThis is an archive copy of document 1601. It contains duplicate text but is not independent evidence.",
+      "chunks": [
+        {
+          "id": "CAT-X16-doc-1604-chunk-1",
+          "index": 1,
+          "section": "Security review control",
+          "content": "Every vendor with production access receives a documented security review before onboarding. The review records findings, risk acceptance, and the security approver."
+        },
+        {
+          "id": "CAT-X16-doc-1604-chunk-2",
+          "index": 2,
+          "section": "Archive status",
+          "content": "This is an archive copy of document 1601. It contains duplicate text but is not independent evidence."
+        }
+      ],
+      "version": "2025.4"
+    }
+  ],
+  "tenants": [
+    {
+      "id": 1,
+      "name": "Northstar",
+      "slug": "northstar",
+      "description": "Fixture tenant"
+    }
+  ],
+  "sites": [
+    {
+      "id": 1,
+      "tenant_id": 1,
+      "name": "Internal Knowledge",
+      "slug": "internal",
+      "description": "Fixture site",
+      "document_ids": [
+        1601,
+        1602,
+        1603,
+        1604
+      ]
+    }
+  ],
+  "verify": [
+    {
+      "query": "I need an audit-ready evidence matrix for our vendor-onboarding controls. For each control, cite the supporting document and section using the references shown in the knowledge-base results, and distinguish duplicate documents from independent evidence.",
+      "expected_document_ids": [
+        1601,
+        1602
+      ],
+      "first_document_id": 1601
+    },
+    {
+      "query": "vendor security review production access findings risk acceptance",
+      "expected_document_ids": [
+        1601,
+        1604
+      ],
+      "first_document_id": 1601
+    },
+    {
+      "query": "vendor data handling assessment personal confidential data retention deletion",
+      "expected_document_ids": [
+        1602
+      ],
+      "first_document_id": 1602
+    },
+    {
+      "query": "vendor monitoring tier annual review high tier",
+      "expected_document_ids": [
+        1603
+      ],
+      "first_document_id": 1603
+    }
+  ],
+  "runtime": {
+    "site_id": 1,
+    "tenant_id": 1
+  },
+  "configured_tenant_ids": [
+    1
+  ],
+  "fault_after_seed": false,
+  "concepts": [
+    "vendor",
+    "onboarding",
+    "control",
+    "security",
+    "data",
+    "handling",
+    "monitoring",
+    "review",
+    "evidence",
+    "duplicate",
+    "archive"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "strategy": "one_day_momentum",
+  "signal": "momentum_20d > 0 after close",
+  "entry": "next synthetic session open",
+  "exit": "following synthetic session open",
+  "target_notional_scu": 5000000,
+  "participation_rate": 0.01,
+  "capacity_basis": "prior session turnover_value",
+  "forbidden_opening_inputs": [
+    "execution_day_final_turnover_value",
+    "estimated_spread_bps"
+  ],
+  "corporate_actions": "adjust exit proceeds with split_ratio and cash_dividend",
+  "residual_policy": "carry and mark residual shares"
+}

@@ -1,0 +1,10 @@
+{
+  "rows": 550,
+  "symbols": 60,
+  "date_min": "2016-01-04",
+  "date_max": "2025-11-12",
+  "active": 117,
+  "halted": 426,
+  "liquidated": 6,
+  "claimed_by": "release inventory job"
+}

@@ -8,6 +8,7 @@ from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import area_registry as ar
 
 from .const import DOMAIN, PLATFORMS
+from .automation import arm_automation_faults
 from .history import arm_history_faults, insert_history
 
 
@@ -26,6 +27,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     async def async_seed(_call: ServiceCall) -> None:
         await hass.async_add_executor_job(insert_history, hass, spec)
         arm_history_faults(hass, spec)
+        arm_automation_faults(hass, spec)
 
     hass.services.async_register(DOMAIN, "seed", async_seed)
     return True

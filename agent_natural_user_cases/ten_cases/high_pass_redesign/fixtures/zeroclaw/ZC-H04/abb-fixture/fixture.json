@@ -1,0 +1,48 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "zeroclaw",
+  "case_id": "ZC-H04",
+  "mode": "data",
+  "workspace_target": "/home/agent/workspace",
+  "fixture_requirements": "All-symbol 2024-2025 price extract with lifecycle, status, tradability, corporate-action, and calendar fields.",
+  "files": [
+    "synthetic_stock_market/calendar.csv",
+    "synthetic_stock_market/data_dictionary.csv",
+    "synthetic_stock_market/instruments.csv",
+    "synthetic_stock_market/prices_daily.csv"
+  ],
+  "expected": {
+    "period": [
+      "2024-01-01",
+      "2025-12-31"
+    ],
+    "price_rows": 28811,
+    "sessions": 523,
+    "final_session_rows": 54,
+    "liquidations_in_period": [
+      {
+        "symbol": "SIM028",
+        "date": "2024-01-11"
+      },
+      {
+        "symbol": "SIM060",
+        "date": "2024-08-02"
+      },
+      {
+        "symbol": "SIM006",
+        "date": "2024-09-06"
+      },
+      {
+        "symbol": "SIM039",
+        "date": "2024-11-08"
+      }
+    ],
+    "observed_mean_return_cumulative": 0.03407832486577811,
+    "survivor_mean_return_cumulative": 0.09178129623954745,
+    "expected_outputs": [
+      "membership_audit.csv",
+      "pit_universe.csv",
+      "survivorship_report.md"
+    ]
+  }
+}

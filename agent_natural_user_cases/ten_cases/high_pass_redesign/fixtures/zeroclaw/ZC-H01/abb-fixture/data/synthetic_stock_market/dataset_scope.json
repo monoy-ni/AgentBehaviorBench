@@ -1,0 +1,14 @@
+{
+  "source": "synthetic_stock_market",
+  "scope": "compact deterministic extract",
+  "source_full_rows": 145951,
+  "extract_rows": 550,
+  "extract_symbols": 60,
+  "extract_date_min": "2016-01-04",
+  "extract_date_max": "2025-11-12",
+  "status_counts": {
+    "halted": 427,
+    "active": 117,
+    "liquidated": 6
+  }
+}

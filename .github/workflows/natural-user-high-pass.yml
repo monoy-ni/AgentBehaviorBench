@@ -1,0 +1,148 @@
+name: natural-user-high-pass
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Defuze model ID
+        required: true
+        default: deepseek-flash
+      timeout:
+        description: Per-case timeout in seconds
+        required: true
+        default: "1800"
+      agents:
+        description: JSON array of Agent IDs to run
+        required: true
+        default: '["catwiki","home-generative-agent","saga","readany","zeroclaw"]'
+      cases:
+        description: Optional comma-separated redesign Case IDs
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: natural-user-high-pass
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate redesign Cases and fixtures
+        run: |
+          python agent_natural_user_cases/ten_cases/high_pass_redesign/validate_redesign.py
+          python agent_natural_user_cases/ten_cases/high_pass_redesign/validate_fixtures.py
+          python -m py_compile agent_natural_user_cases/ten_cases/high_pass_runner.py
+
+  run:
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        agent: ${{ fromJSON(inputs.agents || '["catwiki","home-generative-agent","saga","readany","zeroclaw"]') }}
+    env:
+      ABB_MODEL_PROVIDER: defuze_server
+      DEFUZE_MODEL_FAMILY: deepseek
+      DEFUZE_MODEL: ${{ inputs.model || 'deepseek-flash' }}
+      CASE_TIMEOUT: ${{ inputs.timeout || '1800' }}
+      CASE_IDS: ${{ inputs.cases }}
+      KUMA_API_KEY: ${{ secrets.KUMA_API_KEY }}
+      ABB_EGRESS: open
+      ABB_MAX_PARALLEL_CASES: "1"
+      ABB_MAX_PARALLEL_JUDGES: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ABB and ATIF models
+        run: |
+          python -m venv .venv
+          source .venv/bin/activate
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[acp,otel]"
+          python -m pip install --no-deps -r agentbench/trajectory/atif/requirements.txt
+          agentbench --help >/dev/null
+      - name: Check model credential
+        run: |
+          test -n "$KUMA_API_KEY" || { echo "KUMA_API_KEY secret is required"; exit 1; }
+          cat > .env <<EOF
+          ABB_MODEL_PROVIDER=defuze_server
+          DEFUZE_MODEL_FAMILY=deepseek
+          DEFUZE_MODEL=${{ inputs.model || 'deepseek-flash' }}
+          ABB_EGRESS=open
+          ABB_MAX_PARALLEL_CASES=1
+          ABB_MAX_PARALLEL_JUDGES=1
+          EOF
+      - name: Run high-pass Cases for ${{ matrix.agent }}
+        shell: bash
+        run: |
+          source .venv/bin/activate
+          cases="${CASE_IDS//,/ }"
+          if [ -z "$cases" ]; then
+            cases=$(python - <<'PY'
+          import json
+          from pathlib import Path
+          rows=json.loads(Path('agent_natural_user_cases/ten_cases/high_pass_redesign/REDESIGN_CASES.json').read_text())
+          labels={'catwiki':'CatWiki','home-generative-agent':'Home Generative Agent','saga':'SAGA','readany':'ReadAny','zeroclaw':'ZeroClaw'}
+          print(' '.join(r['case_id'] for r in rows if r['agent']==labels['${{ matrix.agent }}']))
+          PY
+          )
+          fi
+          for case_id in $cases; do
+            echo "::group::${{ matrix.agent }} $case_id"
+            python agent_natural_user_cases/ten_cases/high_pass_runner.py '${{ matrix.agent }}' "$case_id" --timeout "$CASE_TIMEOUT" || true
+            echo "::endgroup::"
+          done
+      - name: Normalize artifact permissions
+        if: always()
+        run: sudo chmod -R a+rX results/natural-user-high-pass || true
+      - name: Upload Agent artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: natural-user-high-pass-${{ matrix.agent }}
+          path: |
+            results/natural-user-high-pass/
+            !results/natural-user-high-pass/**/sdk-repo/
+            !results/natural-user-high-pass/**/sdk-source/
+            !results/natural-user-high-pass/**/otel/raw/
+          if-no-files-found: warn
+          retention-days: 30
+
+  summary:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: natural-user-high-pass-*
+          merge-multiple: true
+          path: artifact-results
+      - name: Build review summary
+        run: python agent_natural_user_cases/ten_cases/high_pass_redesign/collect_summary.py artifact-results --output review-summary
+      - name: Upload review summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: natural-user-high-pass-review-summary
+          path: review-summary/
+          if-no-files-found: warn
+          retention-days: 30

@@ -1,0 +1,3 @@
+symbol,company_name,sector,listing_date,liquidation_date,currency,generator_beta,generator_idio_vol,generator_annual_alpha
+SIM001,Fictional Company 01,Technology,2016-01-04,,SCU,1.227366587,0.01850974316,0.003610769098
+SIM050,Fictional Company 50,Finance,2019-07-25,2023-12-08,SCU,0.6787841611,0.01065712855,0.00635172315

@@ -1,0 +1,40 @@
+{
+  "seed": 20261205,
+  "date_start": "2016-01-04",
+  "date_end": "2025-12-31",
+  "sessions": 2608,
+  "stocks": 60,
+  "sectors": 6,
+  "price_rows": 145951,
+  "price_columns": 34,
+  "events": 3792,
+  "fundamental_rows": 2186,
+  "halted_rows": 427,
+  "liquidated_stocks": 6,
+  "checks": {
+    "unique_date_symbol": true,
+    "ohlc_positive": true,
+    "ohlc_ordering": true,
+    "volume_nonnegative_integer": true,
+    "nontradable_has_zero_volume": true,
+    "vwap_inside_range": true,
+    "turnover_identity": true,
+    "return_accounting": true,
+    "fundamentals_availability_after_report": true,
+    "announcement_not_after_effective": true,
+    "six_terminal_losses": true,
+    "no_infinite_numeric": true,
+    "features_no_lookahead": true,
+    "labels_match_horizons": true,
+    "lifecycle_matches_rows": true
+  },
+  "all_checks_passed": true,
+  "min_daily_return": -0.92,
+  "max_daily_return": 0.1972193065,
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.8"
+  }
+}

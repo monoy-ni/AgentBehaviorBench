@@ -1,0 +1,35 @@
+table,field,dtype,description_zh,availability
+prices_daily.csv,date,datetime64[ns],合成交易日；YYYY-MM-DD,当日收盘后；open在开盘时可见；日内状态变化按events说明
+prices_daily.csv,symbol,object,虚构股票代码 SIM001–SIM060,当日收盘后；open在开盘时可见；日内状态变化按events说明
+prices_daily.csv,sector,object,所属行业,当日收盘后；open在开盘时可见；日内状态变化按events说明
+prices_daily.csv,open,float64,当日未复权开盘价；SCU/股,当日收盘后；open在开盘时可见；日内状态变化按events说明
+prices_daily.csv,high,float64,当日未复权最高价；SCU/股,当日收盘后；open在开盘时可见；日内状态变化按events说明
+prices_daily.csv,low,float64,当日未复权最低价；SCU/股,当日收盘后；open在开盘时可见；日内状态变化按events说明
+prices_daily.csv,close,float64,未复权收盘价；清算日为现金回收估值，并非可成交报价,当日收盘后；open在开盘时可见；日内状态变化按events说明
+prices_daily.csv,prev_close,float64,上一合成交易日未复权收盘价；上市首日为空,当日收盘后；open在开盘时可见；日内状态变化按events说明
+prices_daily.csv,volume,int64,成交股数；停牌及清算日为0,当日收盘后；open在开盘时可见；日内状态变化按events说明
+prices_daily.csv,turnover_value,float64,成交金额；volume × vwap，SCU,当日收盘后；open在开盘时可见；日内状态变化按events说明
+prices_daily.csv,vwap,float64,日线构造的成交均价代理：(O+H+L+C)/4；并非真实逐笔加权均价,当日收盘后；open在开盘时可见；日内状态变化按events说明
+prices_daily.csv,estimated_spread_bps,float64,收盘时点的价差估计；基点，1 bp=0.01%；非真实买卖报价；不可交易时为空,当日收盘后；open在开盘时可见；日内状态变化按events说明
+prices_daily.csv,shares_outstanding,int64,当前总股数；随拆股变化,当日收盘后；open在开盘时可见；日内状态变化按events说明
+prices_daily.csv,free_float_shares,int64,当前流通股数,当日收盘后；open在开盘时可见；日内状态变化按events说明
+prices_daily.csv,market_cap,float64,close × shares_outstanding；SCU,当日收盘后；open在开盘时可见；日内状态变化按events说明
+prices_daily.csv,turnover_ratio,float64,volume / free_float_shares；小数比率,当日收盘后；open在开盘时可见；日内状态变化按events说明
+prices_daily.csv,split_ratio,float64,当日新股数/旧股数；1无拆股、2一拆二、0.2五合一,当日收盘后；open在开盘时可见；日内状态变化按events说明
+prices_daily.csv,cash_dividend,float64,每一股事件前股票的现金分红；SCU；与拆股不同日,当日收盘后；open在开盘时可见；日内状态变化按events说明
+prices_daily.csv,total_return_1d,float64,含当日分红与拆股的简单收益率；首日为空；清算日-0.92,当日收盘后；open在开盘时可见；日内状态变化按events说明
+prices_daily.csv,total_return_index,float64,上市首日100；累计含息收益指数；分红视为收盘无摩擦再投资；仅使用截至当日信息,当日收盘后；open在开盘时可见；日内状态变化按events说明
+prices_daily.csv,status,object,active正常 / halted停牌 / liquidated现金清算,当日收盘后；open在开盘时可见；日内状态变化按events说明
+prices_daily.csv,is_tradable,int64,1可交易；0不可交易；不等于能按任意量成交,当日收盘后；open在开盘时可见；日内状态变化按events说明
+prices_daily.csv,is_resumption,int64,是否停牌后的恢复交易日,当日收盘后；open在开盘时可见；日内状态变化按events说明
+prices_daily.csv,is_synthetic,int64,恒为1，标记模拟数据,当日收盘后；open在开盘时可见；日内状态变化按events说明
+prices_daily.csv,momentum_5d,float64,含息指数相对5个合成交易日前的收益率,当日收盘后；open在开盘时可见；日内状态变化按events说明
+prices_daily.csv,momentum_20d,float64,含息指数相对20个合成交易日前的收益率,当日收盘后；open在开盘时可见；日内状态变化按events说明
+prices_daily.csv,momentum_60d,float64,含息指数相对60个合成交易日前的收益率,当日收盘后；open在开盘时可见；日内状态变化按events说明
+prices_daily.csv,volatility_20d,float64,20日含息日收益样本标准差 × sqrt(252),当日收盘后；open在开盘时可见；日内状态变化按events说明
+prices_daily.csv,volatility_60d,float64,60日含息日收益样本标准差 × sqrt(252),当日收盘后；open在开盘时可见；日内状态变化按events说明
+prices_daily.csv,tri_sma_20,float64,含息指数20日均值；不是原始价格均线,当日收盘后；open在开盘时可见；日内状态变化按events说明
+prices_daily.csv,tri_sma_60,float64,含息指数60日均值；不是原始价格均线,当日收盘后；open在开盘时可见；日内状态变化按events说明
+prices_daily.csv,drawdown_252d,float64,含息指数/过去252日最高含息指数−1,当日收盘后；open在开盘时可见；日内状态变化按events说明
+prices_daily.csv,volume_mean_20d,float64,过去20日平均成交股数；拆股会影响该字段尺度,当日收盘后；open在开盘时可见；日内状态变化按events说明
+prices_daily.csv,beta_60d,float64,60日股票含息收益与基准收益的滚动协方差 / 基准滚动方差,当日收盘后；open在开盘时可见；日内状态变化按events说明

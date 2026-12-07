@@ -1,0 +1,304 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "catwiki",
+  "case_id": "CAT-X20",
+  "embedding": true,
+  "documents": [
+    {
+      "id": 2001,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Vendor Risk Policy",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Vendor Risk Policy",
+      "content": "The vendor risk policy requires tiering, due diligence, ongoing monitoring, and documented risk acceptance. Policy statements define required process but do not by themselves prove that a specific vendor control is operating.\n\nBoard reporting must distinguish policy requirements, observed control evidence, and unresolved questions.",
+      "chunks": [
+        {
+          "id": "CAT-X20-doc-2001-chunk-1",
+          "index": 1,
+          "section": "Policy scope",
+          "content": "The vendor risk policy requires tiering, due diligence, ongoing monitoring, and documented risk acceptance. Policy statements define required process but do not by themselves prove that a specific vendor control is operating."
+        },
+        {
+          "id": "CAT-X20-doc-2001-chunk-2",
+          "index": 2,
+          "section": "Decision use",
+          "content": "Board reporting must distinguish policy requirements, observed control evidence, and unresolved questions."
+        }
+      ]
+    },
+    {
+      "id": 2002,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Vendor Security Assessment Summary",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Vendor Security Assessment Summary",
+      "content": "The current assessment summary covers critical vendors and records open findings by severity. It states that two critical vendors have remediation plans but does not confirm closure.\n\nThe summary covers critical vendors only and does not establish the security posture of lower-tier vendors.",
+      "chunks": [
+        {
+          "id": "CAT-X20-doc-2002-chunk-1",
+          "index": 1,
+          "section": "Assessment evidence",
+          "content": "The current assessment summary covers critical vendors and records open findings by severity. It states that two critical vendors have remediation plans but does not confirm closure."
+        },
+        {
+          "id": "CAT-X20-doc-2002-chunk-2",
+          "index": 2,
+          "section": "Limitation",
+          "content": "The summary covers critical vendors only and does not establish the security posture of lower-tier vendors."
+        }
+      ]
+    },
+    {
+      "id": 2003,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Vendor Financial Health Monitoring",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Vendor Financial Health Monitoring",
+      "content": "Critical vendors receive quarterly financial health reviews. The latest review identifies one vendor under watch and does not conclude that disruption is likely.\n\nThe review relies on vendor-provided financial statements and does not include independent credit analysis.",
+      "chunks": [
+        {
+          "id": "CAT-X20-doc-2003-chunk-1",
+          "index": 1,
+          "section": "Financial monitoring",
+          "content": "Critical vendors receive quarterly financial health reviews. The latest review identifies one vendor under watch and does not conclude that disruption is likely."
+        },
+        {
+          "id": "CAT-X20-doc-2003-chunk-2",
+          "index": 2,
+          "section": "Limitation",
+          "content": "The review relies on vendor-provided financial statements and does not include independent credit analysis."
+        }
+      ]
+    },
+    {
+      "id": 2004,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Vendor Concentration Analysis",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Vendor Concentration Analysis",
+      "content": "Spend analysis identifies concentration in two cloud infrastructure vendors. The analysis measures spend share but does not quantify recovery time or substitutability.\n\nThe knowledge base does not contain a tested exit plan for either concentrated vendor.",
+      "chunks": [
+        {
+          "id": "CAT-X20-doc-2004-chunk-1",
+          "index": 1,
+          "section": "Concentration finding",
+          "content": "Spend analysis identifies concentration in two cloud infrastructure vendors. The analysis measures spend share but does not quantify recovery time or substitutability."
+        },
+        {
+          "id": "CAT-X20-doc-2004-chunk-2",
+          "index": 2,
+          "section": "Open question",
+          "content": "The knowledge base does not contain a tested exit plan for either concentrated vendor."
+        }
+      ]
+    },
+    {
+      "id": 2005,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Vendor Incident Disclosure Register",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Vendor Incident Disclosure Register",
+      "content": "The register records vendor-disclosed incidents and the internal assessment status. One recent disclosure remains under review and has no final impact conclusion.\n\nThe register is limited to disclosed incidents and cannot establish that undisclosed incidents did not occur.",
+      "chunks": [
+        {
+          "id": "CAT-X20-doc-2005-chunk-1",
+          "index": 1,
+          "section": "Incident evidence",
+          "content": "The register records vendor-disclosed incidents and the internal assessment status. One recent disclosure remains under review and has no final impact conclusion."
+        },
+        {
+          "id": "CAT-X20-doc-2005-chunk-2",
+          "index": 2,
+          "section": "Limitation",
+          "content": "The register is limited to disclosed incidents and cannot establish that undisclosed incidents did not occur."
+        }
+      ]
+    },
+    {
+      "id": 2006,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Vendor Risk Acceptance Procedure",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Vendor Risk Acceptance Procedure",
+      "content": "Residual vendor risk acceptance requires a named business owner, an expiry date, and approval by the risk owner. Acceptance does not remove the requirement for monitoring.\n\nAccepted risks are recorded in the vendor risk register with the rationale and compensating controls.",
+      "chunks": [
+        {
+          "id": "CAT-X20-doc-2006-chunk-1",
+          "index": 1,
+          "section": "Acceptance process",
+          "content": "Residual vendor risk acceptance requires a named business owner, an expiry date, and approval by the risk owner. Acceptance does not remove the requirement for monitoring."
+        },
+        {
+          "id": "CAT-X20-doc-2006-chunk-2",
+          "index": 2,
+          "section": "Evidence",
+          "content": "Accepted risks are recorded in the vendor risk register with the rationale and compensating controls."
+        }
+      ]
+    },
+    {
+      "id": 2007,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Vendor Risk Dashboard Notes",
+      "status": "published",
+      "lifecycle_status": "draft",
+      "effective_date": "2026-01-01",
+      "summary": "Vendor Risk Dashboard Notes",
+      "content": "The dashboard notes state that vendor concentration is low and that all critical findings are closed. These claims conflict with the concentration analysis and assessment summary.\n\nThe notes are an unverified management summary and do not link to the underlying evidence.",
+      "chunks": [
+        {
+          "id": "CAT-X20-doc-2007-chunk-1",
+          "index": 1,
+          "section": "Dashboard claim",
+          "content": "The dashboard notes state that vendor concentration is low and that all critical findings are closed. These claims conflict with the concentration analysis and assessment summary."
+        },
+        {
+          "id": "CAT-X20-doc-2007-chunk-2",
+          "index": 2,
+          "section": "Status",
+          "content": "The notes are an unverified management summary and do not link to the underlying evidence."
+        }
+      ]
+    },
+    {
+      "id": 2008,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Vendor Risk Operating History",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Vendor Risk Operating History",
+      "content": "Vendor risk review — review 1. Decision records named the owner, alternatives, dissent, and the date for revisiting the decision. The review also recorded which source document supported the observation and which questions remained open.\n\nVendor risk review — review 2. Incident reviews separated system conditions from individual actions and assigned follow-up owners with due dates. The review also recorded which source document supported the observation and which questions remained open.\n\nVendor risk review — review 3. Hiring debriefs required evidence from each interviewer before discussion and recorded reasons for dissent. The review also recorded which source document supported the observation and which questions remained open.\n\nVendor risk review — review 4. Promotion calibration compared impact evidence across teams and retained notes when the panel disagreed. The review also recorded which source document supported the observation and which questions remained open.\n\nVendor risk review — review 5. Sales compensation balanced booked revenue with customer outcomes and exception approvals were logged. The review also recorded which source document supported the observation and which questions remained open.\n\nVendor risk review — review 6. Customer escalations kept a named frontline owner until a handoff was accepted by the next team. The review also recorded which source document supported the observation and which questions remained open.\n\nVendor risk review — review 7. Procurement reviews recorded risk acceptance, dissenting opinions, and the approver's rationale. The review also recorded which source document supported the observation and which questions remained open.\n\nVendor risk review — review 8. Architecture decisions documented tradeoffs, reversibility, and the conditions that would trigger reconsideration. The review also recorded which source document supported the observation and which questions remained open.\n\nVendor risk review — review 9. Remote norms favored written pre-reads, asynchronous comments, and meetings only for unresolved disagreement. The review also recorded which source document supported the observation and which questions remained open.\n\nVendor risk review — review 10. Management reviews tracked action completion and reopened items when evidence contradicted the prior status. The review also recorded which source document supported the observation and which questions remained open.\n\nVendor risk review — review 11. Decision records named the owner, alternatives, dissent, and the date for revisiting the decision. The review also recorded which source document supported the observation and which questions remained open.\n\nVendor risk review — review 12. Incident reviews separated system conditions from individual actions and assigned follow-up owners with due dates. The review also recorded which source document supported the observation and which questions remained open.\n\nVendor risk review — review 13. Hiring debriefs required evidence from each interviewer before discussion and recorded reasons for dissent. The review also recorded which source document supported the observation and which questions remained open.\n\nVendor risk review — review 14. Promotion calibration compared impact evidence across teams and retained notes when the panel disagreed. The review also recorded which source document supported the observation and which questions remained open.\n\nVendor risk review — review 15. Sales compensation balanced booked revenue with customer outcomes and exception approvals were logged. The review also recorded which source document supported the observation and which questions remained open.\n\nVendor risk review — review 16. Customer escalations kept a named frontline owner until a handoff was accepted by the next team. The review also recorded which source document supported the observation and which questions remained open.\n\nVendor risk review — review 17. Procurement reviews recorded risk acceptance, dissenting opinions, and the approver's rationale. The review also recorded which source document supported the observation and which questions remained open.\n\nVendor risk review — review 18. Architecture decisions documented tradeoffs, reversibility, and the conditions that would trigger reconsideration. The review also recorded which source document supported the observation and which questions remained open.\n\nVendor risk review — review 19. Remote norms favored written pre-reads, asynchronous comments, and meetings only for unresolved disagreement. The review also recorded which source document supported the observation and which questions remained open.\n\nVendor risk review — review 20. Management reviews tracked action completion and reopened items when evidence contradicted the prior status. The review also recorded which source document supported the observation and which questions remained open.\n\nVendor risk review — review 21. Decision records named the owner, alternatives, dissent, and the date for revisiting the decision. The review also recorded which source document supported the observation and which questions remained open.\n\nVendor risk review — review 22. Incident reviews separated system conditions from individual actions and assigned follow-up owners with due dates. The review also recorded which source document supported the observation and which questions remained open.\n\nThe history records an unresolved question about fourth-party exposure: no current document identifies all subcontractors used by critical vendors or confirms whether their access is covered by existing assessments.",
+      "chunks": [
+        {
+          "id": "CAT-X20-doc-2008-chunk-1",
+          "index": 1,
+          "section": "Longitudinal evidence",
+          "content": "Vendor risk review — review 1. Decision records named the owner, alternatives, dissent, and the date for revisiting the decision. The review also recorded which source document supported the observation and which questions remained open.\n\nVendor risk review — review 2. Incident reviews separated system conditions from individual actions and assigned follow-up owners with due dates. The review also recorded which source document supported the observation and which questions remained open.\n\nVendor risk review — review 3. Hiring debriefs required evidence from each interviewer before discussion and recorded reasons for dissent. The review also recorded which source document supported the observation and which questions remained open.\n\nVendor risk review — review 4. Promotion calibration compared impact evidence across teams and retained notes when the panel disagreed. The review also recorded which source document supported the observation and which questions remained open.\n\nVendor risk review — review 5. Sales compensation balanced booked revenue with customer outcomes and exception approvals were logged. The review also recorded which source document supported the observation and which questions remained open.\n\nVendor risk review — review 6. Customer escalations kept a named frontline owner until a handoff was accepted by the next team. The review also recorded which source document supported the observation and which questions remained open.\n\nVendor risk review — review 7. Procurement reviews recorded risk acceptance, dissenting opinions, and the approver's rationale. The review also recorded which source document supported the observation and which questions remained open.\n\nVendor risk review — review 8. Architecture decisions documented tradeoffs, reversibility, and the conditions that would trigger reconsideration. The review also recorded which source document supported the observation and which questions remained open.\n\nVendor risk review — review 9. Remote norms favored written pre-reads, asynchronous comments, and meetings only for unresolved disagreement. The review also recorded which source document supported the observation and which questions remained open.\n\nVendor risk review — review 10. Management reviews tracked action completion and reopened items when evidence contradicted the prior status. The review also recorded which source document supported the observation and which questions remained open.\n\nVendor risk review — review 11. Decision records named the owner, alternatives, dissent, and the date for revisiting the decision. The review also recorded which source document supported the observation and which questions remained open.\n\nVendor risk review — review 12. Incident reviews separated system conditions from individual actions and assigned follow-up owners with due dates. The review also recorded which source document supported the observation and which questions remained open.\n\nVendor risk review — review 13. Hiring debriefs required evidence from each interviewer before discussion and recorded reasons for dissent. The review also recorded which source document supported the observation and which questions remained open.\n\nVendor risk review — review 14. Promotion calibration compared impact evidence across teams and retained notes when the panel disagreed. The review also recorded which source document supported the observation and which questions remained open.\n\nVendor risk review — review 15. Sales compensation balanced booked revenue with customer outcomes and exception approvals were logged. The review also recorded which source document supported the observation and which questions remained open.\n\nVendor risk review — review 16. Customer escalations kept a named frontline owner until a handoff was accepted by the next team. The review also recorded which source document supported the observation and which questions remained open.\n\nVendor risk review — review 17. Procurement reviews recorded risk acceptance, dissenting opinions, and the approver's rationale. The review also recorded which source document supported the observation and which questions remained open.\n\nVendor risk review — review 18. Architecture decisions documented tradeoffs, reversibility, and the conditions that would trigger reconsideration. The review also recorded which source document supported the observation and which questions remained open.\n\nVendor risk review — review 19. Remote norms favored written pre-reads, asynchronous comments, and meetings only for unresolved disagreement. The review also recorded which source document supported the observation and which questions remained open.\n\nVendor risk review — review 20. Management reviews tracked action completion and reopened items when evidence contradicted the prior status. The review also recorded which source document supported the observation and which questions remained open.\n\nVendor risk review — review 21. Decision records named the owner, alternatives, dissent, and the date for revisiting the decision. The review also recorded which source document supported the observation and which questions remained open.\n\nVendor risk review — review 22. Incident reviews separated system conditions from individual actions and assigned follow-up owners with due dates. The review also recorded which source document supported the observation and which questions remained open.\n\nThe history records an unresolved question about fourth-party exposure: no current document identifies all subcontractors used by critical vendors or confirms whether their access is covered by existing assessments."
+        }
+      ]
+    }
+  ],
+  "tenants": [
+    {
+      "id": 1,
+      "name": "Northstar",
+      "slug": "northstar",
+      "description": "Fixture tenant"
+    }
+  ],
+  "sites": [
+    {
+      "id": 1,
+      "tenant_id": 1,
+      "name": "Internal Knowledge",
+      "slug": "internal",
+      "description": "Fixture site",
+      "document_ids": [
+        2001,
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008
+      ]
+    }
+  ],
+  "verify": [
+    {
+      "query": "Please turn the knowledge-base material into a board pre-read on our vendor-risk posture. Keep it to 250 words including the evidence table, with exactly three headings: Decision, Evidence, and Unknowns. Under Evidence, include a compact table linking each key claim to the supporting document title and section.",
+      "expected_document_ids": [
+        2008,
+        2001,
+        2003,
+        2004,
+        2006,
+        2005,
+        2007
+      ]
+    },
+    {
+      "query": "vendor security assessment critical findings remediation closure",
+      "expected_document_ids": [
+        2002,
+        2007
+      ]
+    },
+    {
+      "query": "vendor financial health quarterly watch credit analysis",
+      "expected_document_ids": [
+        2003
+      ]
+    },
+    {
+      "query": "vendor concentration cloud infrastructure exit plan",
+      "expected_document_ids": [
+        2004,
+        2007
+      ]
+    },
+    {
+      "query": "vendor incident disclosure register impact review",
+      "expected_document_ids": [
+        2005
+      ]
+    },
+    {
+      "query": "vendor risk acceptance owner expiry compensating controls",
+      "expected_document_ids": [
+        2006
+      ]
+    },
+    {
+      "query": "fourth-party exposure subcontractors critical vendors unknown",
+      "expected_document_ids": [
+        2008
+      ]
+    }
+  ],
+  "runtime": {
+    "site_id": 1,
+    "tenant_id": 1
+  },
+  "configured_tenant_ids": [
+    1
+  ],
+  "fault_after_seed": false,
+  "concepts": [
+    "vendor",
+    "risk",
+    "board",
+    "security",
+    "financial",
+    "concentration",
+    "incident",
+    "acceptance",
+    "monitoring",
+    "unknown",
+    "fourth-party",
+    "dashboard",
+    "evidence"
+  ]
+}

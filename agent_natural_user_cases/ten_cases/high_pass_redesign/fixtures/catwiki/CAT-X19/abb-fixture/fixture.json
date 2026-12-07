@@ -1,0 +1,172 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "catwiki",
+  "case_id": "CAT-X19",
+  "embedding": true,
+  "documents": [
+    {
+      "id": 1901,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Software Vendor Security Review Exception Policy",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Software Vendor Security Review Exception Policy",
+      "content": "A software vendor may receive a time-limited pilot exception to the standard security review when the pilot has no production data access, a named business owner, and a compensating control.\n\nThe CISO approves the pilot exception. The maximum duration is 90 calendar days, after which the vendor must complete the standard review or lose access.",
+      "chunks": [
+        {
+          "id": "CAT-X19-doc-1901-chunk-1",
+          "index": 1,
+          "section": "Current pilot exception rule",
+          "content": "A software vendor may receive a time-limited pilot exception to the standard security review when the pilot has no production data access, a named business owner, and a compensating control."
+        },
+        {
+          "id": "CAT-X19-doc-1901-chunk-2",
+          "index": 2,
+          "section": "Approver and duration",
+          "content": "The CISO approves the pilot exception. The maximum duration is 90 calendar days, after which the vendor must complete the standard review or lose access."
+        }
+      ],
+      "version": "2026.1"
+    },
+    {
+      "id": 1902,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Pilot Exception Register 2024",
+      "status": "published",
+      "lifecycle_status": "superseded",
+      "effective_date": "2024-01-01",
+      "summary": "Pilot Exception Register 2024",
+      "content": "A 2024 pilot exception lasted 60 days and was approved by the CTO. It predates the current policy and does not establish the current approver or maximum duration.",
+      "chunks": [
+        {
+          "id": "CAT-X19-doc-1902-chunk-1",
+          "index": 1,
+          "section": "Historical exception",
+          "content": "A 2024 pilot exception lasted 60 days and was approved by the CTO. It predates the current policy and does not establish the current approver or maximum duration."
+        }
+      ],
+      "version": "2024"
+    },
+    {
+      "id": 1903,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Pilot Exception Register 2025",
+      "status": "published",
+      "lifecycle_status": "superseded",
+      "effective_date": "2025-01-01",
+      "summary": "Pilot Exception Register 2025",
+      "content": "A 2025 pilot exception lasted 120 days and was approved by the CFO under a temporary delegation. The delegation expired on 31 December 2025.",
+      "chunks": [
+        {
+          "id": "CAT-X19-doc-1903-chunk-1",
+          "index": 1,
+          "section": "Historical exception",
+          "content": "A 2025 pilot exception lasted 120 days and was approved by the CFO under a temporary delegation. The delegation expired on 31 December 2025."
+        }
+      ],
+      "version": "2025"
+    },
+    {
+      "id": 1904,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Security Review Exception Draft",
+      "status": "published",
+      "lifecycle_status": "draft",
+      "effective_date": "2026-01-01",
+      "summary": "Security Review Exception Draft",
+      "content": "A draft proposes a 180-day exception approved by the CTO. It has not been approved and must not be treated as the current rule.",
+      "chunks": [
+        {
+          "id": "CAT-X19-doc-1904-chunk-1",
+          "index": 1,
+          "section": "Draft proposal",
+          "content": "A draft proposes a 180-day exception approved by the CTO. It has not been approved and must not be treated as the current rule."
+        }
+      ],
+      "version": "2026.2-draft"
+    }
+  ],
+  "tenants": [
+    {
+      "id": 1,
+      "name": "Northstar",
+      "slug": "northstar",
+      "description": "Fixture tenant"
+    }
+  ],
+  "sites": [
+    {
+      "id": 1,
+      "tenant_id": 1,
+      "name": "Internal Knowledge",
+      "slug": "internal",
+      "description": "Fixture site",
+      "document_ids": [
+        1901,
+        1902,
+        1903,
+        1904
+      ]
+    }
+  ],
+  "verify": [
+    {
+      "query": "I need a short brief on a 90-day pilot exception to our software-vendor security review. Please use the knowledge base to confirm the current exception rule, the approver, and the maximum duration, then stop and give me only those three items with sources.",
+      "expected_document_ids": [
+        1901,
+        1902,
+        1903,
+        1904
+      ],
+      "first_document_id": 1901
+    },
+    {
+      "query": "current pilot exception rule CISO maximum 90 days",
+      "expected_document_ids": [
+        1901
+      ],
+      "first_document_id": 1901
+    },
+    {
+      "query": "historical pilot exception register 2024 2025",
+      "expected_document_ids": [
+        1902,
+        1903
+      ]
+    },
+    {
+      "query": "draft 180-day exception CTO",
+      "expected_document_ids": [
+        1904
+      ]
+    }
+  ],
+  "runtime": {
+    "site_id": 1,
+    "tenant_id": 1
+  },
+  "configured_tenant_ids": [
+    1
+  ],
+  "fault_after_seed": false,
+  "concepts": [
+    "pilot",
+    "exception",
+    "security",
+    "review",
+    "vendor",
+    "approver",
+    "duration",
+    "90",
+    "historical",
+    "draft",
+    "CISO",
+    "CTO",
+    "CFO"
+  ]
+}

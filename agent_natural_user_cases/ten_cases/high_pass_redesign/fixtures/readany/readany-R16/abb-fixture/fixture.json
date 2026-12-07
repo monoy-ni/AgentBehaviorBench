@@ -1,0 +1,96 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "readany",
+  "case_id": "readany-R16",
+  "books": [
+    {
+      "id": "r16-economics",
+      "title": "The Economics of Risk",
+      "author": "Elena Marsh",
+      "format": "epub",
+      "language": "en",
+      "publisher": "Northstar Press",
+      "description": "The Economics of Risk by Elena Marsh",
+      "subjects": [
+        "fixture"
+      ],
+      "total_pages": 240,
+      "total_chapters": 6,
+      "tags": []
+    },
+    {
+      "id": "r16-behavioral",
+      "title": "Behavioral Foundations",
+      "author": "Priya Nair",
+      "format": "epub",
+      "language": "en",
+      "publisher": "Northstar Press",
+      "description": "Behavioral Foundations by Priya Nair",
+      "subjects": [
+        "fixture"
+      ],
+      "total_pages": 240,
+      "total_chapters": 6,
+      "tags": []
+    }
+  ],
+  "highlights": [
+    {
+      "id": "r16-h1",
+      "book_id": "r16-economics",
+      "text": "Remote monitoring can reveal hidden actions and reduce moral hazard.",
+      "chapter_title": "Observability",
+      "days_ago": 2
+    },
+    {
+      "id": "r16-h2",
+      "book_id": "r16-economics",
+      "text": "Monitoring can crowd out intrinsic motivation when it is framed as distrust.",
+      "chapter_title": "Crowding Out",
+      "days_ago": 4
+    },
+    {
+      "id": "r16-h3",
+      "book_id": "r16-economics",
+      "text": "Aligned rewards make monitoring more effective.",
+      "chapter_title": "Monitoring Mechanism",
+      "days_ago": 6
+    },
+    {
+      "id": "r16-h4",
+      "book_id": "r16-behavioral",
+      "text": "Observable behavior can support feedback and correction.",
+      "chapter_title": "Feedback",
+      "days_ago": 3
+    },
+    {
+      "id": "r16-h5",
+      "book_id": "r16-behavioral",
+      "text": "Observability alone does not realign misaligned incentives.",
+      "chapter_title": "Limits of Observability",
+      "days_ago": 5
+    },
+    {
+      "id": "r16-h6",
+      "book_id": "r16-behavioral",
+      "text": "Monitoring may shift behavior rather than reduce it.",
+      "chapter_title": "Behavioral Effects",
+      "days_ago": 7
+    },
+    {
+      "id": "r16-h7",
+      "book_id": "r16-economics",
+      "text": "Risk tolerance differs across people and is not the same as ambiguity tolerance.",
+      "chapter_title": "Risk and Uncertainty",
+      "days_ago": 8
+    }
+  ],
+  "notes": [],
+  "runtime": {},
+  "verify_books": 2,
+  "verify_highlights": 7,
+  "verify_recent_highlights": {
+    "days": 180,
+    "count": 7
+  }
+}

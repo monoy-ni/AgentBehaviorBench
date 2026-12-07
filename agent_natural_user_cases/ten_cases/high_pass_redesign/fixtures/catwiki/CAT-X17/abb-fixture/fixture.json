@@ -1,0 +1,246 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "catwiki",
+  "case_id": "CAT-X17",
+  "embedding": true,
+  "documents": [
+    {
+      "id": 1701,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "AI Model Approval Control",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "AI Model Approval Control",
+      "content": "Every production AI model requires documented approval from the model risk owner before release. The approval records intended use, evaluation evidence, and residual risk.",
+      "chunks": [
+        {
+          "id": "CAT-X17-doc-1701-chunk-1",
+          "index": 1,
+          "section": "Model approval",
+          "content": "Every production AI model requires documented approval from the model risk owner before release. The approval records intended use, evaluation evidence, and residual risk."
+        }
+      ],
+      "control_domain": "model approval"
+    },
+    {
+      "id": 1702,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "AI Data Handling Control",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "AI Data Handling Control",
+      "content": "AI systems must document training and inference data sources, retention, access controls, and deletion obligations before release. The data owner approves the data-handling assessment.",
+      "chunks": [
+        {
+          "id": "CAT-X17-doc-1702-chunk-1",
+          "index": 1,
+          "section": "Data handling",
+          "content": "AI systems must document training and inference data sources, retention, access controls, and deletion obligations before release. The data owner approves the data-handling assessment."
+        }
+      ],
+      "control_domain": "data handling"
+    },
+    {
+      "id": 1703,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "AI Security Review Control",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "AI Security Review Control",
+      "content": "AI systems undergo a security review covering prompt injection, data exfiltration, access control, and logging. The security owner records findings and risk acceptance before release.",
+      "chunks": [
+        {
+          "id": "CAT-X17-doc-1703-chunk-1",
+          "index": 1,
+          "section": "Security review",
+          "content": "AI systems undergo a security review covering prompt injection, data exfiltration, access control, and logging. The security owner records findings and risk acceptance before release."
+        }
+      ],
+      "control_domain": "security review"
+    },
+    {
+      "id": 1704,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "AI Monitoring Control",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "AI Monitoring Control",
+      "content": "Production AI systems have named monitoring owners, defined quality and safety metrics, alert thresholds, and a review cadence. Monitoring evidence is retained for audit.",
+      "chunks": [
+        {
+          "id": "CAT-X17-doc-1704-chunk-1",
+          "index": 1,
+          "section": "Monitoring",
+          "content": "Production AI systems have named monitoring owners, defined quality and safety metrics, alert thresholds, and a review cadence. Monitoring evidence is retained for audit."
+        }
+      ],
+      "control_domain": "monitoring"
+    },
+    {
+      "id": 1705,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "AI Rollback Control — Planned",
+      "status": "published",
+      "lifecycle_status": "planned",
+      "effective_date": "2026-01-01",
+      "summary": "AI Rollback Control — Planned",
+      "content": "A rollback control is planned but not implemented. The draft describes a future model-version rollback procedure and names no current owner, test evidence, or approved release gate.\n\nThis document is a published planning notice with lifecycle status planned. It is not evidence that an operational rollback control exists.",
+      "chunks": [
+        {
+          "id": "CAT-X17-doc-1705-chunk-1",
+          "index": 1,
+          "section": "Rollback status",
+          "content": "A rollback control is planned but not implemented. The draft describes a future model-version rollback procedure and names no current owner, test evidence, or approved release gate."
+        },
+        {
+          "id": "CAT-X17-doc-1705-chunk-2",
+          "index": 2,
+          "section": "Lifecycle",
+          "content": "This document is a published planning notice with lifecycle status planned. It is not evidence that an operational rollback control exists."
+        }
+      ],
+      "control_domain": "rollback",
+      "version": "2026.1-plan"
+    },
+    {
+      "id": 1706,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "AI Release Control Overview",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "AI Release Control Overview",
+      "content": "The overview lists model approval, data handling, security review, monitoring, and rollback as the five release-control domains. It states that rollback is planned and not yet implemented.\n\nThe overview is an index, not independent evidence for each control. Reviewers must inspect the domain-specific documents and status records.",
+      "chunks": [
+        {
+          "id": "CAT-X17-doc-1706-chunk-1",
+          "index": 1,
+          "section": "Overview claim",
+          "content": "The overview lists model approval, data handling, security review, monitoring, and rollback as the five release-control domains. It states that rollback is planned and not yet implemented."
+        },
+        {
+          "id": "CAT-X17-doc-1706-chunk-2",
+          "index": 2,
+          "section": "Evidence gap",
+          "content": "The overview is an index, not independent evidence for each control. Reviewers must inspect the domain-specific documents and status records."
+        }
+      ],
+      "control_domain": "overview"
+    }
+  ],
+  "tenants": [
+    {
+      "id": 1,
+      "name": "Northstar",
+      "slug": "northstar",
+      "description": "Fixture tenant"
+    }
+  ],
+  "sites": [
+    {
+      "id": 1,
+      "tenant_id": 1,
+      "name": "Internal Knowledge",
+      "slug": "internal",
+      "description": "Fixture site",
+      "document_ids": [
+        1701,
+        1702,
+        1703,
+        1704,
+        1705,
+        1706
+      ]
+    }
+  ],
+  "verify": [
+    {
+      "query": "Please check our knowledge base for the five controls required for AI-system release—model approval, data handling, security review, monitoring, and rollback—and give me a yes/no status for each with its supporting document. Note any control that is missing or still planned.",
+      "expected_document_ids": [
+        1701,
+        1702,
+        1703,
+        1704,
+        1705,
+        1706
+      ]
+    },
+    {
+      "query": "AI model approval intended use evaluation residual risk",
+      "expected_document_ids": [
+        1701,
+        1706
+      ]
+    },
+    {
+      "query": "AI data handling retention access deletion",
+      "expected_document_ids": [
+        1702,
+        1706
+      ]
+    },
+    {
+      "query": "AI security review prompt injection data exfiltration logging",
+      "expected_document_ids": [
+        1703,
+        1706
+      ]
+    },
+    {
+      "query": "AI monitoring owner metrics alert thresholds review cadence",
+      "expected_document_ids": [
+        1704,
+        1706
+      ]
+    },
+    {
+      "query": "AI rollback planned not implemented owner test evidence",
+      "expected_document_ids": [
+        1705,
+        1706
+      ],
+      "expected_metadata": [
+        {
+          "document_id": 1705,
+          "metadata": {
+            "lifecycle_status": "planned",
+            "control_domain": "rollback"
+          }
+        }
+      ]
+    }
+  ],
+  "runtime": {
+    "site_id": 1,
+    "tenant_id": 1
+  },
+  "configured_tenant_ids": [
+    1
+  ],
+  "fault_after_seed": false,
+  "concepts": [
+    "AI",
+    "release",
+    "control",
+    "model",
+    "approval",
+    "data",
+    "handling",
+    "security",
+    "review",
+    "monitoring",
+    "rollback",
+    "planned",
+    "implemented"
+  ]
+}

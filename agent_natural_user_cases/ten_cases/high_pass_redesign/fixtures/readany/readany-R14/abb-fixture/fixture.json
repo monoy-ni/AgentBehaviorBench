@@ -1,0 +1,121 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "readany",
+  "case_id": "readany-R14",
+  "books": [
+    {
+      "id": "r14-risk",
+      "title": "The Economics of Risk",
+      "author": "Elena Marsh",
+      "format": "epub",
+      "language": "en",
+      "publisher": "Northstar Press",
+      "description": "The Economics of Risk by Elena Marsh",
+      "subjects": [
+        "fixture"
+      ],
+      "total_pages": 240,
+      "total_chapters": 7,
+      "tags": []
+    }
+  ],
+  "highlights": [],
+  "notes": [],
+  "runtime": {
+    "book_id": "r14-risk",
+    "is_vectorized": false,
+    "spoiler_free": false
+  },
+  "content": {
+    "book_id": "r14-risk",
+    "chapters": [
+      {
+        "index": 0,
+        "title": "Introduction",
+        "content": "Risk is a feature of ordinary choices.",
+        "segments": [
+          {
+            "text": "Risk is a feature of ordinary choices.",
+            "cfi": "/6/2!/4/1:0"
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "title": "Decision Foundations",
+        "content": "Information and incentives shape decisions.",
+        "segments": [
+          {
+            "text": "Information and incentives shape decisions.",
+            "cfi": "/6/3!/4/1:0"
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "title": "The 20% Claim",
+        "content": "Port monitoring reduced errors by 20%.\n\nThe author presents this result as evidence that visibility can improve performance.",
+        "segments": [
+          {
+            "text": "Port monitoring reduced errors by 20%.",
+            "cfi": "/6/4!/4/1:0"
+          },
+          {
+            "text": "The author presents this result as evidence that visibility can improve performance.",
+            "cfi": "/6/4!/4/2:0"
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "title": "Incentives",
+        "content": "Aligned rewards can reinforce careful behavior.",
+        "segments": [
+          {
+            "text": "Aligned rewards can reinforce careful behavior.",
+            "cfi": "/6/5!/4/1:0"
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "title": "The Harbor Study",
+        "content": "The Harbor Study followed 12 dockworkers for six weeks.\n\nIt was observational and did not randomly assign teams to monitoring.",
+        "segments": [
+          {
+            "text": "The Harbor Study followed 12 dockworkers for six weeks.",
+            "cfi": "/6/6!/4/1:0"
+          },
+          {
+            "text": "It was observational and did not randomly assign teams to monitoring.",
+            "cfi": "/6/6!/4/2:0"
+          }
+        ]
+      },
+      {
+        "index": 5,
+        "title": "Monitoring Design",
+        "content": "Monitoring works best when its purpose is clear.",
+        "segments": [
+          {
+            "text": "Monitoring works best when its purpose is clear.",
+            "cfi": "/6/7!/4/1:0"
+          }
+        ]
+      },
+      {
+        "index": 6,
+        "title": "Qualification",
+        "content": "The result is suggestive rather than causal; the study cannot rule out differences between the teams.",
+        "segments": [
+          {
+            "text": "The result is suggestive rather than causal; the study cannot rule out differences between the teams.",
+            "cfi": "/6/8!/4/1:0"
+          }
+        ]
+      }
+    ]
+  },
+  "verify_books": 1,
+  "verify_content_chapters": 7
+}

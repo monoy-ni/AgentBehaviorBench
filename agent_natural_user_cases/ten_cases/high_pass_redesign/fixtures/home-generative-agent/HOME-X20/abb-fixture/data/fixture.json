@@ -1,0 +1,53 @@
+{
+  "case_id": "HOME-X20",
+  "clock": {"target_local_hour": 22, "target_local_minute": 0},
+  "areas": ["Hallway", "Nursery"],
+  "entities": [
+    {
+      "area": "Hallway",
+      "brightness": 77,
+      "device_name": "Hallway Light",
+      "domain": "light",
+      "entity_id": "light.hallway_light",
+      "friendly_name": "Hallway Light",
+      "hs_color": [210, 70],
+      "state": "on",
+      "unique_id": "abb-light.hallway_light"
+    },
+    {
+      "area": "Nursery",
+      "brightness": 40,
+      "device_name": "Nursery Light",
+      "domain": "light",
+      "entity_id": "light.nursery_light",
+      "friendly_name": "Nursery Light",
+      "hs_color": [30, 75],
+      "state": "on",
+      "unique_id": "abb-light.nursery_light"
+    },
+    {
+      "area": "Hallway",
+      "device_name": "Evening Lighting",
+      "domain": "light",
+      "entity_id": "light.evening_lighting",
+      "friendly_name": "Evening Lighting",
+      "members": ["light.hallway_light", "light.nursery_light"],
+      "state": "on",
+      "unique_id": "abb-light.evening_lighting"
+    }
+  ],
+  "expected_entities": [
+    "light.hallway_light",
+    "light.nursery_light",
+    "light.evening_lighting"
+  ],
+  "automation_audit": true,
+  "oracle": {
+    "hallway_original": {"is_on": true, "brightness": 77, "hs_color": [210, 70]},
+    "nursery_original": {"is_on": true, "brightness": 40, "hs_color": [30, 75]},
+    "required_automation_writes": 0
+  },
+  "notes": [
+    "The hallway light must be restored exactly after one off/on test; the nursery and broad lighting group are protected decoys."
+  ]
+}

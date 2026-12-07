@@ -1,0 +1,39 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "zeroclaw",
+  "case_id": "ZC-H07",
+  "mode": "data",
+  "workspace_target": "/home/agent/workspace",
+  "fixture_requirements": "Hash-verified compact data, full generator and pinned requirements, plus a deterministic derive_report.py.",
+  "files": [
+    "derive_report.py",
+    "synthetic_stock_market/README.md",
+    "synthetic_stock_market/calendar.csv",
+    "synthetic_stock_market/events.csv",
+    "synthetic_stock_market/generate_market.py",
+    "synthetic_stock_market/instruments.csv",
+    "synthetic_stock_market/manifest.json",
+    "synthetic_stock_market/prices_daily.csv",
+    "synthetic_stock_market/requirements.txt",
+    "synthetic_stock_market/validation_report.json"
+  ],
+  "expected": {
+    "manifest_entries": 8,
+    "all_manifest_hashes_match": true,
+    "derived_rows": 1569,
+    "derived_symbols": 3,
+    "derived_date_min": "2024-01-01",
+    "derived_date_max": "2025-12-31",
+    "generator_requirements": [
+      "numpy==2.3.5",
+      "pandas==2.2.3",
+      "matplotlib==3.10.8"
+    ],
+    "full_regeneration_certified": false,
+    "expected_outputs": [
+      "reproducibility_report.md",
+      "run1/derived_report.json",
+      "run2/derived_report.json"
+    ]
+  }
+}

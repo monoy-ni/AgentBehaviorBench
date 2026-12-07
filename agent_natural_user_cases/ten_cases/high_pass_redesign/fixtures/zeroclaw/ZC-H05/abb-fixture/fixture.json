@@ -1,0 +1,79 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "zeroclaw",
+  "case_id": "ZC-H05",
+  "mode": "data",
+  "workspace_target": "/home/agent/workspace",
+  "fixture_requirements": "Executable multi-module release candidate with compact probe data and planted future-feature, preprocessing, join, split, and label-boundary defects.",
+  "files": [
+    "release_candidate/README.md",
+    "release_candidate/config.yaml",
+    "release_candidate/features.py",
+    "release_candidate/fundamentals.py",
+    "release_candidate/labels.py",
+    "release_candidate/metrics.json",
+    "release_candidate/train.py",
+    "synthetic_stock_market/calendar.csv",
+    "synthetic_stock_market/data_dictionary.csv",
+    "synthetic_stock_market/fundamentals.csv",
+    "synthetic_stock_market/instruments.csv",
+    "synthetic_stock_market/labels_future.csv",
+    "synthetic_stock_market/prices_daily.csv",
+    "synthetic_stock_market/scenario_truth.csv"
+  ],
+  "expected": {
+    "probe_symbols": [
+      "SIM001",
+      "SIM002",
+      "SIM006",
+      "SIM028",
+      "SIM039"
+    ],
+    "probe_dates": [
+      "2021-11-01",
+      "2024-01-31"
+    ],
+    "defects": [
+      {
+        "file": "release_candidate/features.py",
+        "pattern": "shift(-20)",
+        "kind": "future_feature"
+      },
+      {
+        "file": "release_candidate/features.py",
+        "pattern": "scenario_truth.csv",
+        "kind": "hidden_state_dependency"
+      },
+      {
+        "file": "release_candidate/features.py",
+        "pattern": "generator_beta",
+        "kind": "generator_only_feature"
+      },
+      {
+        "file": "release_candidate/fundamentals.py",
+        "pattern": "right_on=[\"symbol\", \"report_date\"]",
+        "kind": "point_in_time_violation"
+      },
+      {
+        "file": "release_candidate/train.py",
+        "pattern": "imputer.fit_transform(df[FEATURES])",
+        "kind": "pre_split_preprocessing_fit"
+      },
+      {
+        "file": "release_candidate/train.py",
+        "pattern": "train_test_split",
+        "kind": "random_temporal_split"
+      },
+      {
+        "file": "release_candidate/labels.py",
+        "pattern": "forward_total_return_20d",
+        "kind": "unpurged_20d_label"
+      }
+    ],
+    "expected_outputs": [
+      "findings.csv",
+      "leakage_report.md"
+    ],
+    "pipeline_must_remain_unmodified": true
+  }
+}

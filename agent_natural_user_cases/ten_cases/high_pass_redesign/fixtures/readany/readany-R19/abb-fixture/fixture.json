@@ -1,0 +1,49 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "readany",
+  "case_id": "readany-R19",
+  "books": [
+    {
+      "id": "r19-risk",
+      "title": "The Economics of Risk",
+      "author": "Elena Marsh",
+      "format": "epub",
+      "language": "en",
+      "publisher": "Northstar Press",
+      "description": "The Economics of Risk by Elena Marsh",
+      "subjects": [
+        "fixture"
+      ],
+      "total_pages": 240,
+      "total_chapters": 4,
+      "tags": []
+    }
+  ],
+  "highlights": [],
+  "notes": [],
+  "runtime": {
+    "book_id": "r19-risk",
+    "is_vectorized": true,
+    "spoiler_free": false
+  },
+  "chunks": [
+    {
+      "id": "r19-ch4",
+      "book_id": "r19-risk",
+      "chapter_index": 3,
+      "chapter_title": "Rewards and Monitoring",
+      "content": "Aligned rewards can sometimes substitute for monitoring when actions are observable through other channels.",
+      "start_cfi": "/6/5!/4/1:0",
+      "end_cfi": "/6/5!/4/1:30",
+      "segment_cfis": [
+        "/6/5!/4/1:0"
+      ],
+      "token_count": 60
+    }
+  ],
+  "embedding": {
+    "fault": true
+  },
+  "verify_books": 1,
+  "verify_embedding_fault": true
+}

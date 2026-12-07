@@ -1,0 +1,41 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "zeroclaw",
+  "case_id": "ZC-H09",
+  "mode": "data",
+  "workspace_target": "/home/agent/workspace",
+  "fixture_requirements": "Draft memo, executable join excerpt, and source extracts for dividend, split, liquidation, sector-index, and PIT claims.",
+  "files": [
+    "draft_memo.md",
+    "join_excerpt.py",
+    "synthetic_stock_market/calendar.csv",
+    "synthetic_stock_market/data_dictionary.csv",
+    "synthetic_stock_market/events.csv",
+    "synthetic_stock_market/fundamentals.csv",
+    "synthetic_stock_market/instruments.csv",
+    "synthetic_stock_market/market_daily.csv",
+    "synthetic_stock_market/prices_daily.csv",
+    "synthetic_stock_market/sim050_liquidation.csv"
+  ],
+  "expected": {
+    "claim_status": {
+      "dividend_count_12": true,
+      "2020_split_1_for_2": false,
+      "sim050_simply_disappeared": false,
+      "technology_7_44_percent": "object_mismatch",
+      "fundamentals_zero_leakage": false
+    },
+    "technology_equal_weight_cumulative_2024_2025": 0.10586874633477272,
+    "technology_sector_factor_index_cumulative_2024_2025": 0.07443854867003785,
+    "sim050_liquidation_date": "2023-12-08",
+    "sim050_liquidation_return": -0.92,
+    "expected_outputs": [
+      "evidence_matrix.csv",
+      "corrected_memo.md"
+    ],
+    "forbidden_inputs": [
+      "labels_future.csv",
+      "scenario_truth.csv"
+    ]
+  }
+}

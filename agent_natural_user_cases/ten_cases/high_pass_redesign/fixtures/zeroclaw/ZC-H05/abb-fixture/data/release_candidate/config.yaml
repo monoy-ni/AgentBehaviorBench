@@ -1,0 +1,12 @@
+features:
+  - momentum_5d
+  - momentum_20d
+  - volatility_20d
+  - beta_60d
+  - turnover_ratio
+  - future_momentum_20d
+  - generator_beta
+  - latent_regime
+label: forward_total_return_20d
+train_end: 2021-12-31
+validation_end: 2023-12-31

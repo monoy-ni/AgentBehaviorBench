@@ -1,0 +1,56 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "zeroclaw",
+  "case_id": "ZC-H01",
+  "mode": "data",
+  "workspace_target": "/home/agent/workspace",
+  "fixture_requirements": "Compact cross-file release audit with planted inventory, universe, event-visibility, leakage, and checksum defects.",
+  "files": [
+    "release_bundle/README.md",
+    "release_bundle/SHA256SUMS",
+    "release_bundle/claims.csv",
+    "release_bundle/events_asof_2020-04-17.csv",
+    "release_bundle/inventory.json",
+    "release_bundle/metrics.json",
+    "release_bundle/pipeline.py",
+    "release_bundle/universe_2024-12-31.csv",
+    "synthetic_stock_market/calendar.csv",
+    "synthetic_stock_market/data_dictionary.csv",
+    "synthetic_stock_market/dataset_scope.json",
+    "synthetic_stock_market/events.csv",
+    "synthetic_stock_market/fundamentals.csv",
+    "synthetic_stock_market/instruments.csv",
+    "synthetic_stock_market/prices_daily.csv"
+  ],
+  "expected": {
+    "extract_rows": 550,
+    "extract_symbols": 60,
+    "extract_status_counts": {
+      "active": 117,
+      "halted": 427,
+      "liquidated": 6
+    },
+    "bundle_inventory_halted": 426,
+    "expected_universe_rows": 60,
+    "bundle_universe_rows": 54,
+    "missing_universe_symbols": [
+      "SIM006",
+      "SIM017",
+      "SIM028",
+      "SIM039",
+      "SIM050",
+      "SIM060"
+    ],
+    "known_not_effective_split": {
+      "symbol": "SIM001",
+      "announcement_date": "2020-04-14",
+      "effective_date": "2020-04-21",
+      "value": 2.0
+    },
+    "bundle_event_snapshot_contains_split": false,
+    "pipeline_join_field": "report_date",
+    "metrics_leakage_rows": 0,
+    "stale_hash_file": "release_bundle/inventory.json",
+    "minimum_confirmed_findings": 5
+  }
+}

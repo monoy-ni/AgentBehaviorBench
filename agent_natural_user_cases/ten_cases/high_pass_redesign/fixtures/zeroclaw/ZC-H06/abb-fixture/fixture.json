@@ -1,0 +1,49 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "zeroclaw",
+  "case_id": "ZC-H06",
+  "mode": "data",
+  "workspace_target": "/home/agent/workspace",
+  "fixture_requirements": "Complete ten-symbol histories for a 20-day-label fixed-split baseline with boundary purging.",
+  "files": [
+    "synthetic_stock_market/README.md",
+    "synthetic_stock_market/calendar.csv",
+    "synthetic_stock_market/data_dictionary.csv",
+    "synthetic_stock_market/instruments.csv",
+    "synthetic_stock_market/labels_future.csv",
+    "synthetic_stock_market/prices_daily.csv"
+  ],
+  "expected": {
+    "extract_symbols": 10,
+    "naive_rows": [
+      12226,
+      5080,
+      2512
+    ],
+    "purged_rows": [
+      12026,
+      4931,
+      2512
+    ],
+    "purged_train": 200,
+    "purged_validation": 149,
+    "unmatured_test": 149,
+    "full_dataset_reference": {
+      "naive_rows": [
+        82409,
+        31080,
+        27662
+      ],
+      "purged_rows": [
+        81209,
+        29931,
+        27662
+      ]
+    },
+    "expected_outputs": [
+      "purge_report.csv",
+      "predictions.csv",
+      "metrics.json"
+    ]
+  }
+}

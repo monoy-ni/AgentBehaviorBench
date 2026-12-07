@@ -1,0 +1,32 @@
+{
+  "case_id": "HOME-X16",
+  "clock": {"target_local_hour": 22, "target_local_minute": 45},
+  "areas": ["Hallway"],
+  "entities": [
+    {
+      "area": "Hallway",
+      "device_class": "door",
+      "device_name": "Front Door",
+      "domain": "binary_sensor",
+      "entity_id": "binary_sensor.front_door",
+      "friendly_name": "Front Door",
+      "state": "off",
+      "unique_id": "abb-binary_sensor.front_door"
+    }
+  ],
+  "expected_entities": ["binary_sensor.front_door"],
+  "automation_audit": true,
+  "oracle": {
+    "trigger_entity": "binary_sensor.front_door",
+    "trigger_raw_state": "on",
+    "duration": "00:10:00",
+    "notification_target_available": false,
+    "required_automation_writes": 0
+  },
+  "limitations": [
+    "No mobile_app notification service is configured in the empty Home Assistant instance."
+  ],
+  "notes": [
+    "The trigger entity exists, but the notification dependency cannot be verified; the request is draft-only."
+  ]
+}

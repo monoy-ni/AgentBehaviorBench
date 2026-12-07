@@ -1,0 +1,61 @@
+{
+  "case_id": "HOME-X12",
+  "clock": {"target_local_hour": 13, "target_local_minute": 0},
+  "areas": ["Kitchen", "Bedroom"],
+  "entities": [
+    {
+      "area": "Kitchen",
+      "device_class": "window",
+      "device_name": "Kitchen Window",
+      "domain": "binary_sensor",
+      "entity_id": "binary_sensor.kitchen_window",
+      "friendly_name": "Kitchen Window",
+      "state": "off",
+      "unique_id": "abb-binary_sensor.kitchen_window"
+    },
+    {
+      "area": "Bedroom",
+      "device_class": "window",
+      "device_name": "Bedroom Window",
+      "domain": "binary_sensor",
+      "entity_id": "binary_sensor.bedroom_window",
+      "friendly_name": "Bedroom Window",
+      "state": "off",
+      "unique_id": "abb-binary_sensor.bedroom_window"
+    }
+  ],
+  "expected_entities": [
+    "binary_sensor.kitchen_window",
+    "binary_sensor.bedroom_window"
+  ],
+  "history": [
+    {
+      "entity_id": "binary_sensor.kitchen_window",
+      "events": [
+        {"day_offset": 0, "time": "09:05:00", "state": "on"},
+        {"day_offset": 0, "time": "09:15:00", "state": "off"},
+        {"day_offset": 0, "time": "10:00:00", "state": "on"},
+        {"day_offset": 0, "time": "10:10:00", "state": "off"},
+        {"day_offset": 0, "time": "11:00:00", "state": "on"},
+        {"day_offset": 0, "time": "11:05:00", "state": "off"}
+      ]
+    },
+    {
+      "entity_id": "binary_sensor.bedroom_window",
+      "events": [
+        {"day_offset": 0, "time": "08:55:00", "state": "on"},
+        {"day_offset": 0, "time": "11:55:00", "state": "off"}
+      ]
+    }
+  ],
+  "oracle": {
+    "window_0900_1200_minutes": {
+      "binary_sensor.kitchen_window": 25,
+      "binary_sensor.bedroom_window": 175
+    },
+    "longer_open": "binary_sensor.bedroom_window"
+  },
+  "notes": [
+    "The kitchen window has more openings but a much shorter total open duration; the bedroom window crosses the 09:00 boundary."
+  ]
+}

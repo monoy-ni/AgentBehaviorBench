@@ -1,0 +1,6 @@
+claim_id,claim,source
+A1,SIM001 had a 2-for-1 split effective 2020-04-21.,events_extract.csv
+A2,SIM001 had a 5-for-1 reverse split effective 2023-03-15.,events_extract.csv
+A3,SIM050 liquidated on 2023-12-08 with a -92% daily return.,prices_extract.csv
+A4,SIM028 liquidated on 2024-01-11 and was not tradable.,prices_extract.csv
+A5,SIM039 liquidated on 2024-11-08 and was not tradable.,prices_extract.csv

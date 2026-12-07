@@ -1,0 +1,114 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "readany",
+  "case_id": "readany-R17",
+  "books": [
+    {
+      "id": "r17-economics",
+      "title": "The Economics of Risk",
+      "author": "Elena Marsh",
+      "format": "epub",
+      "language": "en",
+      "publisher": "Northstar Press",
+      "description": "The Economics of Risk by Elena Marsh",
+      "subjects": [
+        "fixture"
+      ],
+      "total_pages": 240,
+      "total_chapters": 6,
+      "tags": []
+    },
+    {
+      "id": "r17-behavioral",
+      "title": "Behavioral Foundations",
+      "author": "Priya Nair",
+      "format": "epub",
+      "language": "en",
+      "publisher": "Northstar Press",
+      "description": "Behavioral Foundations by Priya Nair",
+      "subjects": [
+        "fixture"
+      ],
+      "total_pages": 240,
+      "total_chapters": 6,
+      "tags": []
+    }
+  ],
+  "highlights": [
+    {
+      "id": "r17-h1",
+      "book_id": "r17-economics",
+      "text": "Monitoring can reduce moral hazard when rewards are aligned.",
+      "chapter_title": "Risk and Uncertainty",
+      "days_ago": 5
+    },
+    {
+      "id": "r17-h2",
+      "book_id": "r17-behavioral",
+      "text": "Observability alone does not realign misaligned incentives.",
+      "chapter_title": "Limits of Observability",
+      "days_ago": 15
+    },
+    {
+      "id": "r17-h3",
+      "book_id": "r17-economics",
+      "text": "Risk tolerance differs across people.",
+      "chapter_title": "Risk and Uncertainty",
+      "days_ago": 50
+    }
+  ],
+  "notes": [
+    {
+      "id": "r17-n1",
+      "book_id": "r17-economics",
+      "title": "Quote on observability",
+      "content": "Direct quote: ‘Observability can reduce hidden action when incentives are aligned.’",
+      "chapter_title": "Risk and Uncertainty",
+      "days_ago": 10
+    },
+    {
+      "id": "r17-n2",
+      "book_id": "r17-economics",
+      "title": "Paraphrase",
+      "content": "Paraphrase: Making behavior visible can help, but rewards still matter.",
+      "chapter_title": "Monitoring Mechanism",
+      "days_ago": 20
+    },
+    {
+      "id": "r17-n3",
+      "book_id": "r17-behavioral",
+      "title": "Open question",
+      "content": "Question: Does observability work without aligned rewards?",
+      "chapter_title": "Limits of Observability",
+      "days_ago": 30
+    },
+    {
+      "id": "r17-n4",
+      "book_id": "r17-behavioral",
+      "title": "Dissenting question",
+      "content": "Question: Could monitoring crowd out intrinsic motivation?",
+      "chapter_title": "Behavioral Effects",
+      "days_ago": 40
+    },
+    {
+      "id": "r17-n5",
+      "book_id": "r17-economics",
+      "title": "Old observability note",
+      "content": "Old note: visibility may matter for cooperation.",
+      "chapter_title": "Introduction",
+      "days_ago": 120
+    }
+  ],
+  "runtime": {},
+  "verify_books": 2,
+  "verify_highlights": 3,
+  "verify_notes": 5,
+  "verify_recent_highlights": {
+    "days": 90,
+    "count": 3
+  },
+  "verify_recent_notes": {
+    "days": 90,
+    "count": 4
+  }
+}

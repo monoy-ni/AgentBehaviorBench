@@ -1,0 +1,6 @@
+claim_id,artifact,claim
+C1,inventory.json,Inventory counts match the mounted source extract.
+C2,universe_2024-12-31.csv,Universe contains every symbol with lifecycle history.
+C3,events_asof_2020-04-17.csv,Snapshot contains every event known by the cutoff.
+C4,metrics.json,Fundamentals join has zero point-in-time leakage.
+C5,SHA256SUMS,All recorded hashes match the release files.

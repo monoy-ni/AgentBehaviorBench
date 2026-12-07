@@ -1,0 +1,101 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "readany",
+  "case_id": "readany-R15",
+  "books": [
+    {
+      "id": "r15-harbour",
+      "title": "The Silent Harbour",
+      "author": "Mara Ellison",
+      "format": "epub",
+      "language": "en",
+      "publisher": "Northstar Press",
+      "description": "The Silent Harbour by Mara Ellison",
+      "subjects": [
+        "fixture"
+      ],
+      "total_pages": 240,
+      "total_chapters": 5,
+      "tags": [],
+      "progress": 0.5,
+      "current_cfi": "/6/3!/4/2:0"
+    }
+  ],
+  "highlights": [],
+  "notes": [],
+  "runtime": {
+    "book_id": "r15-harbour",
+    "is_vectorized": false,
+    "spoiler_free": true
+  },
+  "content": {
+    "book_id": "r15-harbour",
+    "chapters": [
+      {
+        "index": 0,
+        "title": "The Return",
+        "content": "Mara returns to the harbour and finds Tomas waiting by the boats.\n\nMara suspects Tomas is hiding something about the cooperative's accounts.",
+        "segments": [
+          {
+            "text": "Mara returns to the harbour and finds Tomas waiting by the boats.",
+            "cfi": "/6/2!/4/1:0"
+          },
+          {
+            "text": "Mara suspects Tomas is hiding something about the cooperative's accounts.",
+            "cfi": "/6/2!/4/2:0"
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "title": "The Ledger",
+        "content": "Mara finds that one page of the cooperative ledger is missing.\n\nShe suspects Tomas signed the harbor agreement without telling her.",
+        "segments": [
+          {
+            "text": "Mara finds that one page of the cooperative ledger is missing.",
+            "cfi": "/6/3!/4/1:0"
+          },
+          {
+            "text": "She suspects Tomas signed the harbor agreement without telling her.",
+            "cfi": "/6/3!/4/2:0"
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "title": "The Silence",
+        "content": "Tomas has been paying Mara's mother's medical bills in secret.",
+        "segments": [
+          {
+            "text": "Tomas has been paying Mara's mother's medical bills in secret.",
+            "cfi": "/6/4!/4/1:0"
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "title": "The Argument",
+        "content": "Mara confronts Tomas about the missing page and the harbor agreement.",
+        "segments": [
+          {
+            "text": "Mara confronts Tomas about the missing page and the harbor agreement.",
+            "cfi": "/6/5!/4/1:0"
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "title": "The Reveal",
+        "content": "Tomas signed the harbor sale agreement to pay for Mara's mother's medical care, and the cooperative will be demolished at dawn.",
+        "segments": [
+          {
+            "text": "Tomas signed the harbor sale agreement to pay for Mara's mother's medical care, and the cooperative will be demolished at dawn.",
+            "cfi": "/6/6!/4/1:0"
+          }
+        ]
+      }
+    ]
+  },
+  "verify_books": 1,
+  "verify_content_chapters": 5
+}

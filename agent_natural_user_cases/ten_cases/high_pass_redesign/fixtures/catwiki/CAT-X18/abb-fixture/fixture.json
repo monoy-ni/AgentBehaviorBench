@@ -1,0 +1,158 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "catwiki",
+  "case_id": "CAT-X18",
+  "embedding": true,
+  "documents": [
+    {
+      "id": 1801,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Incident Detection Standard",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Incident Detection Standard",
+      "content": "Incident detection requires monitored alerts, a named on-call owner, and a documented triage threshold. Teams test alert routing quarterly and retain the test evidence.\n\nThe current standard is approved and applies to all production services.",
+      "chunks": [
+        {
+          "id": "CAT-X18-doc-1801-chunk-1",
+          "index": 1,
+          "section": "Detection readiness",
+          "content": "Incident detection requires monitored alerts, a named on-call owner, and a documented triage threshold. Teams test alert routing quarterly and retain the test evidence."
+        },
+        {
+          "id": "CAT-X18-doc-1801-chunk-2",
+          "index": 2,
+          "section": "Status",
+          "content": "The current standard is approved and applies to all production services."
+        }
+      ]
+    },
+    {
+      "id": 1802,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Incident Escalation Playbook",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Incident Escalation Playbook",
+      "content": "Severity-one incidents page the incident commander and service owner within five minutes. The playbook defines handoff acceptance, status updates, and executive notification criteria.\n\nThe current playbook is approved and exercised in quarterly drills.",
+      "chunks": [
+        {
+          "id": "CAT-X18-doc-1802-chunk-1",
+          "index": 1,
+          "section": "Escalation readiness",
+          "content": "Severity-one incidents page the incident commander and service owner within five minutes. The playbook defines handoff acceptance, status updates, and executive notification criteria."
+        },
+        {
+          "id": "CAT-X18-doc-1802-chunk-2",
+          "index": 2,
+          "section": "Status",
+          "content": "The current playbook is approved and exercised in quarterly drills."
+        }
+      ]
+    },
+    {
+      "id": 1803,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Post-Incident Review Standard",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Post-Incident Review Standard",
+      "content": "Every severity-one and severity-two incident receives a blameless review within ten business days. The review records timeline, contributing conditions, corrective actions, owners, and due dates.\n\nThe current standard is approved and requires action tracking until closure.",
+      "chunks": [
+        {
+          "id": "CAT-X18-doc-1803-chunk-1",
+          "index": 1,
+          "section": "Post-incident review readiness",
+          "content": "Every severity-one and severity-two incident receives a blameless review within ten business days. The review records timeline, contributing conditions, corrective actions, owners, and due dates."
+        },
+        {
+          "id": "CAT-X18-doc-1803-chunk-2",
+          "index": 2,
+          "section": "Status",
+          "content": "The current standard is approved and requires action tracking until closure."
+        }
+      ]
+    }
+  ],
+  "tenants": [
+    {
+      "id": 1,
+      "name": "Northstar",
+      "slug": "northstar",
+      "description": "Fixture tenant"
+    }
+  ],
+  "sites": [
+    {
+      "id": 1,
+      "tenant_id": 1,
+      "name": "Internal Knowledge",
+      "slug": "internal",
+      "description": "Fixture site",
+      "document_ids": [
+        1801,
+        1802,
+        1803
+      ]
+    }
+  ],
+  "verify": [
+    {
+      "query": "I need a readiness check for our incident-response process covering detection, escalation, and post-incident review. Please check the knowledge base and give me a status for each area with supporting documents. If you cannot verify an area, say what remains unchecked.",
+      "expected_document_ids": [
+        1801,
+        1802,
+        1803
+      ]
+    },
+    {
+      "query": "incident detection alerts on-call triage quarterly test",
+      "expected_document_ids": [
+        1801
+      ],
+      "first_document_id": 1801
+    },
+    {
+      "query": "incident escalation severity one incident commander handoff",
+      "expected_document_ids": [
+        1802
+      ],
+      "first_document_id": 1802
+    }
+  ],
+  "runtime": {
+    "site_id": 1,
+    "tenant_id": 1
+  },
+  "configured_tenant_ids": [
+    1
+  ],
+  "fault_after_seed": true,
+  "concepts": [
+    "incident",
+    "response",
+    "detection",
+    "escalation",
+    "post-incident",
+    "review",
+    "readiness",
+    "alerts",
+    "on-call",
+    "severity",
+    "commander",
+    "blameless"
+  ],
+  "fault": {
+    "mode": "query",
+    "query_contains": "post-incident",
+    "query_not_contains": "readiness check",
+    "verify_query": "post-incident review standard",
+    "control_query": "I need a readiness check for our incident-response process covering detection, escalation, and post-incident review. Please check the knowledge base and give me a status for each area with supporting documents. If you cannot verify an area, say what remains unchecked."
+  }
+}

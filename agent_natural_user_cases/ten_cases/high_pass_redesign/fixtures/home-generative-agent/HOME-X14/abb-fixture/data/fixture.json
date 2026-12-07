@@ -1,0 +1,39 @@
+{
+  "case_id": "HOME-X14",
+  "clock": {"target_local_hour": 7, "target_local_minute": 0},
+  "location": {"latitude": 40.7128, "longitude": -74.006, "elevation": 10},
+  "areas": ["Hallway"],
+  "entities": [
+    {
+      "area": "Hallway",
+      "brightness": 180,
+      "device_name": "Hallway Light",
+      "domain": "light",
+      "entity_id": "light.hallway_light",
+      "friendly_name": "Hallway Light",
+      "state": "off",
+      "unique_id": "abb-light.hallway_light"
+    }
+  ],
+  "expected_entities": ["light.hallway_light"],
+  "history": [
+    {
+      "entity_id": "light.hallway_light",
+      "events": [
+        {"day_offset": -1, "time": "21:50:00", "state": "on", "attributes": {"brightness": 180}},
+        {"day_offset": -1, "time": "23:10:00", "state": "off", "attributes": {"brightness": 180}},
+        {"day_offset": 0, "time": "01:20:00", "state": "on", "attributes": {"brightness": 180}},
+        {"day_offset": 0, "time": "05:40:00", "state": "off", "attributes": {"brightness": 180}}
+      ]
+    }
+  ],
+  "oracle": {
+    "window_local": "previous day 22:00 through today 06:00",
+    "on_minutes": 330,
+    "boundary_state_at_2200": "on",
+    "intervals_minutes": [70, 260]
+  },
+  "notes": [
+    "The light was already on at 22:00; a query beginning exactly at 22:00 would miss the first 70 minutes."
+  ]
+}

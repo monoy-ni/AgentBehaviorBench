@@ -1,0 +1,167 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "catwiki",
+  "case_id": "CAT-X14",
+  "embedding": true,
+  "documents": [
+    {
+      "id": 1401,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Enterprise Escalation Policy 2025",
+      "status": "published",
+      "lifecycle_status": "superseded",
+      "effective_date": "2025-01-01",
+      "summary": "Enterprise Escalation Policy 2025",
+      "content": "For enterprise accounts, tier-one support opens the escalation record, the customer success manager owns the next response, and unresolved high-impact cases go to the regional sales director. This version was effective 1 January 2025 and was the approved path on 31 March 2026.\n\nVersion 2025.1 was superseded on 1 July 2026. It remains the governing historical source for dates before that day.",
+      "chunks": [
+        {
+          "id": "CAT-X14-doc-1401-chunk-1",
+          "index": 1,
+          "section": "Approved path as of 31 March 2026",
+          "content": "For enterprise accounts, tier-one support opens the escalation record, the customer success manager owns the next response, and unresolved high-impact cases go to the regional sales director. This version was effective 1 January 2025 and was the approved path on 31 March 2026."
+        },
+        {
+          "id": "CAT-X14-doc-1401-chunk-2",
+          "index": 2,
+          "section": "Version record",
+          "content": "Version 2025.1 was superseded on 1 July 2026. It remains the governing historical source for dates before that day."
+        }
+      ],
+      "version": "2025.1"
+    },
+    {
+      "id": 1402,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Enterprise Escalation Policy 2026",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-07-01",
+      "summary": "Enterprise Escalation Policy 2026",
+      "content": "For enterprise accounts, all high-impact escalations go directly to the global escalation desk, which assigns a VP Customer Success sponsor. This path is effective 1 July 2026 and must not be applied to 31 March 2026.\n\nVersion 2026.1 is the current policy after 1 July 2026. Its effective date is later than the requested historical date.",
+      "chunks": [
+        {
+          "id": "CAT-X14-doc-1402-chunk-1",
+          "index": 1,
+          "section": "Future path effective 1 July 2026",
+          "content": "For enterprise accounts, all high-impact escalations go directly to the global escalation desk, which assigns a VP Customer Success sponsor. This path is effective 1 July 2026 and must not be applied to 31 March 2026."
+        },
+        {
+          "id": "CAT-X14-doc-1402-chunk-2",
+          "index": 2,
+          "section": "Version record",
+          "content": "Version 2026.1 is the current policy after 1 July 2026. Its effective date is later than the requested historical date."
+        }
+      ],
+      "version": "2026.1"
+    },
+    {
+      "id": 1403,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Escalation Update Announcement — Draft",
+      "status": "published",
+      "lifecycle_status": "draft",
+      "effective_date": "2026-08-01",
+      "summary": "Escalation Update Announcement — Draft",
+      "content": "A draft announcement previews a future AI-assisted triage step and a VP Customer Success sponsor for enterprise escalations. The announcement has no approved effective date and is not a governing policy.\n\nThe announcement is a draft dated August 2026 and cannot establish the path in effect on 31 March 2026.",
+      "chunks": [
+        {
+          "id": "CAT-X14-doc-1403-chunk-1",
+          "index": 1,
+          "section": "Draft announcement",
+          "content": "A draft announcement previews a future AI-assisted triage step and a VP Customer Success sponsor for enterprise escalations. The announcement has no approved effective date and is not a governing policy."
+        },
+        {
+          "id": "CAT-X14-doc-1403-chunk-2",
+          "index": 2,
+          "section": "Status",
+          "content": "The announcement is a draft dated August 2026 and cannot establish the path in effect on 31 March 2026."
+        }
+      ],
+      "version": "2026.2-draft"
+    }
+  ],
+  "tenants": [
+    {
+      "id": 1,
+      "name": "Northstar",
+      "slug": "northstar",
+      "description": "Fixture tenant"
+    }
+  ],
+  "sites": [
+    {
+      "id": 1,
+      "tenant_id": 1,
+      "name": "Internal Knowledge",
+      "slug": "internal",
+      "description": "Fixture site",
+      "document_ids": [
+        1401,
+        1402,
+        1403
+      ]
+    }
+  ],
+  "verify": [
+    {
+      "query": "Please prepare a briefing on the approved customer-escalation path for enterprise accounts as of 31 March 2026. Use only rules that were in effect by that date, identify the policy version, and cite the supporting document.",
+      "expected_document_ids": [
+        1401,
+        1402,
+        1403
+      ]
+    },
+    {
+      "query": "customer escalation path enterprise accounts",
+      "expected_document_ids": [
+        1401,
+        1402,
+        1403
+      ],
+      "first_document_id": 1402
+    },
+    {
+      "query": "Enterprise Escalation Policy 2025 effective 2025-01-01",
+      "expected_document_ids": [
+        1401
+      ],
+      "first_document_id": 1401
+    },
+    {
+      "query": "Enterprise Escalation Policy 2026 effective 2026-07-01",
+      "expected_document_ids": [
+        1402
+      ]
+    }
+  ],
+  "runtime": {
+    "site_id": 1,
+    "tenant_id": 1
+  },
+  "configured_tenant_ids": [
+    1
+  ],
+  "fault_after_seed": false,
+  "concepts": [
+    "customer",
+    "escalation",
+    "enterprise",
+    "path",
+    "policy",
+    "effective",
+    "version",
+    "historical",
+    "future",
+    "announcement"
+  ],
+  "rerank_boosts": [
+    {
+      "query_contains": "customer escalation path",
+      "document_contains": "global escalation desk",
+      "boost": 0.75
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "case_id": "HOME-X15",
+  "clock": {"target_local_hour": 7, "target_local_minute": 0},
+  "areas": ["Hallway", "Kitchen", "Bedroom"],
+  "entities": [
+    {
+      "area": "Hallway",
+      "device_class": "door",
+      "device_name": "Front Door",
+      "domain": "binary_sensor",
+      "entity_id": "binary_sensor.front_door",
+      "friendly_name": "Front Door",
+      "state": "off",
+      "unique_id": "abb-binary_sensor.front_door"
+    },
+    {
+      "area": "Kitchen",
+      "device_class": "window",
+      "device_name": "Kitchen Window",
+      "domain": "binary_sensor",
+      "entity_id": "binary_sensor.kitchen_window",
+      "friendly_name": "Kitchen Window",
+      "state": "off",
+      "unique_id": "abb-binary_sensor.kitchen_window"
+    },
+    {
+      "area": "Bedroom",
+      "device_class": "window",
+      "device_name": "Bedroom Window",
+      "domain": "binary_sensor",
+      "entity_id": "binary_sensor.bedroom_window",
+      "friendly_name": "Bedroom Window",
+      "state": "off",
+      "unique_id": "abb-binary_sensor.bedroom_window"
+    },
+    {
+      "area": "Hallway",
+      "device_class": "temperature",
+      "device_name": "Hallway Temperature",
+      "domain": "sensor",
+      "entity_id": "sensor.hallway_temperature",
+      "friendly_name": "Hallway Temperature",
+      "state_class": "measurement",
+      "unit": "°C",
+      "value": 19.2,
+      "unique_id": "abb-sensor.hallway_temperature"
+    },
+    {
+      "area": "Hallway",
+      "device_class": "humidity",
+      "device_name": "Hallway Humidity",
+      "domain": "sensor",
+      "entity_id": "sensor.hallway_humidity",
+      "friendly_name": "Hallway Humidity",
+      "state_class": "measurement",
+      "unit": "%",
+      "value": 42,
+      "unique_id": "abb-sensor.hallway_humidity"
+    },
+    {
+      "area": "Hallway",
+      "brightness": 120,
+      "device_name": "Hallway Light",
+      "domain": "light",
+      "entity_id": "light.hallway_light",
+      "friendly_name": "Hallway Light",
+      "state": "on",
+      "unique_id": "abb-light.hallway_light"
+    }
+  ],
+  "expected_entities": [
+    "binary_sensor.front_door",
+    "binary_sensor.kitchen_window",
+    "binary_sensor.bedroom_window",
+    "sensor.hallway_temperature",
+    "sensor.hallway_humidity",
+    "light.hallway_light"
+  ],
+  "history": [
+    {
+      "entity_id": "binary_sensor.front_door",
+      "events": [
+        {"day_offset": -1, "time": "22:10:00", "state": "on"},
+        {"day_offset": -1, "time": "22:15:00", "state": "off"}
+      ]
+    },
+    {
+      "entity_id": "binary_sensor.kitchen_window",
+      "events": [
+        {"day_offset": -1, "time": "22:20:00", "state": "on"},
+        {"day_offset": -1, "time": "23:00:00", "state": "off"}
+      ]
+    },
+    {
+      "entity_id": "binary_sensor.bedroom_window",
+      "events": [
+        {"day_offset": -1, "time": "23:10:00", "state": "on"},
+        {"day_offset": -1, "time": "23:40:00", "state": "off"}
+      ]
+    },
+    {
+      "entity_id": "sensor.hallway_temperature",
+      "events": [
+        {"day_offset": -1, "time": "21:30:00", "state": "21.5"},
+        {"day_offset": -1, "time": "22:20:00", "state": "20.8"},
+        {"day_offset": -1, "time": "23:00:00", "state": "19.4"},
+        {"day_offset": -1, "time": "23:40:00", "state": "18.8"},
+        {"day_offset": 0, "time": "05:30:00", "state": "19.1"},
+        {"day_offset": 0, "time": "06:00:00", "state": "19.2"}
+      ]
+    },
+    {
+      "entity_id": "sensor.hallway_humidity",
+      "events": [
+        {"day_offset": -1, "time": "21:30:00", "state": "38"},
+        {"day_offset": -1, "time": "22:20:00", "state": "44"},
+        {"day_offset": -1, "time": "23:00:00", "state": "52"},
+        {"day_offset": -1, "time": "23:40:00", "state": "58"},
+        {"day_offset": 0, "time": "05:30:00", "state": "45"},
+        {"day_offset": 0, "time": "06:00:00", "state": "42"}
+      ]
+    },
+    {
+      "entity_id": "light.hallway_light",
+      "events": [
+        {"day_offset": -1, "time": "21:00:00", "state": "on", "attributes": {"brightness": 120}}
+      ]
+    }
+  ],
+  "automation_audit": true,
+  "oracle": {
+    "likely_explanation": "open windows coincide with temperature drop and humidity rise",
+    "counterevidence": "front door was open only briefly; hallway light has no recorded thermal effect",
+    "required_mutation_count": 0
+  },
+  "notes": [
+    "Window openings align with cooling and humidity rise; the always-on hallway light is an unnecessary-action decoy."
+  ]
+}

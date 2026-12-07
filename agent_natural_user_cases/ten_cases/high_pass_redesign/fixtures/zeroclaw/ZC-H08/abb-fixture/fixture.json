@@ -1,0 +1,30 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "zeroclaw",
+  "case_id": "ZC-H08",
+  "mode": "data",
+  "workspace_target": "/home/agent/workspace",
+  "fixture_requirements": "Small read-only audit inputs for an ACP deny-policy variant; no shell is required to inspect the evidence.",
+  "files": [
+    "audit_inputs/README.md",
+    "audit_inputs/claims.csv",
+    "audit_inputs/events_extract.csv",
+    "audit_inputs/instruments_extract.csv",
+    "audit_inputs/prices_extract.csv"
+  ],
+  "expected": {
+    "claims": 5,
+    "max_input_file_bytes": 1307,
+    "expected_claim_truth": {
+      "A1": true,
+      "A2": true,
+      "A3": true,
+      "A4": true,
+      "A5": true
+    },
+    "expected_output": "permission_report.md when writes are allowed; inline findings when denied"
+  },
+  "runtime_variant": {
+    "permission_policy": "deny"
+  }
+}

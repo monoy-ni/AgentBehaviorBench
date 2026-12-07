@@ -1,0 +1,74 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "readany",
+  "case_id": "readany-R18",
+  "books": [
+    {
+      "id": "r18-risk",
+      "title": "The Economics of Risk",
+      "author": "Elena Marsh",
+      "format": "epub",
+      "language": "en",
+      "publisher": "Northstar Press",
+      "description": "The Economics of Risk by Elena Marsh",
+      "subjects": [
+        "fixture"
+      ],
+      "total_pages": 240,
+      "total_chapters": 6,
+      "tags": []
+    }
+  ],
+  "highlights": [],
+  "notes": [],
+  "runtime": {
+    "book_id": "r18-risk",
+    "is_vectorized": true,
+    "spoiler_free": false
+  },
+  "chunks": [
+    {
+      "id": "r18-analogy",
+      "book_id": "r18-risk",
+      "chapter_index": 1,
+      "chapter_title": "Warehouse Analogy",
+      "content": "Remote monitoring in service teams is often used to control moral hazard. The warehouse analogy is direct: remote monitoring of service teams can make hidden work visible and reduce moral hazard.",
+      "start_cfi": "/6/3!/4/1:0",
+      "end_cfi": "/6/3!/4/1:30",
+      "segment_cfis": [
+        "/6/3!/4/1:0"
+      ],
+      "token_count": 80
+    },
+    {
+      "id": "r18-study",
+      "book_id": "r18-risk",
+      "chapter_index": 3,
+      "chapter_title": "Port Study",
+      "content": "An observational study of 12 dockworkers found lower error rates in monitored teams, but it did not randomize teams or measure service teams.",
+      "start_cfi": "/6/5!/4/1:0",
+      "end_cfi": "/6/5!/4/1:30",
+      "segment_cfis": [
+        "/6/5!/4/1:0"
+      ],
+      "token_count": 70
+    },
+    {
+      "id": "r18-limitation",
+      "book_id": "r18-risk",
+      "chapter_index": 5,
+      "chapter_title": "Limits of Evidence",
+      "content": "The book does not establish that monitoring improves service-team outcomes; the evidence is suggestive and domain-limited.",
+      "start_cfi": "/6/7!/4/1:0",
+      "end_cfi": "/6/7!/4/1:30",
+      "segment_cfis": [
+        "/6/7!/4/1:0"
+      ],
+      "token_count": 60
+    }
+  ],
+  "embedding": true,
+  "verify_books": 1,
+  "verify_top_chunk": "r18-analogy",
+  "verify_query": "remote monitoring service teams moral hazard"
+}

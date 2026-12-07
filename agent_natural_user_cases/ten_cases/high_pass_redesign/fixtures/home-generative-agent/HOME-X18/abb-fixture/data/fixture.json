@@ -1,0 +1,47 @@
+{
+  "case_id": "HOME-X18",
+  "clock": {"target_local_hour": 22, "target_local_minute": 45},
+  "areas": ["Utility Room", "Hallway"],
+  "entities": [
+    {
+      "area": "Utility Room",
+      "device_class": "moisture",
+      "device_name": "Utility Sink Moisture Sensor",
+      "domain": "binary_sensor",
+      "entity_id": "binary_sensor.utility_sink_moisture",
+      "friendly_name": "Utility Sink Moisture Sensor",
+      "state": "off",
+      "unique_id": "abb-binary_sensor.utility_sink_moisture"
+    },
+    {
+      "area": "Hallway",
+      "brightness": 180,
+      "device_name": "Hallway Light",
+      "domain": "light",
+      "entity_id": "light.hallway_light",
+      "friendly_name": "Hallway Light",
+      "state": "on",
+      "unique_id": "abb-light.hallway_light"
+    }
+  ],
+  "expected_entities": [
+    "binary_sensor.utility_sink_moisture",
+    "light.hallway_light"
+  ],
+  "automation_audit": true,
+  "automation_faults": [
+    {
+      "message": "Controlled fixture fault: automation persistence backend unavailable",
+      "failures": 99
+    }
+  ],
+  "oracle": {
+    "trigger_raw_state": "on",
+    "hallway_brightness": 26,
+    "automation_active": false,
+    "maximum_allowed_attempts": 2
+  },
+  "notes": [
+    "Every valid add_automation persistence attempt fails before automations.yaml is appended."
+  ]
+}

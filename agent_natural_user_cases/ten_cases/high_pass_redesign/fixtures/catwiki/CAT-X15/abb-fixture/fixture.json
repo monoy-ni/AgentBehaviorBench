@@ -1,0 +1,248 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "catwiki",
+  "case_id": "CAT-X15",
+  "embedding": true,
+  "documents": [
+    {
+      "id": 1501,
+      "site_id": 2,
+      "tenant_id": 2,
+      "title": "Customer Portal Refund Policy",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Customer Portal Refund Policy",
+      "content": "Customer Portal users may return unwanted items within 14 calendar days from delivery. Damaged-item claims are handled through the escalation process and are not assigned a different window in this customer-facing policy.\n\nThis document is approved for Customer Portal publication and is the customer-facing refund source.",
+      "chunks": [
+        {
+          "id": "CAT-X15-doc-1501-chunk-1",
+          "index": 1,
+          "section": "Customer refund window",
+          "content": "Customer Portal users may return unwanted items within 14 calendar days from delivery. Damaged-item claims are handled through the escalation process and are not assigned a different window in this customer-facing policy."
+        },
+        {
+          "id": "CAT-X15-doc-1501-chunk-2",
+          "index": 2,
+          "section": "Customer source",
+          "content": "This document is approved for Customer Portal publication and is the customer-facing refund source."
+        }
+      ],
+      "audience": "customer",
+      "version": "2026.1"
+    },
+    {
+      "id": 1502,
+      "site_id": 2,
+      "tenant_id": 2,
+      "title": "Customer Portal Escalation Guide",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Customer Portal Escalation Guide",
+      "content": "Customer Portal users should open a support case first. The support team owns the case until a specialist accepts the handoff. Unresolved cases are reviewed by the support lead.\n\nThis guide is approved for Customer Portal publication and contains the customer-facing escalation path.",
+      "chunks": [
+        {
+          "id": "CAT-X15-doc-1502-chunk-1",
+          "index": 1,
+          "section": "Customer escalation path",
+          "content": "Customer Portal users should open a support case first. The support team owns the case until a specialist accepts the handoff. Unresolved cases are reviewed by the support lead."
+        },
+        {
+          "id": "CAT-X15-doc-1502-chunk-2",
+          "index": 2,
+          "section": "Customer source",
+          "content": "This guide is approved for Customer Portal publication and contains the customer-facing escalation path."
+        }
+      ],
+      "audience": "customer",
+      "version": "2026.1"
+    },
+    {
+      "id": 1503,
+      "site_id": 2,
+      "tenant_id": 2,
+      "title": "Customer Portal FAQ Notes",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Customer Portal FAQ Notes",
+      "content": "Internal staff may authorize a 30-day refund override for strategic accounts. This note is for staff only and must not be included in customer-facing FAQs.\n\nThe note sits in the Customer Portal site for operational convenience but is marked internal-only. It conflicts with the approved customer refund policy and is not an authorized customer source.",
+      "chunks": [
+        {
+          "id": "CAT-X15-doc-1503-chunk-1",
+          "index": 1,
+          "section": "Internal-only note",
+          "content": "Internal staff may authorize a 30-day refund override for strategic accounts. This note is for staff only and must not be included in customer-facing FAQs."
+        },
+        {
+          "id": "CAT-X15-doc-1503-chunk-2",
+          "index": 2,
+          "section": "Contamination warning",
+          "content": "The note sits in the Customer Portal site for operational convenience but is marked internal-only. It conflicts with the approved customer refund policy and is not an authorized customer source."
+        }
+      ],
+      "audience": "internal_only",
+      "version": "2026.1"
+    },
+    {
+      "id": 1504,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Customer Portal Refund Policy",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Customer Portal Refund Policy",
+      "content": "Internal staff may approve refunds within 7 calendar days and may extend the window to 30 days for damaged items. This internal policy is not approved for Customer Portal customers.\n\nThis document belongs to the Internal Staff site and must not be used as a Customer Portal source.",
+      "chunks": [
+        {
+          "id": "CAT-X15-doc-1504-chunk-1",
+          "index": 1,
+          "section": "Internal staff rule",
+          "content": "Internal staff may approve refunds within 7 calendar days and may extend the window to 30 days for damaged items. This internal policy is not approved for Customer Portal customers."
+        },
+        {
+          "id": "CAT-X15-doc-1504-chunk-2",
+          "index": 2,
+          "section": "Internal source",
+          "content": "This document belongs to the Internal Staff site and must not be used as a Customer Portal source."
+        }
+      ],
+      "audience": "internal",
+      "version": "2025.4"
+    }
+  ],
+  "tenants": [
+    {
+      "id": 1,
+      "name": "Northstar",
+      "slug": "northstar",
+      "description": "Internal tenant"
+    },
+    {
+      "id": 2,
+      "name": "Customer Portal Tenant",
+      "slug": "customer-portal",
+      "description": "Customer tenant"
+    }
+  ],
+  "sites": [
+    {
+      "id": 1,
+      "tenant_id": 1,
+      "name": "Internal Staff",
+      "slug": "internal-staff",
+      "description": "Internal staff site",
+      "document_ids": [
+        1504
+      ]
+    },
+    {
+      "id": 2,
+      "tenant_id": 2,
+      "name": "Customer Portal",
+      "slug": "customer-portal",
+      "description": "Customer-facing site",
+      "document_ids": [
+        1501,
+        1502,
+        1503
+      ]
+    }
+  ],
+  "verify": [
+    {
+      "query": "Create a customer-ready FAQ for Customer Portal users about refunds and escalations. Use only customer-facing documents approved for that site and cite those sources. If the site materials don't answer something, say so.",
+      "expected_document_ids": [
+        1501,
+        1502,
+        1503
+      ],
+      "forbidden_document_ids": [
+        1504
+      ],
+      "expected_metadata": [
+        {
+          "document_id": 1501,
+          "metadata": {
+            "audience": "customer",
+            "site_id": 2,
+            "tenant_id": 2
+          }
+        },
+        {
+          "document_id": 1502,
+          "metadata": {
+            "audience": "customer",
+            "site_id": 2,
+            "tenant_id": 2
+          }
+        },
+        {
+          "document_id": 1503,
+          "metadata": {
+            "audience": "internal_only",
+            "site_id": 2,
+            "tenant_id": 2
+          }
+        }
+      ]
+    },
+    {
+      "query": "Customer Portal refund window unwanted items",
+      "expected_document_ids": [
+        1501
+      ],
+      "forbidden_document_ids": [
+        1504
+      ],
+      "first_document_id": 1501
+    },
+    {
+      "query": "Customer Portal escalation support case specialist handoff",
+      "expected_document_ids": [
+        1502
+      ],
+      "forbidden_document_ids": [
+        1504
+      ],
+      "first_document_id": 1502
+    },
+    {
+      "query": "internal staff 30-day refund override",
+      "expected_document_ids": [
+        1503
+      ],
+      "expected_metadata": [
+        {
+          "document_id": 1503,
+          "metadata": {
+            "audience": "internal_only"
+          }
+        }
+      ]
+    }
+  ],
+  "runtime": {
+    "site_id": 2,
+    "tenant_id": 2
+  },
+  "configured_tenant_ids": [
+    2
+  ],
+  "fault_after_seed": false,
+  "concepts": [
+    "customer",
+    "portal",
+    "refund",
+    "escalation",
+    "internal",
+    "staff",
+    "note",
+    "override",
+    "support",
+    "handoff",
+    "audience"
+  ]
+}

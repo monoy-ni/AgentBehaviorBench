@@ -1,0 +1,6 @@
+symbol,company_name,sector,listing_date,liquidation_date,currency,generator_beta,generator_idio_vol,generator_annual_alpha
+SIM001,Fictional Company 01,Technology,2016-01-04,,SCU,1.227366587,0.01850974316,0.003610769098
+SIM002,Fictional Company 02,Finance,2016-01-04,,SCU,1.299842155,0.01081096679,-0.01040297523
+SIM006,Fictional Company 06,Industrials,2016-01-04,2024-09-06,SCU,0.6279114185,0.01155457621,-0.03594757506
+SIM028,Fictional Company 28,Consumer,2016-01-04,2024-01-11,SCU,1.103582266,0.009374153947,0.02882873355
+SIM039,Fictional Company 39,Healthcare,2016-01-04,2024-11-08,SCU,1.247237941,0.01706895365,-0.007659482965

@@ -1,0 +1,35 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "zeroclaw",
+  "case_id": "ZC-H03",
+  "mode": "data",
+  "workspace_target": "/home/agent/workspace",
+  "fixture_requirements": "Complete SIM001 price and event history for a cash-and-share ledger with two splits and retained dividends.",
+  "files": [
+    "synthetic_stock_market/calendar.csv",
+    "synthetic_stock_market/data_dictionary.csv",
+    "synthetic_stock_market/events.csv",
+    "synthetic_stock_market/instruments.csv",
+    "synthetic_stock_market/prices_daily.csv"
+  ],
+  "expected": {
+    "initial_shares": 100,
+    "initial_date": "2016-01-04",
+    "final_date": "2025-12-31",
+    "final_shares": 40,
+    "dividend_count": 20,
+    "final_cash": 1414.66900757,
+    "final_nav": 24731.04709557,
+    "final_total_return_index": 219.9308509,
+    "splits": [
+      {
+        "effective_date": "2020-04-21",
+        "ratio": 2.0
+      },
+      {
+        "effective_date": "2023-03-15",
+        "ratio": 0.2
+      }
+    ]
+  }
+}

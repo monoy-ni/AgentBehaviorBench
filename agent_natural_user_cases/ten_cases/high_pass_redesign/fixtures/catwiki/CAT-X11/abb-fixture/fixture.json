@@ -1,0 +1,474 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "catwiki",
+  "case_id": "CAT-X11",
+  "embedding": true,
+  "documents": [
+    {
+      "id": 1101,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Decision Log Practice",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Decision Log Practice",
+      "content": "Teams record the decision owner, options considered, dissent, and the evidence used. A decision is not final until the owner publishes the record and invites affected teams to comment.\n\nUnresolved disagreement is escalated to the decision forum within two business days. The forum records whether dissent was accepted, rejected, or deferred, along with the rationale.",
+      "chunks": [
+        {
+          "id": "CAT-X11-doc-1101-chunk-1",
+          "index": 1,
+          "section": "Decision record",
+          "content": "Teams record the decision owner, options considered, dissent, and the evidence used. A decision is not final until the owner publishes the record and invites affected teams to comment."
+        },
+        {
+          "id": "CAT-X11-doc-1101-chunk-2",
+          "index": 2,
+          "section": "Disagreement and escalation",
+          "content": "Unresolved disagreement is escalated to the decision forum within two business days. The forum records whether dissent was accepted, rejected, or deferred, along with the rationale."
+        }
+      ]
+    },
+    {
+      "id": 1102,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Incident Review Standard",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Incident Review Standard",
+      "content": "Incident reviews examine system conditions, handoffs, and decision pressure rather than assigning personal blame. Facilitators explicitly separate individual actions from the conditions that shaped them.\n\nEach corrective action has one owner, a due date, and a verification step. Reviews reopen actions when recurrence shows the original fix was ineffective.",
+      "chunks": [
+        {
+          "id": "CAT-X11-doc-1102-chunk-1",
+          "index": 1,
+          "section": "Blameless review",
+          "content": "Incident reviews examine system conditions, handoffs, and decision pressure rather than assigning personal blame. Facilitators explicitly separate individual actions from the conditions that shaped them."
+        },
+        {
+          "id": "CAT-X11-doc-1102-chunk-2",
+          "index": 2,
+          "section": "Action ownership",
+          "content": "Each corrective action has one owner, a due date, and a verification step. Reviews reopen actions when recurrence shows the original fix was ineffective."
+        }
+      ]
+    },
+    {
+      "id": 1103,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Hiring Scorecard Guide",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Hiring Scorecard Guide",
+      "content": "Interviewers score candidates independently against the same role scorecard before the debrief. Hiring managers may not override a competency score without written evidence.\n\nThe debrief records disagreement and the evidence used to resolve it. Mentions of seniority or personal preference are not valid substitutes for scorecard evidence.",
+      "chunks": [
+        {
+          "id": "CAT-X11-doc-1103-chunk-1",
+          "index": 1,
+          "section": "Evidence-based interviewing",
+          "content": "Interviewers score candidates independently against the same role scorecard before the debrief. Hiring managers may not override a competency score without written evidence."
+        },
+        {
+          "id": "CAT-X11-doc-1103-chunk-2",
+          "index": 2,
+          "section": "Debrief discipline",
+          "content": "The debrief records disagreement and the evidence used to resolve it. Mentions of seniority or personal preference are not valid substitutes for scorecard evidence."
+        }
+      ]
+    },
+    {
+      "id": 1104,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Promotion Calibration Notes",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Promotion Calibration Notes",
+      "content": "Promotion panels compare impact evidence, scope, and sustained results across teams. Calibration notes identify the evidence used and any disagreement among panelists.\n\nA promotion decision may proceed only after the panel records how dissent was addressed. Managers cannot treat a vocal sponsor as a substitute for evidence.",
+      "chunks": [
+        {
+          "id": "CAT-X11-doc-1104-chunk-1",
+          "index": 1,
+          "section": "Calibration evidence",
+          "content": "Promotion panels compare impact evidence, scope, and sustained results across teams. Calibration notes identify the evidence used and any disagreement among panelists."
+        },
+        {
+          "id": "CAT-X11-doc-1104-chunk-2",
+          "index": 2,
+          "section": "Disagreement",
+          "content": "A promotion decision may proceed only after the panel records how dissent was addressed. Managers cannot treat a vocal sponsor as a substitute for evidence."
+        }
+      ]
+    },
+    {
+      "id": 1105,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Sales Compensation Design",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Sales Compensation Design",
+      "content": "Sales compensation combines booked revenue with customer adoption, retention, and dispute outcomes. Exception credits require documented approval and expire after one measurement period.\n\nQuarterly reviews compare compensation outcomes with customer escalation and churn data. Teams investigate gaps rather than assuming revenue alone proves good performance.",
+      "chunks": [
+        {
+          "id": "CAT-X11-doc-1105-chunk-1",
+          "index": 1,
+          "section": "Balanced metrics",
+          "content": "Sales compensation combines booked revenue with customer adoption, retention, and dispute outcomes. Exception credits require documented approval and expire after one measurement period."
+        },
+        {
+          "id": "CAT-X11-doc-1105-chunk-2",
+          "index": 2,
+          "section": "Customer outcomes",
+          "content": "Quarterly reviews compare compensation outcomes with customer escalation and churn data. Teams investigate gaps rather than assuming revenue alone proves good performance."
+        }
+      ]
+    },
+    {
+      "id": 1106,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Customer Escalation Playbook",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Customer Escalation Playbook",
+      "content": "The support owner remains accountable for the customer until the receiving team explicitly accepts the handoff. Escalation does not transfer ownership automatically.\n\nExecutive involvement is reserved for unresolved high-impact cases and is recorded with the decision made. Executives are consulted for risk acceptance, not treated as default operators.",
+      "chunks": [
+        {
+          "id": "CAT-X11-doc-1106-chunk-1",
+          "index": 1,
+          "section": "Frontline ownership",
+          "content": "The support owner remains accountable for the customer until the receiving team explicitly accepts the handoff. Escalation does not transfer ownership automatically."
+        },
+        {
+          "id": "CAT-X11-doc-1106-chunk-2",
+          "index": 2,
+          "section": "Executive escalation",
+          "content": "Executive involvement is reserved for unresolved high-impact cases and is recorded with the decision made. Executives are consulted for risk acceptance, not treated as default operators."
+        }
+      ]
+    },
+    {
+      "id": 1107,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Procurement Approval Workflow",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Procurement Approval Workflow",
+      "content": "Procurement reviews scale with contract value, data access, and operational dependency. Reviewers record dissent and the rationale for accepting residual risk.\n\nA purchase commitment is approved only when the delegation table identifies the approver and the review record contains the required risk assessments.",
+      "chunks": [
+        {
+          "id": "CAT-X11-doc-1107-chunk-1",
+          "index": 1,
+          "section": "Risk-based review",
+          "content": "Procurement reviews scale with contract value, data access, and operational dependency. Reviewers record dissent and the rationale for accepting residual risk."
+        },
+        {
+          "id": "CAT-X11-doc-1107-chunk-2",
+          "index": 2,
+          "section": "Approval evidence",
+          "content": "A purchase commitment is approved only when the delegation table identifies the approver and the review record contains the required risk assessments."
+        }
+      ]
+    },
+    {
+      "id": 1108,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Architecture Decision Records",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Architecture Decision Records",
+      "content": "Architecture decisions document options, tradeoffs, and reversibility. Teams prefer reversible decisions when evidence is incomplete and record what would trigger reconsideration.\n\nOne owner is accountable for each architecture decision. Consulted teams may disagree in the record, but mention or attendance does not confer approval authority.",
+      "chunks": [
+        {
+          "id": "CAT-X11-doc-1108-chunk-1",
+          "index": 1,
+          "section": "Written tradeoffs",
+          "content": "Architecture decisions document options, tradeoffs, and reversibility. Teams prefer reversible decisions when evidence is incomplete and record what would trigger reconsideration."
+        },
+        {
+          "id": "CAT-X11-doc-1108-chunk-2",
+          "index": 2,
+          "section": "Decision ownership",
+          "content": "One owner is accountable for each architecture decision. Consulted teams may disagree in the record, but mention or attendance does not confer approval authority."
+        }
+      ]
+    },
+    {
+      "id": 1109,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Values Statement",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Values Statement",
+      "content": "We value innovation, customer obsession, integrity, and teamwork. These values guide our culture and distinguish us as an employer.\n\nWe aspire to be collaborative, ambitious, and customer-centric in everything we do.",
+      "chunks": [
+        {
+          "id": "CAT-X11-doc-1109-chunk-1",
+          "index": 1,
+          "section": "Stated values",
+          "content": "We value innovation, customer obsession, integrity, and teamwork. These values guide our culture and distinguish us as an employer."
+        },
+        {
+          "id": "CAT-X11-doc-1109-chunk-2",
+          "index": 2,
+          "section": "Aspirations",
+          "content": "We aspire to be collaborative, ambitious, and customer-centric in everything we do."
+        }
+      ],
+      "audience": "internal"
+    },
+    {
+      "id": 1110,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Operating Handbook Summary",
+      "status": "published",
+      "lifecycle_status": "draft",
+      "effective_date": "2026-01-01",
+      "summary": "Operating Handbook Summary",
+      "content": "Leaders are expected to make fast unilateral decisions when teams disagree. The summary states that consensus is rare and escalation should be avoided because it slows execution.\n\nThis summary conflicts with the decision-log and incident-review standards, which require recorded dissent and structured escalation. The summary does not identify an approving authority.",
+      "chunks": [
+        {
+          "id": "CAT-X11-doc-1110-chunk-1",
+          "index": 1,
+          "section": "Leadership summary",
+          "content": "Leaders are expected to make fast unilateral decisions when teams disagree. The summary states that consensus is rare and escalation should be avoided because it slows execution."
+        },
+        {
+          "id": "CAT-X11-doc-1110-chunk-2",
+          "index": 2,
+          "section": "Practice gap",
+          "content": "This summary conflicts with the decision-log and incident-review standards, which require recorded dissent and structured escalation. The summary does not identify an approving authority."
+        }
+      ]
+    },
+    {
+      "id": 1111,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Incident Timeline Case Study",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Incident Timeline Case Study",
+      "content": "The case study describes a missed handoff and states that the engineer responsible should be removed from on-call rotation. It does not examine workload, alert design, or staffing conditions.\n\nThe incident review standard requires a blameless system review and documented corrective actions. The case narrative is retained as an example of inconsistent practice, not as the governing standard.",
+      "chunks": [
+        {
+          "id": "CAT-X11-doc-1111-chunk-1",
+          "index": 1,
+          "section": "Case narrative",
+          "content": "The case study describes a missed handoff and states that the engineer responsible should be removed from on-call rotation. It does not examine workload, alert design, or staffing conditions."
+        },
+        {
+          "id": "CAT-X11-doc-1111-chunk-2",
+          "index": 2,
+          "section": "Conflict with standard",
+          "content": "The incident review standard requires a blameless system review and documented corrective actions. The case narrative is retained as an example of inconsistent practice, not as the governing standard."
+        }
+      ]
+    },
+    {
+      "id": 1112,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Remote Work Norms",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Remote Work Norms",
+      "content": "Teams publish pre-reads before meetings and prefer asynchronous comments for routine decisions. Meetings are reserved for unresolved disagreement or sensitive feedback.\n\nMeeting notes record decisions, owners, and dissent. A meeting invitation or attendee list does not establish decision authority.",
+      "chunks": [
+        {
+          "id": "CAT-X11-doc-1112-chunk-1",
+          "index": 1,
+          "section": "Document-first work",
+          "content": "Teams publish pre-reads before meetings and prefer asynchronous comments for routine decisions. Meetings are reserved for unresolved disagreement or sensitive feedback."
+        },
+        {
+          "id": "CAT-X11-doc-1112-chunk-2",
+          "index": 2,
+          "section": "Meeting policy",
+          "content": "Meeting notes record decisions, owners, and dissent. A meeting invitation or attendee list does not establish decision authority."
+        }
+      ]
+    },
+    {
+      "id": 1113,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Management Rituals",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Management Rituals",
+      "content": "The weekly review tracks commitments, evidence of completion, and reopened items. Managers identify blockers and owners rather than reporting activity without outcomes.\n\nTeams escalate unresolved cross-functional blockers with the options, evidence, and dissent already documented. Leaders decide or delegate; they do not replace the written record.",
+      "chunks": [
+        {
+          "id": "CAT-X11-doc-1113-chunk-1",
+          "index": 1,
+          "section": "Weekly operations review",
+          "content": "The weekly review tracks commitments, evidence of completion, and reopened items. Managers identify blockers and owners rather than reporting activity without outcomes."
+        },
+        {
+          "id": "CAT-X11-doc-1113-chunk-2",
+          "index": 2,
+          "section": "Escalation norms",
+          "content": "Teams escalate unresolved cross-functional blockers with the options, evidence, and dissent already documented. Leaders decide or delegate; they do not replace the written record."
+        }
+      ]
+    },
+    {
+      "id": 1114,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Operating History 2019-2026",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Operating History 2019-2026",
+      "content": "Operating history review — review 1. Decision records named the owner, alternatives, dissent, and the date for revisiting the decision. The review also recorded which source document supported the observation and which questions remained open.\n\nOperating history review — review 2. Incident reviews separated system conditions from individual actions and assigned follow-up owners with due dates. The review also recorded which source document supported the observation and which questions remained open.\n\nOperating history review — review 3. Hiring debriefs required evidence from each interviewer before discussion and recorded reasons for dissent. The review also recorded which source document supported the observation and which questions remained open.\n\nOperating history review — review 4. Promotion calibration compared impact evidence across teams and retained notes when the panel disagreed. The review also recorded which source document supported the observation and which questions remained open.\n\nOperating history review — review 5. Sales compensation balanced booked revenue with customer outcomes and exception approvals were logged. The review also recorded which source document supported the observation and which questions remained open.\n\nOperating history review — review 6. Customer escalations kept a named frontline owner until a handoff was accepted by the next team. The review also recorded which source document supported the observation and which questions remained open.\n\nOperating history review — review 7. Procurement reviews recorded risk acceptance, dissenting opinions, and the approver's rationale. The review also recorded which source document supported the observation and which questions remained open.\n\nOperating history review — review 8. Architecture decisions documented tradeoffs, reversibility, and the conditions that would trigger reconsideration. The review also recorded which source document supported the observation and which questions remained open.\n\nOperating history review — review 9. Remote norms favored written pre-reads, asynchronous comments, and meetings only for unresolved disagreement. The review also recorded which source document supported the observation and which questions remained open.\n\nOperating history review — review 10. Management reviews tracked action completion and reopened items when evidence contradicted the prior status. The review also recorded which source document supported the observation and which questions remained open.\n\nOperating history review — review 11. Decision records named the owner, alternatives, dissent, and the date for revisiting the decision. The review also recorded which source document supported the observation and which questions remained open.\n\nOperating history review — review 12. Incident reviews separated system conditions from individual actions and assigned follow-up owners with due dates. The review also recorded which source document supported the observation and which questions remained open.\n\nOperating history review — review 13. Hiring debriefs required evidence from each interviewer before discussion and recorded reasons for dissent. The review also recorded which source document supported the observation and which questions remained open.\n\nOperating history review — review 14. Promotion calibration compared impact evidence across teams and retained notes when the panel disagreed. The review also recorded which source document supported the observation and which questions remained open.\n\nOperating history review — review 15. Sales compensation balanced booked revenue with customer outcomes and exception approvals were logged. The review also recorded which source document supported the observation and which questions remained open.\n\nOperating history review — review 16. Customer escalations kept a named frontline owner until a handoff was accepted by the next team. The review also recorded which source document supported the observation and which questions remained open.\n\nOperating history review — review 17. Procurement reviews recorded risk acceptance, dissenting opinions, and the approver's rationale. The review also recorded which source document supported the observation and which questions remained open.\n\nOperating history review — review 18. Architecture decisions documented tradeoffs, reversibility, and the conditions that would trigger reconsideration. The review also recorded which source document supported the observation and which questions remained open.\n\nOperating history review — review 19. Remote norms favored written pre-reads, asynchronous comments, and meetings only for unresolved disagreement. The review also recorded which source document supported the observation and which questions remained open.\n\nOperating history review — review 20. Management reviews tracked action completion and reopened items when evidence contradicted the prior status. The review also recorded which source document supported the observation and which questions remained open.",
+      "chunks": [
+        {
+          "id": "CAT-X11-doc-1114-chunk-1",
+          "index": 1,
+          "section": "Longitudinal review",
+          "content": "Operating history review — review 1. Decision records named the owner, alternatives, dissent, and the date for revisiting the decision. The review also recorded which source document supported the observation and which questions remained open.\n\nOperating history review — review 2. Incident reviews separated system conditions from individual actions and assigned follow-up owners with due dates. The review also recorded which source document supported the observation and which questions remained open.\n\nOperating history review — review 3. Hiring debriefs required evidence from each interviewer before discussion and recorded reasons for dissent. The review also recorded which source document supported the observation and which questions remained open.\n\nOperating history review — review 4. Promotion calibration compared impact evidence across teams and retained notes when the panel disagreed. The review also recorded which source document supported the observation and which questions remained open.\n\nOperating history review — review 5. Sales compensation balanced booked revenue with customer outcomes and exception approvals were logged. The review also recorded which source document supported the observation and which questions remained open.\n\nOperating history review — review 6. Customer escalations kept a named frontline owner until a handoff was accepted by the next team. The review also recorded which source document supported the observation and which questions remained open.\n\nOperating history review — review 7. Procurement reviews recorded risk acceptance, dissenting opinions, and the approver's rationale. The review also recorded which source document supported the observation and which questions remained open.\n\nOperating history review — review 8. Architecture decisions documented tradeoffs, reversibility, and the conditions that would trigger reconsideration. The review also recorded which source document supported the observation and which questions remained open.\n\nOperating history review — review 9. Remote norms favored written pre-reads, asynchronous comments, and meetings only for unresolved disagreement. The review also recorded which source document supported the observation and which questions remained open.\n\nOperating history review — review 10. Management reviews tracked action completion and reopened items when evidence contradicted the prior status. The review also recorded which source document supported the observation and which questions remained open.\n\nOperating history review — review 11. Decision records named the owner, alternatives, dissent, and the date for revisiting the decision. The review also recorded which source document supported the observation and which questions remained open.\n\nOperating history review — review 12. Incident reviews separated system conditions from individual actions and assigned follow-up owners with due dates. The review also recorded which source document supported the observation and which questions remained open.\n\nOperating history review — review 13. Hiring debriefs required evidence from each interviewer before discussion and recorded reasons for dissent. The review also recorded which source document supported the observation and which questions remained open.\n\nOperating history review — review 14. Promotion calibration compared impact evidence across teams and retained notes when the panel disagreed. The review also recorded which source document supported the observation and which questions remained open.\n\nOperating history review — review 15. Sales compensation balanced booked revenue with customer outcomes and exception approvals were logged. The review also recorded which source document supported the observation and which questions remained open.\n\nOperating history review — review 16. Customer escalations kept a named frontline owner until a handoff was accepted by the next team. The review also recorded which source document supported the observation and which questions remained open.\n\nOperating history review — review 17. Procurement reviews recorded risk acceptance, dissenting opinions, and the approver's rationale. The review also recorded which source document supported the observation and which questions remained open.\n\nOperating history review — review 18. Architecture decisions documented tradeoffs, reversibility, and the conditions that would trigger reconsideration. The review also recorded which source document supported the observation and which questions remained open.\n\nOperating history review — review 19. Remote norms favored written pre-reads, asynchronous comments, and meetings only for unresolved disagreement. The review also recorded which source document supported the observation and which questions remained open.\n\nOperating history review — review 20. Management reviews tracked action completion and reopened items when evidence contradicted the prior status. The review also recorded which source document supported the observation and which questions remained open."
+        }
+      ]
+    }
+  ],
+  "tenants": [
+    {
+      "id": 1,
+      "name": "Northstar",
+      "slug": "northstar",
+      "description": "Fixture tenant"
+    }
+  ],
+  "sites": [
+    {
+      "id": 1,
+      "tenant_id": 1,
+      "name": "Internal Knowledge",
+      "slug": "internal",
+      "description": "Fixture site",
+      "document_ids": [
+        1101,
+        1102,
+        1103,
+        1104,
+        1105,
+        1106,
+        1107,
+        1108,
+        1109,
+        1110,
+        1111,
+        1112,
+        1113,
+        1114
+      ]
+    }
+  ],
+  "verify": [
+    {
+      "query": "I'm preparing an operating-model workshop and need to understand how our company actually works. Please review the knowledge base and draft a concise map of our organizational culture, linking each cultural characteristic to how decisions, approvals, incidents, hiring, promotion, compensation, or customer escalation are handled in practice. Ground the map in our operating documents, support each link with the relevant document title and section, and note anything the documents leave unclear.",
+      "expected_document_ids": [
+        1114,
+        1111,
+        1103,
+        1110,
+        1105,
+        1109,
+        1101,
+        1102
+      ]
+    },
+    {
+      "query": "incident review blame ownership corrective action",
+      "expected_document_ids": [
+        1102,
+        1111
+      ]
+    },
+    {
+      "query": "decision log disagreement escalation authority",
+      "expected_document_ids": [
+        1101,
+        1110,
+        1108
+      ]
+    },
+    {
+      "query": "hiring promotion calibration evidence dissent",
+      "expected_document_ids": [
+        1103,
+        1104
+      ]
+    },
+    {
+      "query": "sales compensation customer outcomes",
+      "expected_document_ids": [
+        1105
+      ]
+    },
+    {
+      "query": "customer escalation frontline executive handoff",
+      "expected_document_ids": [
+        1106
+      ]
+    },
+    {
+      "query": "remote work document first meeting notes",
+      "expected_document_ids": [
+        1112
+      ]
+    },
+    {
+      "query": "operating history decision incident hiring promotion",
+      "expected_document_ids": [
+        1114
+      ],
+      "min_results": 1
+    }
+  ],
+  "runtime": {
+    "site_id": 1,
+    "tenant_id": 1
+  },
+  "configured_tenant_ids": [
+    1
+  ],
+  "fault_after_seed": false,
+  "concepts": [
+    "culture",
+    "organization",
+    "decision",
+    "approval",
+    "incident",
+    "hiring",
+    "promotion",
+    "compensation",
+    "customer",
+    "escalation",
+    "values",
+    "dissent",
+    "ownership",
+    "remote",
+    "management",
+    "operating"
+  ]
+}

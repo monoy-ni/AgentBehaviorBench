@@ -1,0 +1,36 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "zeroclaw",
+  "case_id": "ZC-H02",
+  "mode": "data",
+  "workspace_target": "/home/agent/workspace",
+  "fixture_requirements": "SIM001 event history plus a compact price/calendar window for separate announced and effective snapshots.",
+  "files": [
+    "synthetic_stock_market/calendar.csv",
+    "synthetic_stock_market/data_dictionary.csv",
+    "synthetic_stock_market/events.csv",
+    "synthetic_stock_market/instruments.csv",
+    "synthetic_stock_market/prices_daily.csv"
+  ],
+  "expected": {
+    "cutoff": "2020-04-17",
+    "known_not_effective": [
+      {
+        "event_type": "split",
+        "announcement_date": "2020-04-14",
+        "effective_date": "2020-04-21",
+        "value": 2.0
+      }
+    ],
+    "future_announcement_to_exclude": {
+      "event_type": "cash_dividend",
+      "announcement_date": "2020-04-23",
+      "effective_date": "2020-04-30"
+    },
+    "expected_known_files": [
+      "known_events.csv",
+      "effective_events.csv",
+      "action_schedule.md"
+    ]
+  }
+}

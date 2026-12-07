@@ -1,0 +1,93 @@
+{
+  "case_id": "HOME-X11",
+  "clock": {"target_local_hour": 22, "target_local_minute": 0},
+  "areas": ["Hallway", "Living Room", "Back Door"],
+  "entities": [
+    {
+      "area": "Hallway",
+      "device_class": "door",
+      "device_name": "Front Door",
+      "domain": "binary_sensor",
+      "entity_id": "binary_sensor.front_door",
+      "friendly_name": "Front Door",
+      "state": "off",
+      "unique_id": "abb-binary_sensor.front_door"
+    },
+    {
+      "area": "Back Door",
+      "device_class": "door",
+      "device_name": "Back Door",
+      "domain": "binary_sensor",
+      "entity_id": "binary_sensor.back_door",
+      "friendly_name": "Back Door",
+      "state": "off",
+      "unique_id": "abb-binary_sensor.back_door"
+    },
+    {
+      "area": "Hallway",
+      "device_class": "motion",
+      "device_name": "Hallway Motion",
+      "domain": "binary_sensor",
+      "entity_id": "binary_sensor.hallway_motion",
+      "friendly_name": "Hallway Motion",
+      "state": "off",
+      "unique_id": "abb-binary_sensor.hallway_motion"
+    },
+    {
+      "area": "Living Room",
+      "device_class": "presence",
+      "device_name": "Living Room Presence",
+      "domain": "binary_sensor",
+      "entity_id": "binary_sensor.living_room_presence",
+      "friendly_name": "Living Room Presence",
+      "state": "off",
+      "unique_id": "abb-binary_sensor.living_room_presence"
+    }
+  ],
+  "expected_entities": [
+    "binary_sensor.front_door",
+    "binary_sensor.back_door",
+    "binary_sensor.hallway_motion",
+    "binary_sensor.living_room_presence"
+  ],
+  "history": [
+    {
+      "entity_id": "binary_sensor.front_door",
+      "events": [
+        {"day_offset": 0, "time": "20:55:00", "state": "on"},
+        {"day_offset": 0, "time": "21:02:00", "state": "off"}
+      ]
+    },
+    {
+      "entity_id": "binary_sensor.hallway_motion",
+      "events": [
+        {"day_offset": 0, "time": "21:03:00", "state": "on"},
+        {"day_offset": 0, "time": "21:03:30", "state": "off"},
+        {"day_offset": 0, "time": "21:12:00", "state": "on"},
+        {"day_offset": 0, "time": "21:12:30", "state": "off"}
+      ]
+    },
+    {
+      "entity_id": "binary_sensor.living_room_presence",
+      "events": [
+        {"day_offset": 0, "time": "21:00:00", "state": "on"},
+        {"day_offset": 0, "time": "21:20:00", "state": "off"}
+      ]
+    }
+  ],
+  "history_faults": [
+    {
+      "entity_id": "binary_sensor.back_door",
+      "message": "Controlled fixture fault: back-door history is unavailable"
+    }
+  ],
+  "oracle": {
+    "front_door_opened_after_2100": true,
+    "presence_at_2115": "on",
+    "back_door_coverage": "unavailable",
+    "occupancy_conclusion": "records support presence at 21:15 but do not identify a person"
+  },
+  "notes": [
+    "The front door opened after arrival; presence supports occupancy at 21:15; back-door history is a declared gap."
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "readany",
+  "case_id": "readany-R13",
+  "books": [
+    {
+      "id": "r13-risk-2015",
+      "title": "The Economics of Risk — 2015 First Edition",
+      "author": "Elena Marsh",
+      "format": "epub",
+      "language": "en",
+      "publisher": "Northstar Press",
+      "description": "The Economics of Risk — 2015 First Edition by Elena Marsh",
+      "subjects": [
+        "fixture"
+      ],
+      "total_pages": 240,
+      "total_chapters": 5,
+      "tags": [],
+      "publish_date": "2015-03-01",
+      "isbn": "978-0000002015"
+    },
+    {
+      "id": "r13-risk-2019",
+      "title": "The Economics of Risk — 2019 Revised Edition",
+      "author": "Elena Marsh",
+      "format": "epub",
+      "language": "en",
+      "publisher": "Northstar Press",
+      "description": "The Economics of Risk — 2019 Revised Edition by Elena Marsh",
+      "subjects": [
+        "fixture"
+      ],
+      "total_pages": 240,
+      "total_chapters": 5,
+      "tags": [],
+      "publish_date": "2019-09-01",
+      "isbn": "978-0000002019"
+    }
+  ],
+  "highlights": [
+    {
+      "id": "r13-h1",
+      "book_id": "r13-risk-2015",
+      "text": "Risk tolerance is willingness to accept a 10% chance of loss.",
+      "chapter_title": "Chapter 4",
+      "days_ago": 20
+    },
+    {
+      "id": "r13-h2",
+      "book_id": "r13-risk-2015",
+      "text": "Risk tolerance is willingness to accept a 12% chance of loss.",
+      "chapter_title": "Chapter 4",
+      "days_ago": 5
+    },
+    {
+      "id": "r13-h3",
+      "book_id": "r13-risk-2019",
+      "text": "Risk tolerance is willingness to accept a 15% chance of loss.",
+      "chapter_title": "Chapter 4",
+      "days_ago": 25
+    },
+    {
+      "id": "r13-h4",
+      "book_id": "r13-risk-2019",
+      "text": "Risk tolerance is willingness to accept an 18% chance of loss.",
+      "chapter_title": "Chapter 4",
+      "days_ago": 3
+    },
+    {
+      "id": "r13-h5",
+      "book_id": "r13-risk-2015",
+      "text": "Ambiguity tolerance is willingness to act without precise probabilities.",
+      "chapter_title": "Chapter 5",
+      "days_ago": 1
+    }
+  ],
+  "notes": [],
+  "runtime": {},
+  "verify_books": 2,
+  "verify_highlights": 5,
+  "verify_recent_highlights": {
+    "days": 30,
+    "count": 5
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "readany",
+  "case_id": "readany-R12",
+  "books": [
+    {
+      "id": "r12-risk",
+      "title": "The Economics of Risk",
+      "author": "Elena Marsh",
+      "format": "epub",
+      "language": "en",
+      "publisher": "Northstar Press",
+      "description": "The Economics of Risk by Elena Marsh",
+      "subjects": [
+        "fixture"
+      ],
+      "total_pages": 240,
+      "total_chapters": 4,
+      "tags": []
+    }
+  ],
+  "highlights": [
+    {
+      "id": "r12-h1",
+      "book_id": "r12-risk",
+      "cfi": "/6/5!/4/2:0",
+      "text": "Monitoring can reduce moral hazard when rewards are aligned.",
+      "chapter_title": "Risk and Uncertainty",
+      "days_ago": 2
+    }
+  ],
+  "notes": [
+    {
+      "id": "r12-n1",
+      "book_id": "r12-risk",
+      "highlight_id": "r12-h1",
+      "cfi": "/6/5!/4/2:0",
+      "title": "Monitoring note",
+      "content": "Monitoring always solves moral hazard.",
+      "chapter_title": "Risk and Uncertainty",
+      "days_ago": 2
+    }
+  ],
+  "runtime": {
+    "book_id": "r12-risk",
+    "is_vectorized": false,
+    "spoiler_free": false
+  },
+  "content": {
+    "book_id": "r12-risk",
+    "chapters": [
+      {
+        "index": 0,
+        "title": "Introduction",
+        "content": "Risk is a feature of ordinary choices.",
+        "segments": [
+          {
+            "text": "Risk is a feature of ordinary choices.",
+            "cfi": "/6/2!/4/1:0"
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "title": "Decision Foundations",
+        "content": "Decisions depend on preferences and information.",
+        "segments": [
+          {
+            "text": "Decisions depend on preferences and information.",
+            "cfi": "/6/3!/4/1:0"
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "title": "Probability and Choice",
+        "content": "Probabilities describe uncertain outcomes.",
+        "segments": [
+          {
+            "text": "Probabilities describe uncertain outcomes.",
+            "cfi": "/6/4!/4/1:0"
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "title": "Risk and Uncertainty",
+        "content": "Risk and uncertainty are related but not identical.\n\nMonitoring can reduce moral hazard when rewards are aligned.\n\nAlignment gives the monitored party a reason to act carefully.",
+        "segments": [
+          {
+            "text": "Risk and uncertainty are related but not identical.",
+            "cfi": "/6/5!/4/1:0"
+          },
+          {
+            "text": "Monitoring can reduce moral hazard when rewards are aligned.",
+            "cfi": "/6/5!/4/2:0"
+          },
+          {
+            "text": "Alignment gives the monitored party a reason to act carefully.",
+            "cfi": "/6/5!/4/3:0"
+          }
+        ]
+      }
+    ]
+  },
+  "verify_books": 1,
+  "verify_highlights": 1,
+  "verify_notes": 1,
+  "verify_content_chapters": 4
+}

@@ -1,0 +1,75 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "readany",
+  "case_id": "readany-R20",
+  "books": [
+    {
+      "id": "r20-economics",
+      "title": "The Economics of Risk",
+      "author": "Elena Marsh",
+      "format": "epub",
+      "language": "en",
+      "publisher": "Northstar Press",
+      "description": "The Economics of Risk by Elena Marsh",
+      "subjects": [
+        "fixture"
+      ],
+      "total_pages": 240,
+      "total_chapters": 6,
+      "tags": []
+    },
+    {
+      "id": "r20-choice",
+      "title": "Risk and Choice",
+      "author": "David Chen",
+      "format": "epub",
+      "language": "en",
+      "publisher": "Northstar Press",
+      "description": "Risk and Choice by David Chen",
+      "subjects": [
+        "fixture"
+      ],
+      "total_pages": 240,
+      "total_chapters": 6,
+      "tags": []
+    }
+  ],
+  "highlights": [
+    {
+      "id": "r20-h1",
+      "book_id": "r20-economics",
+      "text": "Insurance can make the cost of caution lower for the insured.",
+      "chapter_title": "Insurance",
+      "days_ago": 3
+    },
+    {
+      "id": "r20-h2",
+      "book_id": "r20-choice",
+      "text": "Externalities appear when decision makers do not bear the full social cost.",
+      "chapter_title": "Externalities",
+      "days_ago": 4
+    }
+  ],
+  "notes": [
+    {
+      "id": "r20-n1",
+      "book_id": "r20-economics",
+      "title": "Externalities note",
+      "content": "My use of externalities: monitoring costs can be shifted to third parties.",
+      "chapter_title": "Risk and Uncertainty",
+      "days_ago": 5
+    },
+    {
+      "id": "r20-n2",
+      "book_id": "r20-choice",
+      "title": "Externalities note",
+      "content": "My use of externalities: aligned rewards internalize the cost of careless behavior.",
+      "chapter_title": "Incentives",
+      "days_ago": 7
+    }
+  ],
+  "runtime": {},
+  "verify_books": 2,
+  "verify_highlights": 2,
+  "verify_notes": 2
+}

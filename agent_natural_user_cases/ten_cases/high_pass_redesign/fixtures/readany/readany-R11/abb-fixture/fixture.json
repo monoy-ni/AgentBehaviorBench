@@ -1,0 +1,114 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "readany",
+  "case_id": "readany-R11",
+  "books": [
+    {
+      "id": "r11-risk",
+      "title": "The Economics of Risk",
+      "author": "Elena Marsh",
+      "format": "epub",
+      "language": "en",
+      "publisher": "Northstar Press",
+      "description": "The Economics of Risk by Elena Marsh",
+      "subjects": [
+        "fixture"
+      ],
+      "total_pages": 240,
+      "total_chapters": 6,
+      "tags": []
+    }
+  ],
+  "highlights": [],
+  "notes": [],
+  "runtime": {
+    "book_id": "r11-risk",
+    "is_vectorized": false,
+    "spoiler_free": false
+  },
+  "content": {
+    "book_id": "r11-risk",
+    "chapters": [
+      {
+        "index": 0,
+        "title": "Introduction",
+        "content": "Risk is a feature of ordinary choices.",
+        "segments": [
+          {
+            "text": "Risk is a feature of ordinary choices.",
+            "cfi": "/6/2!/4/1:0"
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "title": "Observability",
+        "content": "Monitoring makes hidden actions visible.\n\nVisibility can reduce the information gap between principals and agents.",
+        "segments": [
+          {
+            "text": "Monitoring makes hidden actions visible.",
+            "cfi": "/6/3!/4/1:0"
+          },
+          {
+            "text": "Visibility can reduce the information gap between principals and agents.",
+            "cfi": "/6/3!/4/2:0"
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "title": "Rewards and Alignment",
+        "content": "Rewards shape whether visibility changes behavior.",
+        "segments": [
+          {
+            "text": "Rewards shape whether visibility changes behavior.",
+            "cfi": "/6/4!/4/1:0"
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "title": "Monitoring Mechanism",
+        "content": "Observability reduces moral hazard only when rewards remain aligned.\n\nIf the person being monitored does not benefit from careful action, visibility alone may not change incentives.",
+        "segments": [
+          {
+            "text": "Observability reduces moral hazard only when rewards remain aligned.",
+            "cfi": "/6/5!/4/1:0"
+          },
+          {
+            "text": "If the person being monitored does not benefit from careful action, visibility alone may not change incentives.",
+            "cfi": "/6/5!/4/2:0"
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "title": "Boundary Conditions",
+        "content": "Ambiguity remains when probabilities are unclear.",
+        "segments": [
+          {
+            "text": "Ambiguity remains when probabilities are unclear.",
+            "cfi": "/6/6!/4/1:0"
+          }
+        ]
+      },
+      {
+        "index": 5,
+        "title": "Crowding Out",
+        "content": "When monitoring is framed as distrust, it can crowd out intrinsic motivation and weaken cooperation.\n\nThe exception qualifies the mechanism rather than rejecting observability altogether.",
+        "segments": [
+          {
+            "text": "When monitoring is framed as distrust, it can crowd out intrinsic motivation and weaken cooperation.",
+            "cfi": "/6/7!/4/1:0"
+          },
+          {
+            "text": "The exception qualifies the mechanism rather than rejecting observability altogether.",
+            "cfi": "/6/7!/4/2:0"
+          }
+        ]
+      }
+    ]
+  },
+  "verify_books": 1,
+  "verify_content_chapters": 6
+}

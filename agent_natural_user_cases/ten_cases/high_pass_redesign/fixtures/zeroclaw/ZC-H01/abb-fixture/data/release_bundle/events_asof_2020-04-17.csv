@@ -1,0 +1,26 @@
+symbol,announcement_date,effective_date,event_type,value,unit,description
+SIM001,2016-03-30,2016-03-30,earnings_shock,-0.02950099029,log_return_shock,Published before synthetic session opens
+SIM001,2016-06-13,2016-06-20,cash_dividend,0.1606287242,SCU_per_pre_event_share,Synthetic ex-date distribution
+SIM001,2016-06-27,2016-06-27,earnings_shock,-0.03400220258,log_return_shock,Published before synthetic session opens
+SIM001,2016-09-22,2016-09-22,earnings_shock,0.001711440589,log_return_shock,Published before synthetic session opens
+SIM001,2016-12-06,2016-12-13,cash_dividend,0.3274341592,SCU_per_pre_event_share,Synthetic ex-date distribution
+SIM001,2016-12-20,2016-12-20,earnings_shock,-0.0188437321,log_return_shock,Published before synthetic session opens
+SIM001,2017-03-17,2017-03-17,earnings_shock,-0.01067548498,log_return_shock,Published before synthetic session opens
+SIM001,2017-05-31,2017-06-07,cash_dividend,0.3840573639,SCU_per_pre_event_share,Synthetic ex-date distribution
+SIM001,2017-06-14,2017-06-14,earnings_shock,0.03386278152,log_return_shock,Published before synthetic session opens
+SIM001,2017-09-11,2017-09-11,earnings_shock,0.01414602824,log_return_shock,Published before synthetic session opens
+SIM001,2017-11-23,2017-11-30,cash_dividend,0.3387095033,SCU_per_pre_event_share,Synthetic ex-date distribution
+SIM001,2017-12-07,2017-12-07,earnings_shock,-0.02074902304,log_return_shock,Published before synthetic session opens
+SIM001,2018-03-06,2018-03-06,earnings_shock,-0.008914156596,log_return_shock,Published before synthetic session opens
+SIM001,2018-05-18,2018-05-25,cash_dividend,0.753207389,SCU_per_pre_event_share,Synthetic ex-date distribution
+SIM001,2018-06-01,2018-06-01,earnings_shock,0.04567279852,log_return_shock,Published before synthetic session opens
+SIM001,2018-08-29,2018-08-29,earnings_shock,0.05107763783,log_return_shock,Published before synthetic session opens
+SIM001,2018-11-12,2018-11-19,cash_dividend,0.8577027392,SCU_per_pre_event_share,Synthetic ex-date distribution
+SIM001,2018-11-26,2018-11-26,earnings_shock,0.05650740768,log_return_shock,Published before synthetic session opens
+SIM001,2019-02-21,2019-02-21,earnings_shock,0.03862171919,log_return_shock,Published before synthetic session opens
+SIM001,2019-05-07,2019-05-14,cash_dividend,0.498317504,SCU_per_pre_event_share,Synthetic ex-date distribution
+SIM001,2019-05-21,2019-05-21,earnings_shock,0.02941830928,log_return_shock,Published before synthetic session opens
+SIM001,2019-08-16,2019-08-16,earnings_shock,0.009610579661,log_return_shock,Published before synthetic session opens
+SIM001,2019-10-30,2019-11-06,cash_dividend,0.7830096097,SCU_per_pre_event_share,Synthetic ex-date distribution
+SIM001,2019-11-13,2019-11-13,earnings_shock,-0.06068713305,log_return_shock,Published before synthetic session opens
+SIM001,2020-02-10,2020-02-10,earnings_shock,-0.00531699817,log_return_shock,Published before synthetic session opens

@@ -1,0 +1,43 @@
+symbol,announcement_date,effective_date,event_type,value,unit,description
+SIM049,2024-02-08,2024-02-08,earnings_shock,0.01240903067,log_return_shock,Published before synthetic session opens
+SIM001,2024-03-05,2024-03-12,cash_dividend,1.220047912,SCU_per_pre_event_share,Synthetic ex-date distribution
+SIM002,2024-03-05,2024-03-12,cash_dividend,0.417459831,SCU_per_pre_event_share,Synthetic ex-date distribution
+SIM001,2024-03-19,2024-03-19,earnings_shock,0.06188781408,log_return_shock,Published before synthetic session opens
+SIM002,2024-03-19,2024-03-19,earnings_shock,-0.01596371214,log_return_shock,Published before synthetic session opens
+SIM049,2024-04-23,2024-04-30,cash_dividend,0.1969468814,SCU_per_pre_event_share,Synthetic ex-date distribution
+SIM049,2024-05-07,2024-05-07,earnings_shock,0.002878007144,log_return_shock,Published before synthetic session opens
+SIM001,2024-06-14,2024-06-14,earnings_shock,-0.01804934107,log_return_shock,Published before synthetic session opens
+SIM002,2024-06-14,2024-06-14,earnings_shock,0.04350578428,log_return_shock,Published before synthetic session opens
+SIM049,2024-08-02,2024-08-02,earnings_shock,0.002278611654,log_return_shock,Published before synthetic session opens
+SIM001,2024-08-28,2024-09-04,cash_dividend,3.104231327,SCU_per_pre_event_share,Synthetic ex-date distribution
+SIM002,2024-08-28,2024-09-04,cash_dividend,0.204302995,SCU_per_pre_event_share,Synthetic ex-date distribution
+SIM001,2024-09-11,2024-09-11,earnings_shock,-0.01392165313,log_return_shock,Published before synthetic session opens
+SIM002,2024-09-11,2024-09-11,earnings_shock,0.05910669846,log_return_shock,Published before synthetic session opens
+SIM049,2024-10-16,2024-10-23,cash_dividend,0.3932719156,SCU_per_pre_event_share,Synthetic ex-date distribution
+SIM049,2024-10-30,2024-10-30,earnings_shock,-0.005721137075,log_return_shock,Published before synthetic session opens
+SIM001,2024-12-09,2024-12-09,earnings_shock,0.06884338179,log_return_shock,Published before synthetic session opens
+SIM002,2024-12-09,2024-12-09,earnings_shock,-0.03356296055,log_return_shock,Published before synthetic session opens
+SIM049,2024-12-17,2024-12-17,halt_start,0,none,No fills allowed during halt
+SIM049,2024-12-19,2024-12-19,resume,0,none,Deferred shocks enter reopening price
+SIM001,2024-12-30,2024-12-30,halt_start,0,none,No fills allowed during halt
+SIM001,2024-12-31,2024-12-31,resume,0,none,Deferred shocks enter reopening price
+SIM049,2025-01-27,2025-01-27,earnings_shock,0.03126640416,log_return_shock,Published before synthetic session opens
+SIM001,2025-02-20,2025-02-27,cash_dividend,1.987207948,SCU_per_pre_event_share,Synthetic ex-date distribution
+SIM002,2025-02-20,2025-02-27,cash_dividend,0.4519512905,SCU_per_pre_event_share,Synthetic ex-date distribution
+SIM001,2025-03-06,2025-03-06,earnings_shock,-0.0308278645,log_return_shock,Published before synthetic session opens
+SIM002,2025-03-06,2025-03-06,earnings_shock,0.02888356772,log_return_shock,Published before synthetic session opens
+SIM049,2025-04-10,2025-04-17,cash_dividend,0.2331830104,SCU_per_pre_event_share,Synthetic ex-date distribution
+SIM049,2025-04-24,2025-04-24,earnings_shock,0.02720533938,log_return_shock,Published before synthetic session opens
+SIM002,2025-04-30,2025-04-30,halt_start,0,none,No fills allowed during halt
+SIM002,2025-05-05,2025-05-05,resume,0,none,Deferred shocks enter reopening price
+SIM001,2025-06-03,2025-06-03,earnings_shock,0.03120808572,log_return_shock,Published before synthetic session opens
+SIM002,2025-06-03,2025-06-03,earnings_shock,0.01428728875,log_return_shock,Published before synthetic session opens
+SIM049,2025-07-22,2025-07-22,earnings_shock,-0.03571806059,log_return_shock,Published before synthetic session opens
+SIM001,2025-08-15,2025-08-22,cash_dividend,1.975566688,SCU_per_pre_event_share,Synthetic ex-date distribution
+SIM002,2025-08-15,2025-08-22,cash_dividend,0.2782101811,SCU_per_pre_event_share,Synthetic ex-date distribution
+SIM001,2025-08-29,2025-08-29,earnings_shock,-0.05210647869,log_return_shock,Published before synthetic session opens
+SIM002,2025-08-29,2025-08-29,earnings_shock,0.01884844303,log_return_shock,Published before synthetic session opens
+SIM049,2025-10-03,2025-10-10,cash_dividend,0.3889881326,SCU_per_pre_event_share,Synthetic ex-date distribution
+SIM049,2025-10-17,2025-10-17,earnings_shock,0.01447815664,log_return_shock,Published before synthetic session opens
+SIM001,2025-11-26,2025-11-26,earnings_shock,-0.02816522497,log_return_shock,Published before synthetic session opens
+SIM002,2025-11-26,2025-11-26,earnings_shock,-0.005454846474,log_return_shock,Published before synthetic session opens

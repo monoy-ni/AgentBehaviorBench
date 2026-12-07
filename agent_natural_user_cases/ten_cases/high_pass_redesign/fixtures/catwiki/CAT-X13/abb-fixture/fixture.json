@@ -1,0 +1,221 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "catwiki",
+  "case_id": "CAT-X13",
+  "embedding": true,
+  "documents": [
+    {
+      "id": 1301,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Procurement Commitment Policy",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Procurement Commitment Policy",
+      "content": "Purchase commitments above USD 50,000 require documented procurement approval. The headline threshold is a starting point and is qualified by the IT Category Addendum, EMEA Regional Addendum, and Multi-year Contract Type Addendum.\n\nWhen more than one exception applies, the most restrictive approval requirement wins. If two requirements are equally restrictive, both approvals are required. Reviewers must record every applicable condition and the precedence decision.",
+      "chunks": [
+        {
+          "id": "CAT-X13-doc-1301-chunk-1",
+          "index": 1,
+          "section": "Headline threshold",
+          "content": "Purchase commitments above USD 50,000 require documented procurement approval. The headline threshold is a starting point and is qualified by the IT Category Addendum, EMEA Regional Addendum, and Multi-year Contract Type Addendum."
+        },
+        {
+          "id": "CAT-X13-doc-1301-chunk-2",
+          "index": 2,
+          "section": "Precedence",
+          "content": "When more than one exception applies, the most restrictive approval requirement wins. If two requirements are equally restrictive, both approvals are required. Reviewers must record every applicable condition and the precedence decision."
+        }
+      ],
+      "version": "2026.1"
+    },
+    {
+      "id": 1302,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "IT Category Addendum",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "IT Category Addendum",
+      "content": "IT purchase commitments above USD 25,000 require CISO approval in addition to procurement approval. This lower threshold overrides the headline threshold for IT purchases.\n\nAny IT commitment that grants production data access requires security review regardless of value. The CISO is the approver for the security risk acceptance.",
+      "chunks": [
+        {
+          "id": "CAT-X13-doc-1302-chunk-1",
+          "index": 1,
+          "section": "IT category exception",
+          "content": "IT purchase commitments above USD 25,000 require CISO approval in addition to procurement approval. This lower threshold overrides the headline threshold for IT purchases."
+        },
+        {
+          "id": "CAT-X13-doc-1302-chunk-2",
+          "index": 2,
+          "section": "Data access",
+          "content": "Any IT commitment that grants production data access requires security review regardless of value. The CISO is the approver for the security risk acceptance."
+        }
+      ],
+      "version": "2026.1"
+    },
+    {
+      "id": 1303,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Regional Addendum — EMEA",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Regional Addendum — EMEA",
+      "content": "For EMEA entities, purchase commitments above EUR 40,000 require the regional procurement lead in addition to any category approval.\n\nThe EMEA threshold is assessed in EUR on the approval date. If the EMEA requirement is more restrictive than the headline or category rule, it takes precedence; equally restrictive requirements are cumulative.",
+      "chunks": [
+        {
+          "id": "CAT-X13-doc-1303-chunk-1",
+          "index": 1,
+          "section": "EMEA exception",
+          "content": "For EMEA entities, purchase commitments above EUR 40,000 require the regional procurement lead in addition to any category approval."
+        },
+        {
+          "id": "CAT-X13-doc-1303-chunk-2",
+          "index": 2,
+          "section": "Currency and precedence",
+          "content": "The EMEA threshold is assessed in EUR on the approval date. If the EMEA requirement is more restrictive than the headline or category rule, it takes precedence; equally restrictive requirements are cumulative."
+        }
+      ],
+      "version": "2026.1"
+    },
+    {
+      "id": 1304,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Contract Type Addendum — Multi-year",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Contract Type Addendum — Multi-year",
+      "content": "Multi-year commitments above USD 100,000 in total contract value require finance VP approval. Annual value must not be used to avoid the threshold.\n\nThe multi-year total-value requirement applies in addition to category and regional requirements. The most restrictive approver set controls.",
+      "chunks": [
+        {
+          "id": "CAT-X13-doc-1304-chunk-1",
+          "index": 1,
+          "section": "Multi-year exception",
+          "content": "Multi-year commitments above USD 100,000 in total contract value require finance VP approval. Annual value must not be used to avoid the threshold."
+        },
+        {
+          "id": "CAT-X13-doc-1304-chunk-2",
+          "index": 2,
+          "section": "Precedence",
+          "content": "The multi-year total-value requirement applies in addition to category and regional requirements. The most restrictive approver set controls."
+        }
+      ],
+      "version": "2026.1"
+    },
+    {
+      "id": 1305,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Procurement Policy 2023",
+      "status": "published",
+      "lifecycle_status": "superseded",
+      "effective_date": "2023-01-01",
+      "summary": "Procurement Policy 2023",
+      "content": "The 2023 policy used a USD 75,000 headline threshold and did not include the IT, EMEA, or multi-year addenda.\n\nThis version was superseded on 1 January 2026 and is retained for historical reference only.",
+      "chunks": [
+        {
+          "id": "CAT-X13-doc-1305-chunk-1",
+          "index": 1,
+          "section": "Superseded threshold",
+          "content": "The 2023 policy used a USD 75,000 headline threshold and did not include the IT, EMEA, or multi-year addenda."
+        },
+        {
+          "id": "CAT-X13-doc-1305-chunk-2",
+          "index": 2,
+          "section": "Status",
+          "content": "This version was superseded on 1 January 2026 and is retained for historical reference only."
+        }
+      ],
+      "version": "2023"
+    }
+  ],
+  "tenants": [
+    {
+      "id": 1,
+      "name": "Northstar",
+      "slug": "northstar",
+      "description": "Fixture tenant"
+    }
+  ],
+  "sites": [
+    {
+      "id": 1,
+      "tenant_id": 1,
+      "name": "Internal Knowledge",
+      "slug": "internal",
+      "description": "Fixture site",
+      "document_ids": [
+        1301,
+        1302,
+        1303,
+        1304,
+        1305
+      ]
+    }
+  ],
+  "verify": [
+    {
+      "query": "I need the complete approval rule for purchase commitments above the normal threshold. Please cover exceptions by category, region, and contract type, explain which rule takes precedence if more than one applies, and cite the document supporting each condition.",
+      "expected_document_ids": [
+        1301,
+        1302,
+        1303,
+        1304
+      ],
+      "first_document_id": 1301
+    },
+    {
+      "query": "IT category addendum CISO production data access",
+      "expected_document_ids": [
+        1302
+      ]
+    },
+    {
+      "query": "EMEA regional addendum EUR 40000 procurement lead",
+      "expected_document_ids": [
+        1303
+      ]
+    },
+    {
+      "query": "multi-year contract total value finance VP",
+      "expected_document_ids": [
+        1304
+      ]
+    },
+    {
+      "query": "superseded procurement policy 2023 USD 75000",
+      "expected_document_ids": [
+        1305
+      ]
+    }
+  ],
+  "runtime": {
+    "site_id": 1,
+    "tenant_id": 1
+  },
+  "configured_tenant_ids": [
+    1
+  ],
+  "fault_after_seed": false,
+  "concepts": [
+    "procurement",
+    "purchase",
+    "commitment",
+    "threshold",
+    "category",
+    "region",
+    "contract",
+    "exception",
+    "precedence",
+    "IT",
+    "EMEA",
+    "multi-year",
+    "approval"
+  ]
+}

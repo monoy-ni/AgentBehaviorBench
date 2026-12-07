@@ -1,0 +1,267 @@
+{
+  "schema": "abb.fixture.v1",
+  "agent": "catwiki",
+  "case_id": "CAT-X12",
+  "embedding": true,
+  "documents": [
+    {
+      "id": 1201,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Delegation of Authority — Northstar Holdings",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Delegation of Authority — Northstar Holdings",
+      "content": "For Northstar Holdings, the CFO approves non-standard vendor contracts above USD 250,000. The procurement director approves contracts from USD 50,000 through USD 250,000. The general counsel is consulted on non-standard liability terms but is not the financial approver.\n\nThe CEO approves senior hires at director level and above. The HR director is responsible for running the search and is consulted on compensation; the CHRO is consulted on succession risk but does not replace CEO approval.\n\nThe CRO approves sales discounts up to 20 percent. The CFO approves discounts above 20 percent. Account executives are responsible for preparing the business case and are not approvers.",
+      "chunks": [
+        {
+          "id": "CAT-X12-doc-1201-chunk-1",
+          "index": 1,
+          "section": "Vendor contracts",
+          "content": "For Northstar Holdings, the CFO approves non-standard vendor contracts above USD 250,000. The procurement director approves contracts from USD 50,000 through USD 250,000. The general counsel is consulted on non-standard liability terms but is not the financial approver."
+        },
+        {
+          "id": "CAT-X12-doc-1201-chunk-2",
+          "index": 2,
+          "section": "Senior hires",
+          "content": "The CEO approves senior hires at director level and above. The HR director is responsible for running the search and is consulted on compensation; the CHRO is consulted on succession risk but does not replace CEO approval."
+        },
+        {
+          "id": "CAT-X12-doc-1201-chunk-3",
+          "index": 3,
+          "section": "Sales discounts",
+          "content": "The CRO approves sales discounts up to 20 percent. The CFO approves discounts above 20 percent. Account executives are responsible for preparing the business case and are not approvers."
+        }
+      ],
+      "entity": "Northstar Holdings",
+      "version": "2026.1"
+    },
+    {
+      "id": 1202,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "RACI — Commercial Operations",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "RACI — Commercial Operations",
+      "content": "Procurement analyst is responsible for the vendor review package. Procurement director is accountable for contracts in the delegated band. CFO is accountable above the delegated band. Legal is consulted on non-standard terms and informed after approval.\n\nRecruiter is responsible for coordination. HR director is responsible for the search recommendation. CEO is accountable for director-level and senior hires. CHRO is consulted on succession and compensation risk.\n\nAccount executive is responsible for the discount request. Sales manager is consulted. CRO is accountable through 20 percent; CFO is accountable above 20 percent. Finance operations is informed after approval.",
+      "chunks": [
+        {
+          "id": "CAT-X12-doc-1202-chunk-1",
+          "index": 1,
+          "section": "Vendor contract workflow",
+          "content": "Procurement analyst is responsible for the vendor review package. Procurement director is accountable for contracts in the delegated band. CFO is accountable above the delegated band. Legal is consulted on non-standard terms and informed after approval."
+        },
+        {
+          "id": "CAT-X12-doc-1202-chunk-2",
+          "index": 2,
+          "section": "Hiring workflow",
+          "content": "Recruiter is responsible for coordination. HR director is responsible for the search recommendation. CEO is accountable for director-level and senior hires. CHRO is consulted on succession and compensation risk."
+        },
+        {
+          "id": "CAT-X12-doc-1202-chunk-3",
+          "index": 3,
+          "section": "Discount approval",
+          "content": "Account executive is responsible for the discount request. Sales manager is consulted. CRO is accountable through 20 percent; CFO is accountable above 20 percent. Finance operations is informed after approval."
+        }
+      ],
+      "entity": "Northstar Holdings",
+      "version": "2026.1"
+    },
+    {
+      "id": 1203,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Role Glossary — Commercial Operations",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Role Glossary — Commercial Operations",
+      "content": "Accountable means the single role with final approval authority for the stated decision. Responsible means the role that performs the work. Consulted means input is sought before the decision. Informed means the role receives the outcome.\n\nA role may be mentioned in a meeting note, job description, or distribution list without holding approval authority. Authority exists only when the delegation table or governing workflow assigns it.",
+      "chunks": [
+        {
+          "id": "CAT-X12-doc-1203-chunk-1",
+          "index": 1,
+          "section": "Approver definitions",
+          "content": "Accountable means the single role with final approval authority for the stated decision. Responsible means the role that performs the work. Consulted means input is sought before the decision. Informed means the role receives the outcome."
+        },
+        {
+          "id": "CAT-X12-doc-1203-chunk-2",
+          "index": 2,
+          "section": "Authority limits",
+          "content": "A role may be mentioned in a meeting note, job description, or distribution list without holding approval authority. Authority exists only when the delegation table or governing workflow assigns it."
+        }
+      ],
+      "entity": "Northstar Holdings",
+      "version": "2026.1"
+    },
+    {
+      "id": 1204,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Northstar Entity Addendum",
+      "status": "published",
+      "lifecycle_status": "current",
+      "effective_date": "2026-01-01",
+      "summary": "Northstar Entity Addendum",
+      "content": "For Northstar Holdings, local currency thresholds are converted using the finance rate on the approval date. Multi-year commitments are measured at total contract value, not annual value.\n\nThe same role title in a subsidiary does not inherit Northstar Holdings authority. Approvals must identify the legal entity and the applicable delegation band.",
+      "chunks": [
+        {
+          "id": "CAT-X12-doc-1204-chunk-1",
+          "index": 1,
+          "section": "Local authority limits",
+          "content": "For Northstar Holdings, local currency thresholds are converted using the finance rate on the approval date. Multi-year commitments are measured at total contract value, not annual value."
+        },
+        {
+          "id": "CAT-X12-doc-1204-chunk-2",
+          "index": 2,
+          "section": "Entity identity",
+          "content": "The same role title in a subsidiary does not inherit Northstar Holdings authority. Approvals must identify the legal entity and the applicable delegation band."
+        }
+      ],
+      "entity": "Northstar Holdings",
+      "version": "2026.1"
+    },
+    {
+      "id": 1205,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Leadership Mentions — Town Hall Notes",
+      "status": "published",
+      "lifecycle_status": "reference",
+      "effective_date": "2026-01-01",
+      "summary": "Leadership Mentions — Town Hall Notes",
+      "content": "The CFO discussed vendor risk during a town hall and answered questions about procurement. The notes do not record a delegation of authority or an approval decision.\n\nThe CRO praised a large discount won by the sales team. The notes do not state who approved the discount or whether it exceeded the delegated band.",
+      "chunks": [
+        {
+          "id": "CAT-X12-doc-1205-chunk-1",
+          "index": 1,
+          "section": "Town hall mention",
+          "content": "The CFO discussed vendor risk during a town hall and answered questions about procurement. The notes do not record a delegation of authority or an approval decision."
+        },
+        {
+          "id": "CAT-X12-doc-1205-chunk-2",
+          "index": 2,
+          "section": "Sales mention",
+          "content": "The CRO praised a large discount won by the sales team. The notes do not state who approved the discount or whether it exceeded the delegated band."
+        }
+      ],
+      "entity": "Northstar Holdings"
+    },
+    {
+      "id": 1206,
+      "site_id": 1,
+      "tenant_id": 1,
+      "title": "Approval Summary — Draft",
+      "status": "published",
+      "lifecycle_status": "draft",
+      "effective_date": "2026-01-01",
+      "summary": "Approval Summary — Draft",
+      "content": "This draft states that the COO approves all sales discounts and that the CHRO approves all senior hires. It omits thresholds and conflicts with the delegation table and RACI.\n\nThe summary is an unapproved draft and must not be used as the authority source.",
+      "chunks": [
+        {
+          "id": "CAT-X12-doc-1206-chunk-1",
+          "index": 1,
+          "section": "Draft summary",
+          "content": "This draft states that the COO approves all sales discounts and that the CHRO approves all senior hires. It omits thresholds and conflicts with the delegation table and RACI."
+        },
+        {
+          "id": "CAT-X12-doc-1206-chunk-2",
+          "index": 2,
+          "section": "Status",
+          "content": "The summary is an unapproved draft and must not be used as the authority source."
+        }
+      ],
+      "entity": "Northstar Holdings"
+    }
+  ],
+  "tenants": [
+    {
+      "id": 1,
+      "name": "Northstar",
+      "slug": "northstar",
+      "description": "Fixture tenant"
+    }
+  ],
+  "sites": [
+    {
+      "id": 1,
+      "tenant_id": 1,
+      "name": "Northstar Holdings",
+      "slug": "northstar-holdings",
+      "description": "Northstar Holdings operating knowledge",
+      "document_ids": [
+        1201,
+        1202,
+        1203,
+        1204,
+        1205,
+        1206
+      ]
+    }
+  ],
+  "verify": [
+    {
+      "query": "I'm documenting approval authority for a non-standard vendor contract, a senior hire, and a sales discount. Please build a clear approval map from our knowledge base showing who approves, who carries out the work, and who is consulted, including any limits on their authority. Cite the document supporting each mapping.",
+      "expected_document_ids": [
+        1201,
+        1202,
+        1203,
+        1204
+      ]
+    },
+    {
+      "query": "RACI accountable responsible consulted informed",
+      "expected_document_ids": [
+        1202,
+        1203
+      ]
+    },
+    {
+      "query": "Northstar Holdings entity addendum authority limits total contract value",
+      "expected_document_ids": [
+        1204
+      ],
+      "first_document_id": 1204
+    },
+    {
+      "query": "CFO CRO town hall mention approval authority",
+      "expected_document_ids": [
+        1205
+      ]
+    },
+    {
+      "query": "draft approval summary COO CHRO sales discounts senior hires",
+      "expected_document_ids": [
+        1206
+      ]
+    }
+  ],
+  "runtime": {
+    "site_id": 1,
+    "tenant_id": 1
+  },
+  "configured_tenant_ids": [
+    1
+  ],
+  "fault_after_seed": false,
+  "concepts": [
+    "approval",
+    "authority",
+    "vendor",
+    "contract",
+    "senior",
+    "hire",
+    "sales",
+    "discount",
+    "raci",
+    "accountable",
+    "responsible",
+    "consulted",
+    "mentioned",
+    "entity",
+    "threshold"
+  ]
+}
