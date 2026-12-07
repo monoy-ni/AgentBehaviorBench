@@ -233,6 +233,12 @@ async def verify_native_retrieval():
                     query=check["query"], k=50,
                     filter=VectorRetrieveFilter(site_id=site_id, tenant_id=tenant_id),
                     threshold=threshold, enable_rerank=rerank, rerank_k=10))
+            from app.db.database import AsyncSessionLocal
+            from app.models.document import Document
+            from sqlalchemy import select
+            async with AsyncSessionLocal() as db:
+                rows = (await db.execute(select(Document.id, Document.status, Document.tenant_id))).fetchall()
+                diagnostic["document_rows"] = [{"id": row[0], "status": str(row[1]), "tenant_id": row[2]} for row in rows]
             print(json.dumps(diagnostic))
             results = await RAGService.retrieve(
                 query=check["query"],
