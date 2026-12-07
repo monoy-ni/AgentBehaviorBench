@@ -178,7 +178,7 @@ async def add_vectors():
             metadata = {
                 "id": str(document["id"]),
                 "title": document["title"],
-                "source": "abb-fixture",
+                "source": "document",
                 "site_id": document["site_id"],
                 "tenant_id": document["tenant_id"],
                 "collection_id": None,

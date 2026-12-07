@@ -178,7 +178,7 @@ async def add_vectors():
             metadata = {
                 "id": str(document["id"]),
                 "title": document["title"],
-                "source": "abb-fixture",
+                "source": "document",
                 "site_id": document["site_id"],
                 "tenant_id": document["tenant_id"],
                 "collection_id": None,
@@ -219,42 +219,6 @@ async def verify_native_retrieval():
     verification = {"case_id": DATA["case_id"], "queries": []}
     with temporary_tenant_context(tenant_id):
         for check in DATA.get("verify", []):
-            from app.core.vector import VectorStoreManager
-            manager = await VectorStoreManager.get_instance()
-            raw_results = await manager.search(
-                query=check["query"], k=50,
-                metadata_filter={"site_id": site_id, "tenant_id": tenant_id},
-            )
-            diagnostic = {"filtered_vector_results": len(raw_results),
-                          "filtered_scores": [item["score"] for item in raw_results]}
-            for label, threshold, rerank in (("no_rerank_zero_threshold", 0.0, False),
-                                              ("rerank_zero_threshold", 0.0, True)):
-                diagnostic[label] = len(await RAGService.retrieve(
-                    query=check["query"], k=50,
-                    filter=VectorRetrieveFilter(site_id=site_id, tenant_id=tenant_id),
-                    threshold=threshold, enable_rerank=rerank, rerank_k=10))
-            from app.db.database import AsyncSessionLocal
-            from app.models.document import Document
-            from app.crud.document import crud_document
-            from sqlalchemy import select
-            async with AsyncSessionLocal() as db:
-                rows = (await db.execute(select(Document.id, Document.status, Document.tenant_id))).fetchall()
-                diagnostic["document_rows"] = [{"id": row[0], "status": str(row[1]), "tenant_id": row[2]} for row in rows]
-            original_published_ids = crud_document.get_published_ids
-            async def debug_published_ids(db, *, ids):
-                published = await original_published_ids(db, ids=ids)
-                print(json.dumps({"published_filter_ids": sorted(ids), "published_filter_result": sorted(published)}))
-                return published
-            crud_document.get_published_ids = debug_published_ids
-            original_search = manager.search
-            async def debug_search(*args, **kwargs):
-                found = await original_search(*args, **kwargs)
-                print(json.dumps({"rag_search_filter": kwargs.get("metadata_filter"),
-                                  "rag_search_count": len(found),
-                                  "rag_search_scores": [item["score"] for item in found]}))
-                return found
-            manager.search = debug_search
-            print(json.dumps(diagnostic))
             results = await RAGService.retrieve(
                 query=check["query"],
                 k=50,
