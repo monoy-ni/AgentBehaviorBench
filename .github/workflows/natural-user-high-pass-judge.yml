@@ -1,0 +1,60 @@
+name: natural-user-high-pass-judge
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_ids:
+        description: Comma-separated source run IDs in chronological order
+        required: true
+        default: "47758518072,47765325264,47765345878,47771915926,47773099250,47773690436,47773699113,47775283492"
+      case_ids:
+        description: Optional comma-separated full Case IDs to judge
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: natural-user-high-pass-judge
+  cancel-in-progress: false
+
+jobs:
+  judge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download saved Case artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_IDS: ${{ inputs.run_ids }}
+        run: |
+          index=0
+          for run_id in ${RUN_IDS//,/ }; do
+            index=$((index + 1))
+            destination="artifact-results/$(printf '%02d' "$index")-$run_id"
+            mkdir -p "$destination"
+            gh run download "$run_id" --repo "$REPO" --pattern 'natural-user-high-pass-*' --dir "$destination" || true
+          done
+      - name: Judge existing high-pass records
+        env:
+          KUMA_API_KEY: ${{ secrets.KUMA_API_KEY }}
+          ABB_LOCAL_JUDGE_BASE_URL: https://defuzex.ai/api/agentdefuze/sdk/models/deepseek
+          ABB_LOCAL_JUDGE_MODEL: deepseek-flash
+          ABB_LOCAL_JUDGE_API_KEY: ${{ secrets.KUMA_API_KEY }}
+          CASE_IDS: ${{ inputs.case_ids }}
+        run: |
+          python agent_natural_user_cases/ten_cases/high_pass_redesign/judge_existing.py artifact-results --output judge-results --case-ids "$CASE_IDS"
+      - name: Upload Judge results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: natural-user-high-pass-judge-results
+          path: judge-results/
+          if-no-files-found: warn
+          retention-days: 30
