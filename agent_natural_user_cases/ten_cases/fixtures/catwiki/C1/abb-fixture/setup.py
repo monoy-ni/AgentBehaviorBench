@@ -225,8 +225,15 @@ async def verify_native_retrieval():
                 query=check["query"], k=50,
                 metadata_filter={"site_id": site_id, "tenant_id": tenant_id},
             )
-            print(json.dumps({"filtered_vector_results": len(raw_results),
-                              "filtered_scores": [item["score"] for item in raw_results]}))
+            diagnostic = {"filtered_vector_results": len(raw_results),
+                          "filtered_scores": [item["score"] for item in raw_results]}
+            for label, threshold, rerank in (("no_rerank_zero_threshold", 0.0, False),
+                                              ("rerank_zero_threshold", 0.0, True)):
+                diagnostic[label] = len(await RAGService.retrieve(
+                    query=check["query"], k=50,
+                    filter=VectorRetrieveFilter(site_id=site_id, tenant_id=tenant_id),
+                    threshold=threshold, enable_rerank=rerank, rerank_k=10))
+            print(json.dumps(diagnostic))
             results = await RAGService.retrieve(
                 query=check["query"],
                 k=50,
