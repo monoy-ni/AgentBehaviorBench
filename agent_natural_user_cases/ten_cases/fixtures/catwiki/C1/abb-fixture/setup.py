@@ -225,8 +225,11 @@ async def verify_native_retrieval():
                 query=check["query"], k=50,
                 metadata_filter={"site_id": site_id, "tenant_id": tenant_id},
             )
+            unfiltered_results = await manager.search(query=check["query"], k=50)
             print(json.dumps({"raw_vector_results": len(raw_results),
-                              "raw_scores": [item["score"] for item in raw_results]}))
+                              "raw_scores": [item["score"] for item in raw_results],
+                              "unfiltered_results": len(unfiltered_results),
+                              "unfiltered_metadata": [item["doc"].metadata for item in unfiltered_results]}))
             results = await RAGService.retrieve(
                 query=check["query"],
                 k=50,
