@@ -16,6 +16,7 @@ import time
 from typing import Any
 import urllib.error
 import urllib.request
+from uuid import uuid4
 
 CASE_ROOT = Path(__file__).resolve().parent
 RETRYABLE = {408, 409, 425, 429, 500, 502, 503, 504}
@@ -151,7 +152,11 @@ def ask_model(payload: dict[str, Any], environ: dict[str, str]) -> dict[str, Any
     request = urllib.request.Request(
         base_url + "/chat/completions",
         data=body,
-        headers={"content-type": "application/json", "authorization": f"Bearer {api_key}"},
+        headers={
+            "content-type": "application/json",
+            "authorization": f"Bearer {api_key}",
+            "Idempotency-Key": str(uuid4()),
+        },
     )
     last_error: Exception | None = None
     for attempt in range(3):
