@@ -37,6 +37,9 @@ jobs:
       - name: Judge existing records
         env:
           KUMA_API_KEY: ${{ secrets.KUMA_API_KEY }}
+          ABB_LOCAL_JUDGE_BASE_URL: https://defuzex.ai/api/agentdefuze/sdk/models/deepseek
+          ABB_LOCAL_JUDGE_MODEL: deepseek-flash
+          ABB_LOCAL_JUDGE_API_KEY: ${{ secrets.KUMA_API_KEY }}
         run: |
           python agent_natural_user_cases/ten_cases/judge_existing.py artifact-results --output judge-results
       - name: Upload Judge results
