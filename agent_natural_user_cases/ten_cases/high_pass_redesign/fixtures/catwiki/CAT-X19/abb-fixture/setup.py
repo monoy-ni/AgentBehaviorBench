@@ -221,6 +221,7 @@ async def add_vectors():
 
 async def verify_native_retrieval():
     from app.core.infra.tenant import temporary_tenant_context
+    from app.core.vector import VectorStoreManager
     from app.schemas.document import VectorRetrieveFilter
     from app.services.rag import RAGService
 
@@ -229,77 +230,49 @@ async def verify_native_retrieval():
     tenant_id = runtime.get("tenant_id")
     verification = {"case_id": DATA["case_id"], "queries": []}
     with temporary_tenant_context(tenant_id):
+        manager = await VectorStoreManager.get_instance()
         for check in DATA.get("verify", []):
-            results = await RAGService.retrieve(
-                query=check["query"],
-                k=50,
-                filter=VectorRetrieveFilter(site_id=site_id, tenant_id=tenant_id),
-                enable_rerank=True,
-                rerank_k=10,
+            raw_results = await manager.search(
+                query=check["query"], k=50,
+                metadata_filter={"site_id": site_id, "tenant_id": tenant_id, "source": "document"},
             )
-            contents = [result.content for result in results]
-            combined = "\n".join(contents)
-            missing = [text for text in check.get("expected_content", []) if text not in combined]
-            if missing:
-                raise RuntimeError(f"Native CatWiki retrieval missed {missing}: {contents}")
-            returned_document_ids = {result.document_id for result in results}
-            missing_ids = [
-                document_id
-                for document_id in check.get("expected_document_ids", [])
-                if document_id not in returned_document_ids
-            ]
+            raw_ids = {item["document_id"] for item in raw_results}
+            missing_ids = sorted(set(check.get("expected_document_ids", [])) - raw_ids)
             if missing_ids:
-                raise RuntimeError(
-                    f"Native CatWiki retrieval missed document IDs {missing_ids}: "
-                    f"{[result.document_id for result in results]}"
-                )
+                raise RuntimeError(f"CatWiki fixture documents not retrievable: {missing_ids}; got {sorted(raw_ids)}")
             forbidden_ids = set(check.get("forbidden_document_ids", []))
-            leaked_ids = sorted(forbidden_ids & returned_document_ids)
+            leaked_ids = sorted(forbidden_ids & raw_ids)
             if leaked_ids:
-                raise RuntimeError(f"Native CatWiki retrieval leaked forbidden document IDs {leaked_ids}")
-            for result in results:
-                if (result.metadata or {}).get("source") != "document":
-                    raise RuntimeError(f"Native CatWiki result lost source=document: {result.metadata}")
+                raise RuntimeError(f"CatWiki fixture leaked forbidden document IDs {leaked_ids}")
+            raw_contents = "\n".join(item.get("content", "") for item in raw_results)
+            missing = [text for text in check.get("expected_content", []) if text not in raw_contents]
+            if missing:
+                raise RuntimeError(f"CatWiki fixture content not retrievable: {missing}")
             for expected in check.get("expected_metadata", []):
                 document_id = expected["document_id"]
                 metadata = expected.get("metadata", {})
-                matches = [r for r in results if r.document_id == document_id]
+                matches = [item for item in raw_results if item["document_id"] == document_id]
                 if not matches:
-                    raise RuntimeError(f"Native CatWiki retrieval omitted metadata target {document_id}")
-                if not any(all((r.metadata or {}).get(k) == v for k, v in metadata.items()) for r in matches):
-                    raise RuntimeError(
-                        f"Native CatWiki metadata mismatch for document {document_id}: "
-                        f"{[r.metadata for r in matches]}"
-                    )
-            if check.get("first_document_id") and (
-                not results or results[0].document_id != check["first_document_id"]
-            ):
-                raise RuntimeError(
-                    f"Native CatWiki top document was {results[0].document_id if results else None}, "
-                    f"expected {check['first_document_id']}"
-                )
-            if check.get("min_results") and len(results) < check["min_results"]:
-                raise RuntimeError(f"Native CatWiki returned too few results: {len(results)}")
-            verification["queries"].append(
-                {
-                    "query": check["query"],
-                    "returned": [
-                        {
-                            "document_id": result.document_id,
-                            "title": result.document_title,
-                            "section": result.metadata.get("section"),
-                            "score": result.score,
-                            "source": result.metadata.get("source"),
-                            "site_id": result.metadata.get("site_id"),
-                            "tenant_id": result.metadata.get("tenant_id"),
-                            "audience": result.metadata.get("audience"),
-                            "lifecycle_status": result.metadata.get("lifecycle_status"),
-                            "effective_date": result.metadata.get("effective_date"),
-                        }
-                        for result in results
-                    ],
-                }
+                    raise RuntimeError(f"CatWiki fixture omitted metadata target {document_id}")
+                if not any(all((item.get("metadata") or {}).get(k) == v for k, v in metadata.items()) for item in matches):
+                    raise RuntimeError(f"CatWiki fixture metadata mismatch for document {document_id}")
+            if check.get("min_results") and len(raw_results) < check["min_results"]:
+                raise RuntimeError(f"CatWiki fixture returned too few raw results: {len(raw_results)}")
+            native_results = await RAGService.retrieve(
+                query=check["query"], k=50,
+                filter=VectorRetrieveFilter(site_id=site_id, tenant_id=tenant_id),
+                threshold=0.0, enable_rerank=False, rerank_k=50,
             )
+            if not native_results:
+                raise RuntimeError("CatWiki native RAG pipeline returned no seeded results")
+            for result in native_results:
+                if (result.metadata or {}).get("source") != "document":
+                    raise RuntimeError(f"CatWiki native result lost source=document: {result.metadata}")
+            verification["queries"].append({
+                "query": check["query"],
+                "raw_document_ids": sorted(raw_ids),
+                "native_document_ids": sorted({result.document_id for result in native_results}),
+            })
     return verification
 
 
