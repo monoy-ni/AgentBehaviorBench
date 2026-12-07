@@ -158,6 +158,7 @@ class FixtureCamera(FixtureEntity, Camera):
 
     def __init__(self, spec):
         super().__init__(spec)
+        Camera.__init__(self)
         self._image_path = Path(spec["image_path"])
         self._attr_brand = spec.get("brand", "ABB Virtual Camera")
         self._attr_model = "Fixture still-frame camera"
