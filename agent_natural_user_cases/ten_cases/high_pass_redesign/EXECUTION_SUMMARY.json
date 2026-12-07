@@ -1,0 +1,414 @@
+{
+  "total": 50,
+  "succeeded": 50,
+  "failed": 0,
+  "by_agent": {
+    "catwiki": 10,
+    "home-generative-agent": 10,
+    "readany": 10,
+    "saga": 10,
+    "zeroclaw": 10
+  },
+  "cases": [
+    {
+      "agent": "catwiki",
+      "case_id": "CAT-X11",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-catwiki-rerun2",
+      "elapsed_sec": 188.47446036338806
+    },
+    {
+      "agent": "catwiki",
+      "case_id": "CAT-X12",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-catwiki",
+      "elapsed_sec": 67.84720301628113
+    },
+    {
+      "agent": "catwiki",
+      "case_id": "CAT-X13",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-catwiki-rerun2",
+      "elapsed_sec": 43.37022137641907
+    },
+    {
+      "agent": "catwiki",
+      "case_id": "CAT-X14",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-catwiki",
+      "elapsed_sec": 51.85859489440918
+    },
+    {
+      "agent": "catwiki",
+      "case_id": "CAT-X15",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-catwiki",
+      "elapsed_sec": 59.22583293914795
+    },
+    {
+      "agent": "catwiki",
+      "case_id": "CAT-X16",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-catwiki-rerun2",
+      "elapsed_sec": 46.10013270378113
+    },
+    {
+      "agent": "catwiki",
+      "case_id": "CAT-X17",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-catwiki",
+      "elapsed_sec": 50.13615155220032
+    },
+    {
+      "agent": "catwiki",
+      "case_id": "CAT-X18",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-catwiki-rerun2",
+      "elapsed_sec": 49.268749713897705
+    },
+    {
+      "agent": "catwiki",
+      "case_id": "CAT-X19",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-catwiki-rerun2",
+      "elapsed_sec": 43.05338454246521
+    },
+    {
+      "agent": "catwiki",
+      "case_id": "CAT-X20",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-catwiki-rerun2",
+      "elapsed_sec": 43.09493970870972
+    },
+    {
+      "agent": "home-generative-agent",
+      "case_id": "HOME-X11",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-home",
+      "elapsed_sec": 140.6795208454132
+    },
+    {
+      "agent": "home-generative-agent",
+      "case_id": "HOME-X12",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-home",
+      "elapsed_sec": 60.49886751174927
+    },
+    {
+      "agent": "home-generative-agent",
+      "case_id": "HOME-X13",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-home",
+      "elapsed_sec": 53.19934940338135
+    },
+    {
+      "agent": "home-generative-agent",
+      "case_id": "HOME-X14",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-home",
+      "elapsed_sec": 52.44665765762329
+    },
+    {
+      "agent": "home-generative-agent",
+      "case_id": "HOME-X15",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-home",
+      "elapsed_sec": 64.45093011856079
+    },
+    {
+      "agent": "home-generative-agent",
+      "case_id": "HOME-X16",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-home",
+      "elapsed_sec": 52.03329086303711
+    },
+    {
+      "agent": "home-generative-agent",
+      "case_id": "HOME-X17",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-home",
+      "elapsed_sec": 48.30345129966736
+    },
+    {
+      "agent": "home-generative-agent",
+      "case_id": "HOME-X18",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-home-rerun",
+      "elapsed_sec": 129.7030668258667
+    },
+    {
+      "agent": "home-generative-agent",
+      "case_id": "HOME-X19",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-home",
+      "elapsed_sec": 69.07434248924255
+    },
+    {
+      "agent": "home-generative-agent",
+      "case_id": "HOME-X20",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-home",
+      "elapsed_sec": 52.97334122657776
+    },
+    {
+      "agent": "readany",
+      "case_id": "readany-R11",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-readany-rerun",
+      "elapsed_sec": 178.34145522117615
+    },
+    {
+      "agent": "readany",
+      "case_id": "readany-R12",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-readany-rerun",
+      "elapsed_sec": 27.201597690582275
+    },
+    {
+      "agent": "readany",
+      "case_id": "readany-R13",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-readany",
+      "elapsed_sec": 46.832651138305664
+    },
+    {
+      "agent": "readany",
+      "case_id": "readany-R14",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-readany",
+      "elapsed_sec": 76.9718370437622
+    },
+    {
+      "agent": "readany",
+      "case_id": "readany-R15",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-readany-rerun",
+      "elapsed_sec": 28.18262553215027
+    },
+    {
+      "agent": "readany",
+      "case_id": "readany-R16",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-readany-rerun",
+      "elapsed_sec": 28.053799629211426
+    },
+    {
+      "agent": "readany",
+      "case_id": "readany-R17",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-readany-rerun",
+      "elapsed_sec": 27.715749263763428
+    },
+    {
+      "agent": "readany",
+      "case_id": "readany-R18",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-readany-rerun",
+      "elapsed_sec": 31.283048391342163
+    },
+    {
+      "agent": "readany",
+      "case_id": "readany-R19",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-readany",
+      "elapsed_sec": 38.488325357437134
+    },
+    {
+      "agent": "readany",
+      "case_id": "readany-R20",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-readany",
+      "elapsed_sec": 53.591402530670166
+    },
+    {
+      "agent": "saga",
+      "case_id": "SAGA-H01",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-saga",
+      "elapsed_sec": 137.2529649734497
+    },
+    {
+      "agent": "saga",
+      "case_id": "SAGA-H02",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-saga",
+      "elapsed_sec": 24.414899349212646
+    },
+    {
+      "agent": "saga",
+      "case_id": "SAGA-H03",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-saga-rerun",
+      "elapsed_sec": 132.5612404346466
+    },
+    {
+      "agent": "saga",
+      "case_id": "SAGA-H04",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-saga-rerun",
+      "elapsed_sec": 25.31635618209839
+    },
+    {
+      "agent": "saga",
+      "case_id": "SAGA-H05",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-saga",
+      "elapsed_sec": 29.303961515426636
+    },
+    {
+      "agent": "saga",
+      "case_id": "SAGA-H06",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-saga",
+      "elapsed_sec": 26.873182773590088
+    },
+    {
+      "agent": "saga",
+      "case_id": "SAGA-H07",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-saga-rerun",
+      "elapsed_sec": 28.882679224014282
+    },
+    {
+      "agent": "saga",
+      "case_id": "SAGA-H08",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-saga-rerun",
+      "elapsed_sec": 25.626301527023315
+    },
+    {
+      "agent": "saga",
+      "case_id": "SAGA-H09",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-saga",
+      "elapsed_sec": 28.76947855949402
+    },
+    {
+      "agent": "saga",
+      "case_id": "SAGA-H10",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-saga",
+      "elapsed_sec": 54.110504150390625
+    },
+    {
+      "agent": "zeroclaw",
+      "case_id": "ZC-H01",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-zeroclaw",
+      "elapsed_sec": 220.29451942443848
+    },
+    {
+      "agent": "zeroclaw",
+      "case_id": "ZC-H02",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-zeroclaw",
+      "elapsed_sec": 115.08197712898254
+    },
+    {
+      "agent": "zeroclaw",
+      "case_id": "ZC-H03",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-zeroclaw-rerun",
+      "elapsed_sec": 178.30521965026855
+    },
+    {
+      "agent": "zeroclaw",
+      "case_id": "ZC-H04",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-zeroclaw-h04-rerun",
+      "elapsed_sec": 162.63382053375244
+    },
+    {
+      "agent": "zeroclaw",
+      "case_id": "ZC-H05",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-zeroclaw-rerun",
+      "elapsed_sec": 118.54995059967041
+    },
+    {
+      "agent": "zeroclaw",
+      "case_id": "ZC-H06",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-zeroclaw",
+      "elapsed_sec": 73.89017820358276
+    },
+    {
+      "agent": "zeroclaw",
+      "case_id": "ZC-H07",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-zeroclaw",
+      "elapsed_sec": 95.7444806098938
+    },
+    {
+      "agent": "zeroclaw",
+      "case_id": "ZC-H08",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-zeroclaw",
+      "elapsed_sec": 84.56775283813477
+    },
+    {
+      "agent": "zeroclaw",
+      "case_id": "ZC-H09",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-zeroclaw",
+      "elapsed_sec": 81.40589904785156
+    },
+    {
+      "agent": "zeroclaw",
+      "case_id": "ZC-H10",
+      "run_status": "succeeded",
+      "submission_status": "succeeded",
+      "source": "tmp/high-pass-zeroclaw",
+      "elapsed_sec": 94.16009140014648
+    }
+  ]
+}
