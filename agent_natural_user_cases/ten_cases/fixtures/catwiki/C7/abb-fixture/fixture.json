@@ -62,7 +62,10 @@
       ]
     }
   ],
-  "runtime": {},
+  "runtime": {
+    "site_id": 1,
+    "tenant_id": 1
+  },
   "configured_tenant_ids": [],
   "fault_after_seed": false
 }
