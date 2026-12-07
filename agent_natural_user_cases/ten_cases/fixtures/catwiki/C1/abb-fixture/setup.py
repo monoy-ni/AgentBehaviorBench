@@ -235,10 +235,17 @@ async def verify_native_retrieval():
                     threshold=threshold, enable_rerank=rerank, rerank_k=10))
             from app.db.database import AsyncSessionLocal
             from app.models.document import Document
+            from app.crud.document import crud_document
             from sqlalchemy import select
             async with AsyncSessionLocal() as db:
                 rows = (await db.execute(select(Document.id, Document.status, Document.tenant_id))).fetchall()
                 diagnostic["document_rows"] = [{"id": row[0], "status": str(row[1]), "tenant_id": row[2]} for row in rows]
+            original_published_ids = crud_document.get_published_ids
+            async def debug_published_ids(db, *, ids):
+                published = await original_published_ids(db, ids=ids)
+                print(json.dumps({"published_filter_ids": sorted(ids), "published_filter_result": sorted(published)}))
+                return published
+            crud_document.get_published_ids = debug_published_ids
             print(json.dumps(diagnostic))
             results = await RAGService.retrieve(
                 query=check["query"],
