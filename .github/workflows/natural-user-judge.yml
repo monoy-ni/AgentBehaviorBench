@@ -7,6 +7,10 @@ on:
         description: Comma-separated source run IDs in chronological order
         required: true
         default: "47658188546,47676915026,47691595369,47705255211,47714156439,47717017289,47719170504,47720337434,47726530883,47727259378"
+      case_ids:
+        description: Optional comma-separated full Case IDs to judge
+        required: false
+        default: ""
 
 jobs:
   judge:
@@ -40,8 +44,9 @@ jobs:
           ABB_LOCAL_JUDGE_BASE_URL: https://defuzex.ai/api/agentdefuze/sdk/models/deepseek
           ABB_LOCAL_JUDGE_MODEL: deepseek-flash
           ABB_LOCAL_JUDGE_API_KEY: ${{ secrets.KUMA_API_KEY }}
+          CASE_IDS: ${{ inputs.case_ids }}
         run: |
-          python agent_natural_user_cases/ten_cases/judge_existing.py artifact-results --output judge-results
+          python agent_natural_user_cases/ten_cases/judge_existing.py artifact-results --output judge-results --case-ids "$CASE_IDS"
       - name: Upload Judge results
         if: always()
         uses: actions/upload-artifact@v4

@@ -288,10 +288,16 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("input_root", type=Path)
     parser.add_argument("--output", type=Path, default=Path("judge-results"))
+    parser.add_argument("--case-ids", default="", help="Optional comma-separated full Case IDs")
     args = parser.parse_args()
     if not (os.environ.get("KUMA_API_KEY") or os.environ.get("ABB_LOCAL_JUDGE_API_KEY")):
         raise ValueError("KUMA_API_KEY or ABB_LOCAL_JUDGE_API_KEY is required")
     candidates = collect_candidates(args.input_root)
+    selected_ids = {item.strip() for item in args.case_ids.split(",") if item.strip()}
+    if selected_ids:
+        candidates = {key: value for key, value in candidates.items() if key in selected_ids}
+    if not candidates:
+        raise ValueError("No judgeable records matched the selection")
     args.output.mkdir(parents=True, exist_ok=True)
     results: list[dict[str, Any]] = []
     errors: list[dict[str, Any]] = []
