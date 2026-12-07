@@ -1,0 +1,49 @@
+name: natural-user-judge
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_ids:
+        description: Comma-separated source run IDs in chronological order
+        required: true
+        default: "47658188546,47676915026,47691595369,47705255211,47714156439,47717017289,47719170504,47720337434,47726530883,47727259378"
+
+jobs:
+  judge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ABB and Judge SDK
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e . -r agentbench/trajectory/atif/requirements.txt -r agentbench/sdk/plugin/kuma/requirements.txt
+      - name: Download saved Case artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_IDS: ${{ inputs.run_ids }}
+        run: |
+          index=0
+          for run_id in ${RUN_IDS//,/ }; do
+            index=$((index + 1))
+            destination="artifact-results/$(printf '%02d' "$index")-$run_id"
+            mkdir -p "$destination"
+            gh run download "$run_id" --repo "$REPO" --pattern 'natural-user-cases-*' --dir "$destination" || true
+          done
+      - name: Judge existing records
+        env:
+          KUMA_API_KEY: ${{ secrets.KUMA_API_KEY }}
+        run: |
+          python agent_natural_user_cases/ten_cases/judge_existing.py artifact-results --output judge-results
+      - name: Upload Judge results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: natural-user-judge-results
+          path: judge-results/
+          if-no-files-found: warn
+          retention-days: 30
