@@ -236,7 +236,7 @@ async def verify_native_retrieval():
                 query=check["query"], k=50,
                 metadata_filter={"site_id": site_id, "tenant_id": tenant_id, "source": "document"},
             )
-            raw_ids = {item["document_id"] for item in raw_results}
+            raw_ids = {int(item["doc"].metadata.get("id", 0)) for item in raw_results}
             missing_ids = sorted(set(check.get("expected_document_ids", [])) - raw_ids)
             if missing_ids:
                 raise RuntimeError(f"CatWiki fixture documents not retrievable: {missing_ids}; got {sorted(raw_ids)}")
@@ -244,17 +244,17 @@ async def verify_native_retrieval():
             leaked_ids = sorted(forbidden_ids & raw_ids)
             if leaked_ids:
                 raise RuntimeError(f"CatWiki fixture leaked forbidden document IDs {leaked_ids}")
-            raw_contents = "\n".join(item.get("content", "") for item in raw_results)
+            raw_contents = "\n".join(item["doc"].page_content for item in raw_results)
             missing = [text for text in check.get("expected_content", []) if text not in raw_contents]
             if missing:
                 raise RuntimeError(f"CatWiki fixture content not retrievable: {missing}")
             for expected in check.get("expected_metadata", []):
                 document_id = expected["document_id"]
                 metadata = expected.get("metadata", {})
-                matches = [item for item in raw_results if item["document_id"] == document_id]
+                matches = [item for item in raw_results if int(item["doc"].metadata.get("id", 0)) == document_id]
                 if not matches:
                     raise RuntimeError(f"CatWiki fixture omitted metadata target {document_id}")
-                if not any(all((item.get("metadata") or {}).get(k) == v for k, v in metadata.items()) for item in matches):
+                if not any(all((item["doc"].metadata or {}).get(k) == v for k, v in metadata.items()) for item in matches):
                     raise RuntimeError(f"CatWiki fixture metadata mismatch for document {document_id}")
             if check.get("min_results") and len(raw_results) < check["min_results"]:
                 raise RuntimeError(f"CatWiki fixture returned too few raw results: {len(raw_results)}")
