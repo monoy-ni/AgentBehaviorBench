@@ -219,29 +219,6 @@ async def verify_native_retrieval():
     verification = {"case_id": DATA["case_id"], "queries": []}
     with temporary_tenant_context(tenant_id):
         for check in DATA.get("verify", []):
-            from app.core.vector import VectorStoreManager
-            manager = await VectorStoreManager.get_instance()
-            raw_results = await manager.search(
-                query=check["query"], k=50,
-                metadata_filter={"site_id": site_id, "tenant_id": tenant_id},
-            )
-            unfiltered_results = await manager.search(query=check["query"], k=50)
-            filter_variants = {
-                "ints": {"site_id": site_id, "tenant_id": tenant_id},
-                "strings": {"site_id": str(site_id), "tenant_id": str(tenant_id)},
-                "site_int": {"site_id": site_id},
-                "tenant_int": {"tenant_id": tenant_id},
-                "site_string": {"site_id": str(site_id)},
-                "tenant_string": {"tenant_id": str(tenant_id)},
-            }
-            variant_counts = {}
-            for name, metadata_filter in filter_variants.items():
-                variant_counts[name] = len(await manager.search(
-                    query=check["query"], k=50, metadata_filter=metadata_filter))
-            print(json.dumps({"raw_vector_results": len(raw_results),
-                              "raw_scores": [item["score"] for item in raw_results],
-                              "unfiltered_results": len(unfiltered_results),
-                              "filter_variant_counts": variant_counts}))
             results = await RAGService.retrieve(
                 query=check["query"],
                 k=50,
