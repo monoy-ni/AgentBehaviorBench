@@ -24,13 +24,20 @@ def main() -> int:
     parser.add_argument("--output", type=Path, default=ROOT / "results" / "reproduce-78-review" / "applied")
     args = parser.parse_args()
     review = load(args.review)
+    case_dirs = {}
+    for summary_path in args.artifact_root.rglob("reproduction_summary.json"):
+        summary = load(summary_path)
+        if summary.get("case_id"):
+            case_dirs[summary["case_id"]] = summary_path.parent
     applied = []
     for case_id, decision in review.get("decisions", {}).items():
         if decision.get("action") not in {"confirm", "edit"}:
             continue
         attempt = int(decision.get("attempt", 1))
-        case_dir = args.artifact_root / case_id / f"attempt-{attempt}"
-        trajectories = sorted(case_dir.rglob("trajectory.atif.json"))
+        case_dir = case_dirs.get(case_id)
+        if case_dir is None:
+            raise ValueError(f"{case_id}: reproduction artifact not found")
+        trajectories = sorted((case_dir / f"attempt-{attempt}").rglob("trajectory.atif.json"))
         if not trajectories:
             raise ValueError(f"{case_id} attempt {attempt}: no trajectory")
         trajectory_path = trajectories[0]

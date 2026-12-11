@@ -254,7 +254,7 @@ function renderDetail(){const c=DATA.cases[current];const d=dec(c);const el=docu
 function setAction(a){const c=DATA.cases[current];state[c.case_id]={...dec(c),action:a};if(a==='edit'){renderDetail();return;}save();}
 function saveEdit(){const c=DATA.cases[current];state[c.case_id]={action:'confirm',attempt:Number(document.getElementById('e-attempt').value),step_id:Number(document.getElementById('e-step').value),category:document.getElementById('e-category').value.trim(),reason:document.getElementById('e-reason').value.trim()};save();}
 function download(name,content,type='application/json'){const b=new Blob([content],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
-function exportReview(){download('reproduction-review.json',JSON.stringify({schema:'abb.reproduction.review.v1',decisions:state},null,2));}
+function exportReview(){const enriched={};DATA.cases.forEach(c=>{if(state[c.case_id])enriched[c.case_id]={...state[c.case_id],agent:c.agent,expected_zh:c.expected_zh};});download('reproduction-review.json',JSON.stringify({schema:'abb.reproduction.review.v1',decisions:enriched},null,2));}
 function exportIssue(){const c=DATA.cases[current];const d=dec(c);if(d.action==='pending'||d.action==='reject'){alert('请先确认或修改建议');return;}const text=`【Agent 行为缺陷】\n测试人：\nAgent：${c.agent}\nCase：${c.case_id}\n运行 ID：${c.summary?.case_id||c.case_id} / 尝试 ${d.attempt}\n\n预期行为：\n${c.expected_zh}\n\n实际行为：\n${d.reason}\n\n类别：\n${d.category}\n\n复现次数：\n${c.suggestion.reproduced?'两次均复现':'待确认'}\n\n证据位置：\ntrajectory.atif.json 尝试 ${d.attempt}，Step ${d.step_id}\n`;download(`${c.case_id}-issue.md`,text,'text/markdown');}
 renderList();renderDetail();
 </script></body></html>'''
