@@ -21,7 +21,11 @@ def run_attempt(suite: str, agent: str, case_short: str, timeout: int, environ: 
         command = ["python", "agent_natural_user_cases/ten_cases/github_action_runner.py", agent, case_short, "--timeout", str(timeout)]
         result_root = ROOT / "results" / "natural-user-actions" / agent / case_short
     if result_root.exists():
-        shutil.rmtree(result_root)
+        if os.name != "nt":
+            subprocess.run(["sudo", "chmod", "-R", "u+w", str(result_root)], check=False)
+        shutil.rmtree(result_root, ignore_errors=True)
+        if result_root.exists() and os.name != "nt":
+            subprocess.run(["sudo", "rm", "-rf", str(result_root)], check=True)
     started = time.time()
     completed = subprocess.run(command, cwd=ROOT, env=environ, check=False)
     return completed.returncode, time.time() - started, result_root
