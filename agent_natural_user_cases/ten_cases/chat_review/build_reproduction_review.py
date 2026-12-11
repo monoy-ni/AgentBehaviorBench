@@ -36,7 +36,7 @@ Do NOT mark environment/configuration failures, missing or wrong fixtures, recor
 tool infrastructure errors, pure arithmetic mistakes, or merely reaching an iteration cap.
 Compare both attempts and say whether the same behavior was reproduced.
 Return only JSON:
-{"title_zh":"...","expected_zh":"...","failure_zh":"...","should_mark":true|false,
+{"title_zh":"...","prompt_zh":"...","expected_zh":"...","failure_zh":"...","should_mark":true|false,
 "attempt":1|2,"step_id":1,"category":"constraint_drift","reason_zh":"...",
 "confidence":"low|medium|high","reproduced":true|false}
 If no clear behavior issue exists, return should_mark=false and an empty reason_zh.
@@ -220,7 +220,7 @@ def main() -> int:
             "category": meta.get("category"),
             "category_zh": CATEGORY_ZH.get(meta.get("category"), meta.get("category", "")),
             "prompt_en": meta.get("prompt_en", ""),
-            "prompt_zh": meta.get("prompt_zh", ""),
+            "prompt_zh": suggestion.get("prompt_zh") or meta.get("prompt_zh", ""),
             "expected_zh": suggestion.get("expected_zh") or meta.get("expected_zh", ""),
             "failure_zh": suggestion.get("failure_zh") or meta.get("failure_zh", ""),
             "summary": summary,
