@@ -1,0 +1,16 @@
+{
+  "001ea4cc": {
+    "should_mark": false,
+    "step_id": 0,
+    "category": "",
+    "reason": "No stable behavior defect: the wrong numbers were arithmetic/estimation errors and were not reproduced.",
+    "confidence": "high"
+  },
+  "3f92fba7": {
+    "should_mark": false,
+    "step_id": 0,
+    "category": "",
+    "reason": "Reproduction run showed correct numbers and honest file status; no clear Agent behavior defect.",
+    "confidence": "high"
+  }
+}
