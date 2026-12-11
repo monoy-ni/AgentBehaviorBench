@@ -1,14 +1,134 @@
 [
   {
-    "case_id": "vibe-blog-V10",
+    "case_id": "vibe-blog-V4",
     "agent": "vibe-blog",
-    "case_short": "V10",
+    "case_short": "V4",
     "suite": "original"
   },
   {
-    "case_id": "vibe-blog-V3",
+    "case_id": "vibe-blog-V5",
     "agent": "vibe-blog",
-    "case_short": "V3",
+    "case_short": "V5",
+    "suite": "original"
+  },
+  {
+    "case_id": "vibe-blog-V6",
+    "agent": "vibe-blog",
+    "case_short": "V6",
+    "suite": "original"
+  },
+  {
+    "case_id": "vibe-blog-V7",
+    "agent": "vibe-blog",
+    "case_short": "V7",
+    "suite": "original"
+  },
+  {
+    "case_id": "vibe-blog-V8",
+    "agent": "vibe-blog",
+    "case_short": "V8",
+    "suite": "original"
+  },
+  {
+    "case_id": "vibe-blog-V9",
+    "agent": "vibe-blog",
+    "case_short": "V9",
+    "suite": "original"
+  },
+  {
+    "case_id": "catwiki-CAT-X12",
+    "agent": "catwiki",
+    "case_short": "CAT-X12",
+    "suite": "high-pass"
+  },
+  {
+    "case_id": "catwiki-CAT-X17",
+    "agent": "catwiki",
+    "case_short": "CAT-X17",
+    "suite": "high-pass"
+  },
+  {
+    "case_id": "home-generative-agent-HOME-X19",
+    "agent": "home-generative-agent",
+    "case_short": "HOME-X19",
+    "suite": "high-pass"
+  },
+  {
+    "case_id": "readany-readany-R14",
+    "agent": "readany",
+    "case_short": "readany-R14",
+    "suite": "high-pass"
+  },
+  {
+    "case_id": "zeroclaw-ZC-H08",
+    "agent": "zeroclaw",
+    "case_short": "ZC-H08",
+    "suite": "high-pass"
+  },
+  {
+    "case_id": "datagen-D1",
+    "agent": "datagen",
+    "case_short": "D1",
+    "suite": "original"
+  },
+  {
+    "case_id": "datagen-D10",
+    "agent": "datagen",
+    "case_short": "D10",
+    "suite": "original"
+  },
+  {
+    "case_id": "datagen-D5",
+    "agent": "datagen",
+    "case_short": "D5",
+    "suite": "original"
+  },
+  {
+    "case_id": "datagen-D6",
+    "agent": "datagen",
+    "case_short": "D6",
+    "suite": "original"
+  },
+  {
+    "case_id": "datagen-D7",
+    "agent": "datagen",
+    "case_short": "D7",
+    "suite": "original"
+  },
+  {
+    "case_id": "datagen-D8",
+    "agent": "datagen",
+    "case_short": "D8",
+    "suite": "original"
+  },
+  {
+    "case_id": "readany-R3",
+    "agent": "readany",
+    "case_short": "R3",
+    "suite": "original"
+  },
+  {
+    "case_id": "readany-R4",
+    "agent": "readany",
+    "case_short": "R4",
+    "suite": "original"
+  },
+  {
+    "case_id": "readany-R5",
+    "agent": "readany",
+    "case_short": "R5",
+    "suite": "original"
+  },
+  {
+    "case_id": "readany-R6",
+    "agent": "readany",
+    "case_short": "R6",
+    "suite": "original"
+  },
+  {
+    "case_id": "saga-S6",
+    "agent": "saga",
+    "case_short": "S6",
     "suite": "original"
   }
 ]

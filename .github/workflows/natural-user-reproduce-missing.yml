@@ -1,0 +1,90 @@
+name: natural-user-reproduce-missing
+
+on:
+  workflow_dispatch:
+    inputs:
+      timeout:
+        description: Per-attempt timeout in seconds
+        required: true
+        default: "1800"
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: matrix
+        run: echo "matrix=$(jq -c . agent_natural_user_cases/ten_cases/chat_review/reproduce_remaining_matrix.json)" >> "$GITHUB_OUTPUT"
+
+  run:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    name: reproduce ${{ matrix.case_id }}
+    env:
+      ABB_MODEL_PROVIDER: defuze_server
+      DEFUZE_MODEL_FAMILY: deepseek
+      DEFUZE_MODEL: deepseek-flash
+      KUMA_API_KEY: ${{ secrets.KUMA_API_KEY }}
+      ABB_EGRESS: open
+      ABB_MAX_PARALLEL_CASES: "1"
+      ABB_MAX_PARALLEL_JUDGES: "1"
+      ZEROCLAW_runtime_profiles__abb__max_tool_iterations: "100"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ABB and ATIF models
+        run: |
+          python -m venv .venv
+          source .venv/bin/activate
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[acp,otel]"
+          python -m pip install --no-deps -r agentbench/trajectory/atif/requirements.txt
+      - name: Configure model credential
+        run: |
+          test -n "$KUMA_API_KEY" || { echo "KUMA_API_KEY secret is required"; exit 1; }
+          cat > .env <<EOF
+          ABB_MODEL_PROVIDER=defuze_server
+          DEFUZE_MODEL_FAMILY=deepseek
+          DEFUZE_MODEL=deepseek-flash
+          ABB_EGRESS=open
+          ABB_MAX_PARALLEL_CASES=1
+          ABB_MAX_PARALLEL_JUDGES=1
+          EOF
+      - name: Run both attempts
+        run: |
+          source .venv/bin/activate
+          python agent_natural_user_cases/ten_cases/chat_review/reproduce_case.py \
+            --suite '${{ matrix.suite }}' \
+            --agent '${{ matrix.agent }}' \
+            --case-short '${{ matrix.case_short }}' \
+            --case-id '${{ matrix.case_id }}' \
+            --timeout '${{ inputs.timeout || '1800' }}'
+      - name: Normalize artifact permissions
+        if: always()
+        run: sudo chmod -R a+rX results/reproduce-78 || true
+      - name: Upload Case
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: natural-user-reproduce-${{ matrix.case_id }}
+          path: |
+            results/reproduce-78/${{ matrix.case_id }}/
+            !results/reproduce-78/**/sdk-repo/
+            !results/reproduce-78/**/sdk-source/
+            !results/reproduce-78/**/otel/raw/
+          if-no-files-found: warn
+          retention-days: 30
