@@ -3,6 +3,10 @@ name: natural-user-reproduce-missing
 on:
   workflow_dispatch:
     inputs:
+      matrix_file:
+        description: Repository path to a JSON matrix
+        required: false
+        default: agent_natural_user_cases/ten_cases/chat_review/reproduce_remaining_matrix.json
       timeout:
         description: Per-attempt timeout in seconds
         required: true
@@ -20,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: matrix
-        run: echo "matrix=$(jq -c . agent_natural_user_cases/ten_cases/chat_review/reproduce_remaining_matrix.json)" >> "$GITHUB_OUTPUT"
+        run: echo "matrix=$(jq -c . '${{ inputs.matrix_file }}')" >> "$GITHUB_OUTPUT"
 
   run:
     needs: prepare

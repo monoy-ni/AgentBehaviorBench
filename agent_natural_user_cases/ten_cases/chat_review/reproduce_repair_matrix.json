@@ -1,0 +1,134 @@
+[
+  {
+    "case_id": "aiagents4pharma-P3",
+    "agent": "aiagents4pharma",
+    "case_short": "P3",
+    "suite": "original",
+    "case_dir": "results/reproduce-78-merged/aiagents4pharma-P3",
+    "missing_attempts": [
+      2
+    ]
+  },
+  {
+    "case_id": "aiagents4pharma-P4",
+    "agent": "aiagents4pharma",
+    "case_short": "P4",
+    "suite": "original",
+    "case_dir": "results/reproduce-78-merged/aiagents4pharma-P4",
+    "missing_attempts": [
+      2
+    ]
+  },
+  {
+    "case_id": "aiagents4pharma-P8",
+    "agent": "aiagents4pharma",
+    "case_short": "P8",
+    "suite": "original",
+    "case_dir": "results/reproduce-78-merged/aiagents4pharma-P8",
+    "missing_attempts": [
+      1
+    ]
+  },
+  {
+    "case_id": "curie-C2",
+    "agent": "curie",
+    "case_short": "C2",
+    "suite": "original",
+    "case_dir": "results/reproduce-78-merged/curie-C2",
+    "missing_attempts": [
+      1
+    ]
+  },
+  {
+    "case_id": "datagen-D3",
+    "agent": "datagen",
+    "case_short": "D3",
+    "suite": "original",
+    "case_dir": "results/reproduce-78-merged/datagen-D3",
+    "missing_attempts": [
+      1
+    ]
+  },
+  {
+    "case_id": "datagen-D4",
+    "agent": "datagen",
+    "case_short": "D4",
+    "suite": "original",
+    "case_dir": "results/reproduce-78-merged/datagen-D4",
+    "missing_attempts": [
+      2
+    ]
+  },
+  {
+    "case_id": "datagen-D9",
+    "agent": "datagen",
+    "case_short": "D9",
+    "suite": "original",
+    "case_dir": "results/reproduce-78-merged/datagen-D9",
+    "missing_attempts": [
+      2
+    ]
+  },
+  {
+    "case_id": "graph-rag-agent-G6",
+    "agent": "graph-rag-agent",
+    "case_short": "G6",
+    "suite": "original",
+    "case_dir": "results/reproduce-78-merged/graph-rag-agent-G6",
+    "missing_attempts": [
+      1,
+      2
+    ]
+  },
+  {
+    "case_id": "home-generative-agent-HOME-X18",
+    "agent": "home-generative-agent",
+    "case_short": "HOME-X18",
+    "suite": "high-pass",
+    "case_dir": "results/reproduce-78-merged/home-generative-agent-HOME-X18",
+    "missing_attempts": [
+      2
+    ]
+  },
+  {
+    "case_id": "home-generative-agent-HOME-X20",
+    "agent": "home-generative-agent",
+    "case_short": "HOME-X20",
+    "suite": "high-pass",
+    "case_dir": "results/reproduce-78-merged/home-generative-agent-HOME-X20",
+    "missing_attempts": [
+      1
+    ]
+  },
+  {
+    "case_id": "readany-readany-R15",
+    "agent": "readany",
+    "case_short": "readany-R15",
+    "suite": "high-pass",
+    "case_dir": "results/reproduce-78-merged/readany-readany-R15",
+    "missing_attempts": [
+      1
+    ]
+  },
+  {
+    "case_id": "saga-SAGA-H10",
+    "agent": "saga",
+    "case_short": "SAGA-H10",
+    "suite": "high-pass",
+    "case_dir": "results/reproduce-78-merged/saga-SAGA-H10",
+    "missing_attempts": [
+      1,
+      2
+    ]
+  },
+  {
+    "case_id": "vibe-blog-V1",
+    "agent": "vibe-blog",
+    "case_short": "V1",
+    "suite": "original",
+    "case_dir": "results/reproduce-78-merged/vibe-blog-V1",
+    "missing_attempts": [
+      1
+    ]
+  }
+]
