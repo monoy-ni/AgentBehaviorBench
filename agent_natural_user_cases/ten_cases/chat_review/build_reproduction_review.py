@@ -81,12 +81,15 @@ def catalog() -> dict[str, dict]:
             "expected_en": "", "failure_en": "", **parse_cn_doc(item["agent"], item["case_id"]),
         }
     for item in load(CASE_ROOT / "high_pass_redesign" / "REDESIGN_CASES.json"):
-        rows[item["case_id"]] = {
-            "case_id": item["case_id"], "agent": item["agent"], "title": item["title"],
+        agent_id = AGENT_ID.get(item["agent"], item["agent"])
+        value = {
+            "case_id": item["case_id"], "agent": agent_id, "title": item["title"],
             "category": item["category"], "prompt_en": item["prompt_en"], "prompt_zh": item["prompt_zh"],
             "expected_en": item["expected_process"], "failure_en": item["failure_signals"],
             "expected_zh": item["expected_process"], "failure_zh": item["failure_signals"],
         }
+        rows[item["case_id"]] = value
+        rows[f"{agent_id}-{item['case_id']}"] = value
     return rows
 
 
