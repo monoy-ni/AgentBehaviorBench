@@ -39,11 +39,14 @@ jobs:
         with:
           pattern: natural-user-reproduce-*
           run-id: ${{ inputs.source_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
           merge-multiple: false
           path: source-artifacts
       - id: scan
         name: Find incomplete reproduction attempts
         run: |
+          python agent_natural_user_cases/ten_cases/chat_review/build_reproduction_matrix.py > /dev/null
           python agent_natural_user_cases/ten_cases/chat_review/find_incomplete_reproduction.py source-artifacts --output incomplete.json > /dev/null
           echo "matrix=$(jq -c .incomplete incomplete.json)" >> "$GITHUB_OUTPUT"
           if [ "$(jq .count incomplete.json)" -gt 0 ]; then echo "has_work=true" >> "$GITHUB_OUTPUT"; else echo "has_work=false" >> "$GITHUB_OUTPUT"; fi
@@ -77,6 +80,8 @@ jobs:
         with:
           name: natural-user-reproduce-${{ matrix.case_id }}
           run-id: ${{ inputs.source_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
           path: case-artifact
       - name: Install ABB and ATIF models
         run: |
@@ -139,6 +144,8 @@ jobs:
         with:
           pattern: natural-user-reproduce-*
           run-id: ${{ inputs.source_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
           merge-multiple: false
           path: source-artifacts
       - uses: actions/download-artifact@v4
@@ -153,6 +160,7 @@ jobs:
           python agent_natural_user_cases/ten_cases/chat_review/merge_reproduction_artifacts.py source-artifacts repair-artifacts merged-artifacts
       - name: Build Chinese HTML review page
         run: |
+          python agent_natural_user_cases/ten_cases/chat_review/build_reproduction_matrix.py > /dev/null
           python agent_natural_user_cases/ten_cases/chat_review/build_reproduction_review.py merged-artifacts --output review-output
       - name: Upload review page
         if: always()
