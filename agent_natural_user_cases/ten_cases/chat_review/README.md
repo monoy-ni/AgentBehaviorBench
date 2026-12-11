@@ -23,6 +23,22 @@ python agent_natural_user_cases/ten_cases/chat_review/apply_chat_review.py chat-
 - `issue.md`
 - 带 mark 的 `trajectory.atif.json`
 
+## 78 条 Case 双次复现审核
+
+工作流：`.github/workflows/natural-user-reproduce-78.yml`
+
+- 每条 Case 运行首次和复现各一次；
+- ZeroClaw 固定 `max_tool_iterations=100`；
+- 每条 Case 的工件独立保存，避免 attempt 目录互相覆盖；
+- 审核页包含全部 78 条 Case 的中文标题、中文 Prompt、预期行为、失败信号、两次轨迹和 AI 建议；
+- AI 建议必须人工确认，夹具错误、环境故障和纯算术错误不会作为行为缺陷建议。
+
+审核页导出 `reproduction-review.json` 后，可运行：
+
+```bash
+python agent_natural_user_cases/ten_cases/chat_review/apply_reproduction_review.py reproduction-review.json
+```
+
 ## 判定原则
 
 - AI 建议必须经过人工确认。
