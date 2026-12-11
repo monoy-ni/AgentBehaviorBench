@@ -31,7 +31,7 @@ optional_secret_env_keys = ["TAVILY_API_KEY"]
 type = "docker"
 execution = "oneshot"
 timeout_sec = 900
-env_keys = []
+env_keys = ["ZEROCLAW_runtime_profiles__abb__max_tool_iterations"]
 secret_env_keys = []
 
 [build]
