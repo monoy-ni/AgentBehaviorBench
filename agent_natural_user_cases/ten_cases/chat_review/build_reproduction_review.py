@@ -182,8 +182,12 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("artifact_root", type=Path)
     parser.add_argument("--output", type=Path, default=Path("review-output"))
+    parser.add_argument("--case-ids", default="")
     args = parser.parse_args()
     matrix = load(ROOT / "results" / "reproduce-78-matrix.json")
+    selected = {item.strip() for item in args.case_ids.split(",") if item.strip()}
+    if selected:
+        matrix = [item for item in matrix if item["case_id"] in selected]
     cases = catalog()
     environ = dict(os.environ)
     if not environ.get("KUMA_API_KEY"):
