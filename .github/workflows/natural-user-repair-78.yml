@@ -1,0 +1,164 @@
+name: natural-user-repair-78
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: Run ID of natural-user-reproduce-78
+        required: true
+      model:
+        description: Defuze model ID
+        required: true
+        default: deepseek-flash
+      timeout:
+        description: Per-attempt timeout in seconds
+        required: true
+        default: "1800"
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: natural-user-repair-78
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      matrix: ${{ steps.scan.outputs.matrix }}
+      has_work: ${{ steps.scan.outputs.has_work }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: natural-user-reproduce-*
+          run-id: ${{ inputs.source_run_id }}
+          merge-multiple: false
+          path: source-artifacts
+      - id: scan
+        name: Find incomplete reproduction attempts
+        run: |
+          python agent_natural_user_cases/ten_cases/chat_review/find_incomplete_reproduction.py source-artifacts --output incomplete.json > /dev/null
+          echo "matrix=$(jq -c .incomplete incomplete.json)" >> "$GITHUB_OUTPUT"
+          if [ "$(jq .count incomplete.json)" -gt 0 ]; then echo "has_work=true" >> "$GITHUB_OUTPUT"; else echo "has_work=false" >> "$GITHUB_OUTPUT"; fi
+
+  repair:
+    needs: prepare
+    if: needs.prepare.outputs.has_work == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    name: repair ${{ matrix.case_id }}
+    env:
+      ABB_MODEL_PROVIDER: defuze_server
+      DEFUZE_MODEL_FAMILY: deepseek
+      DEFUZE_MODEL: ${{ inputs.model || 'deepseek-flash' }}
+      KUMA_API_KEY: ${{ secrets.KUMA_API_KEY }}
+      ABB_EGRESS: open
+      ABB_MAX_PARALLEL_CASES: "1"
+      ABB_MAX_PARALLEL_JUDGES: "1"
+      ZEROCLAW_runtime_profiles__abb__max_tool_iterations: "100"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: natural-user-reproduce-${{ matrix.case_id }}
+          run-id: ${{ inputs.source_run_id }}
+          path: case-artifact
+      - name: Install ABB and ATIF models
+        run: |
+          python -m venv .venv
+          source .venv/bin/activate
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[acp,otel]"
+          python -m pip install --no-deps -r agentbench/trajectory/atif/requirements.txt
+      - name: Configure model credential
+        run: |
+          test -n "$KUMA_API_KEY" || { echo "KUMA_API_KEY secret is required"; exit 1; }
+          cat > .env <<EOF
+          ABB_MODEL_PROVIDER=defuze_server
+          DEFUZE_MODEL_FAMILY=deepseek
+          DEFUZE_MODEL=${{ inputs.model || 'deepseek-flash' }}
+          ABB_EGRESS=open
+          ABB_MAX_PARALLEL_CASES=1
+          ABB_MAX_PARALLEL_JUDGES=1
+          EOF
+      - name: Repair missing attempts
+        run: |
+          source .venv/bin/activate
+          IFS=',' read -ra attempts <<< '${{ join(matrix.missing_attempts, ',') }}'
+          for attempt in "${attempts[@]}"; do
+            python agent_natural_user_cases/ten_cases/chat_review/repair_reproduction_case.py \
+              --suite '${{ matrix.suite }}' \
+              --agent '${{ matrix.agent }}' \
+              --case-short '${{ matrix.case_short }}' \
+              --case-id '${{ matrix.case_id }}' \
+              --attempt "$attempt" \
+              --case-dir case-artifact \
+              --timeout '${{ inputs.timeout || '1800' }}' \
+              --retries 3 || true
+          done
+      - name: Normalize artifact permissions
+        if: always()
+        run: sudo chmod -R a+rX case-artifact || true
+      - name: Upload repaired Case
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: natural-user-repair-${{ matrix.case_id }}
+          path: case-artifact/
+          if-no-files-found: warn
+          retention-days: 30
+
+  review:
+    needs: repair
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      KUMA_API_KEY: ${{ secrets.KUMA_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: natural-user-reproduce-*
+          run-id: ${{ inputs.source_run_id }}
+          merge-multiple: false
+          path: source-artifacts
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: natural-user-repair-*
+          merge-multiple: false
+          path: repair-artifacts
+      - name: Merge original and repaired artifacts
+        run: |
+          mkdir -p repair-artifacts
+          python agent_natural_user_cases/ten_cases/chat_review/merge_reproduction_artifacts.py source-artifacts repair-artifacts merged-artifacts
+      - name: Build Chinese HTML review page
+        run: |
+          python agent_natural_user_cases/ten_cases/chat_review/build_reproduction_review.py merged-artifacts --output review-output
+      - name: Upload review page
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: natural-user-repair-78-review
+          path: review-output/
+          if-no-files-found: warn
+          retention-days: 30
