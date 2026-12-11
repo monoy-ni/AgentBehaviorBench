@@ -20,6 +20,8 @@ def run_attempt(suite: str, agent: str, case_short: str, timeout: int, environ: 
     else:
         command = ["python", "agent_natural_user_cases/ten_cases/github_action_runner.py", agent, case_short, "--timeout", str(timeout)]
         result_root = ROOT / "results" / "natural-user-actions" / agent / case_short
+    if result_root.exists():
+        shutil.rmtree(result_root)
     started = time.time()
     completed = subprocess.run(command, cwd=ROOT, env=environ, check=False)
     return completed.returncode, time.time() - started, result_root
