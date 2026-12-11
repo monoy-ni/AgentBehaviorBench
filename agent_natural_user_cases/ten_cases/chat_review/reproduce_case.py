@@ -68,6 +68,8 @@ def main() -> int:
         returncode, elapsed, source = run_attempt(args.suite, args.agent, args.case_short, args.timeout, environ)
         target = destination / f"attempt-{index}"
         if source.is_dir():
+            if os.name != "nt":
+                subprocess.run(["sudo", "chmod", "-R", "a+rX", str(source)], check=False)
             shutil.copytree(source, target)
         else:
             target.mkdir()
