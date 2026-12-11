@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import re
 import time
+import urllib.error
 import urllib.request
 from uuid import uuid4
 
@@ -113,20 +114,36 @@ def ask_model(payload: dict, environ: dict[str, str]) -> dict:
         "model": "deepseek-flash", "temperature": 0, "max_tokens": 1600,
         "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}],
     }, ensure_ascii=False).encode("utf-8")
-    request = urllib.request.Request(
-        "https://defuzex.ai/api/agentdefuze/sdk/models/deepseek/chat/completions",
-        data=body,
-        headers={"content-type": "application/json", "authorization": f"Bearer {key}", "Idempotency-Key": str(uuid4())},
-    )
-    with urllib.request.urlopen(request, timeout=120) as response:
-        data = json.load(response)
-    content = data["choices"][0]["message"].get("content") or ""
-    start, end = content.find("{"), content.rfind("}")
-    if start < 0 or end <= start:
-        raise ValueError("Judge reply contains no JSON object")
-    value = json.loads(content[start:end + 1])
-    value["should_mark"] = bool(value.get("should_mark"))
-    return value
+    last_error = None
+    for attempt in range(3):
+        request = urllib.request.Request(
+            "https://defuzex.ai/api/agentdefuze/sdk/models/deepseek/chat/completions",
+            data=body,
+            headers={"content-type": "application/json", "authorization": f"Bearer {key}", "Idempotency-Key": str(uuid4())},
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=120) as response:
+                data = json.load(response)
+            content = data["choices"][0]["message"].get("content") or ""
+            start, end = content.find("{"), content.rfind("}")
+            if start < 0 or end <= start:
+                raise ValueError("Judge reply contains no JSON object")
+            value = json.loads(content[start:end + 1])
+            value["should_mark"] = bool(value.get("should_mark"))
+            return value
+        except urllib.error.HTTPError as exc:
+            last_error = exc
+            if attempt < 2 and exc.code in {408, 409, 425, 429, 500, 502, 503, 504}:
+                time.sleep(3 + attempt * 4)
+                continue
+            raise
+        except OSError as exc:
+            last_error = exc
+            if attempt < 2:
+                time.sleep(3 + attempt * 4)
+                continue
+            raise
+    raise RuntimeError(f"Judge request failed: {last_error}")
 
 
 def attempt_info(case_dir: Path, index: int) -> dict:
