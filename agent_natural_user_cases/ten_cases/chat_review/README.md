@@ -33,6 +33,19 @@ python agent_natural_user_cases/ten_cases/chat_review/apply_chat_review.py chat-
 - 审核页包含全部 78 条 Case 的中文标题、中文 Prompt、预期行为、失败信号、两次轨迹和 AI 建议；
 - AI 建议必须人工确认，夹具错误、环境故障和纯算术错误不会作为行为缺陷建议。
 
+如果首次或复现运行因瞬时网络/环境问题没有生成轨迹，可运行修复工作流：
+
+```text
+natural-user-repair-78.yml
+source_run_id = 主复现工作流的 Run ID
+```
+
+修复工作流会：
+- 找出少于两条有效轨迹的 Case；
+- 对缺失的尝试最多重跑 3 次；
+- 合并原始与修复工件；
+- 重新生成包含全部 78 条 Case 的中文审核页。
+
 审核页导出 `reproduction-review.json` 后，可运行：
 
 ```bash
