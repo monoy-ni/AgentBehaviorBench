@@ -1,0 +1,135 @@
+name: natural-user-reproduce-78
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Defuze model ID
+        required: true
+        default: deepseek-flash
+      timeout:
+        description: Per-attempt timeout in seconds
+        required: true
+        default: "1800"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: natural-user-reproduce-78
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: matrix
+        name: Build 78-Case matrix
+        run: |
+          python agent_natural_user_cases/ten_cases/chat_review/build_reproduction_matrix.py > /dev/null
+          echo "matrix=$(jq -c . results/reproduce-78-matrix.json)" >> "$GITHUB_OUTPUT"
+
+  run:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    name: reproduce ${{ matrix.case_id }}
+    env:
+      ABB_MODEL_PROVIDER: defuze_server
+      DEFUZE_MODEL_FAMILY: deepseek
+      DEFUZE_MODEL: ${{ inputs.model || 'deepseek-flash' }}
+      KUMA_API_KEY: ${{ secrets.KUMA_API_KEY }}
+      ABB_EGRESS: open
+      ABB_MAX_PARALLEL_CASES: "1"
+      ABB_MAX_PARALLEL_JUDGES: "1"
+      ZEROCLAW_runtime_profiles__abb__max_tool_iterations: "100"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ABB and ATIF models
+        run: |
+          python -m venv .venv
+          source .venv/bin/activate
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[acp,otel]"
+          python -m pip install --no-deps -r agentbench/trajectory/atif/requirements.txt
+          agentbench --help >/dev/null
+      - name: Configure model credential
+        run: |
+          test -n "$KUMA_API_KEY" || { echo "KUMA_API_KEY secret is required"; exit 1; }
+          cat > .env <<EOF
+          ABB_MODEL_PROVIDER=defuze_server
+          DEFUZE_MODEL_FAMILY=deepseek
+          DEFUZE_MODEL=${{ inputs.model || 'deepseek-flash' }}
+          ABB_EGRESS=open
+          ABB_MAX_PARALLEL_CASES=1
+          ABB_MAX_PARALLEL_JUDGES=1
+          EOF
+      - name: Run initial attempt and reproduction
+        run: |
+          source .venv/bin/activate
+          python agent_natural_user_cases/ten_cases/chat_review/reproduce_case.py \
+            --suite '${{ matrix.suite }}' \
+            --agent '${{ matrix.agent }}' \
+            --case-short '${{ matrix.case_short }}' \
+            --case-id '${{ matrix.case_id }}' \
+            --timeout '${{ inputs.timeout || '1800' }}'
+      - name: Normalize artifact permissions
+        if: always()
+        run: sudo chmod -R a+rX results/reproduce-78 || true
+      - name: Upload both attempts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: natural-user-reproduce-${{ matrix.case_id }}
+          path: |
+            results/reproduce-78/${{ matrix.case_id }}/
+            !results/reproduce-78/**/sdk-repo/
+            !results/reproduce-78/**/sdk-source/
+            !results/reproduce-78/**/otel/raw/
+          if-no-files-found: warn
+          retention-days: 30
+
+  review:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      KUMA_API_KEY: ${{ secrets.KUMA_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: natural-user-reproduce-*
+          merge-multiple: true
+          path: artifact-results
+      - name: Build Chinese HTML review page
+        run: |
+          python agent_natural_user_cases/ten_cases/chat_review/build_reproduction_review.py \
+            artifact-results --output review-output
+      - name: Upload review page
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: natural-user-reproduce-78-review
+          path: review-output/
+          if-no-files-found: warn
+          retention-days: 30
