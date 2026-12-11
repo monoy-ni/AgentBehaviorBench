@@ -168,10 +168,15 @@ def main() -> int:
     environ = dict(os.environ)
     if not environ.get("KUMA_API_KEY"):
         environ["KUMA_API_KEY"] = env_value("KUMA_API_KEY")
+    case_dirs = {}
+    for summary_path in args.artifact_root.rglob("reproduction_summary.json"):
+        summary_value = load(summary_path)
+        if summary_value.get("case_id"):
+            case_dirs[summary_value["case_id"]] = summary_path.parent
     reviews = []
     for entry in matrix:
         case_id = entry["case_id"]
-        case_dir = args.artifact_root / case_id
+        case_dir = case_dirs.get(case_id, args.artifact_root / case_id)
         meta = cases.get(case_id, {"case_id": case_id, "agent": entry["agent"], "title": case_id, "category": "", "prompt_en": "", "prompt_zh": ""})
         summary = load(case_dir / "reproduction_summary.json") if (case_dir / "reproduction_summary.json").is_file() else {}
         attempts = [attempt_info(case_dir, index) for index in (1, 2)]

@@ -119,7 +119,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           pattern: natural-user-reproduce-*
-          merge-multiple: true
+          merge-multiple: false
           path: artifact-results
       - name: Build Chinese HTML review page
         run: |
