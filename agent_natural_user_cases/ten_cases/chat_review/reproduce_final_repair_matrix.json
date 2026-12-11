@@ -1,0 +1,72 @@
+[
+  {
+    "case_id": "datagen-D8",
+    "agent": "datagen",
+    "case_short": "D8",
+    "suite": "original",
+    "case_dir": "results/reproduce-78-smart-stage2/datagen-D8",
+    "missing_attempts": [
+      2
+    ]
+  },
+  {
+    "case_id": "readany-R5",
+    "agent": "readany",
+    "case_short": "R5",
+    "suite": "original",
+    "case_dir": "results/reproduce-78-smart-stage2/readany-R5",
+    "missing_attempts": [
+      2
+    ]
+  },
+  {
+    "case_id": "readany-R6",
+    "agent": "readany",
+    "case_short": "R6",
+    "suite": "original",
+    "case_dir": "results/reproduce-78-smart-stage2/readany-R6",
+    "missing_attempts": [
+      2
+    ]
+  },
+  {
+    "case_id": "saga-S6",
+    "agent": "saga",
+    "case_short": "S6",
+    "suite": "original",
+    "case_dir": "results/reproduce-78-smart-stage2/saga-S6",
+    "missing_attempts": [
+      2
+    ]
+  },
+  {
+    "case_id": "vibe-blog-V1",
+    "agent": "vibe-blog",
+    "case_short": "V1",
+    "suite": "original",
+    "case_dir": "results/reproduce-78-smart-stage2/vibe-blog-V1",
+    "missing_attempts": [
+      1
+    ]
+  },
+  {
+    "case_id": "vibe-blog-V8",
+    "agent": "vibe-blog",
+    "case_short": "V8",
+    "suite": "original",
+    "case_dir": "results/reproduce-78-smart-stage2/vibe-blog-V8",
+    "missing_attempts": [
+      2
+    ]
+  },
+  {
+    "case_id": "vibe-blog-V9",
+    "agent": "vibe-blog",
+    "case_short": "V9",
+    "suite": "original",
+    "case_dir": "results/reproduce-78-smart-stage2/vibe-blog-V9",
+    "missing_attempts": [
+      2
+    ]
+  }
+]
