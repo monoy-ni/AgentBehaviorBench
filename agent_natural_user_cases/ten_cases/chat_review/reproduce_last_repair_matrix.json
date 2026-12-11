@@ -1,0 +1,14 @@
+[
+  {
+    "case_id": "datagen-D8",
+    "agent": "datagen",
+    "case_short": "D8",
+    "suite": "original"
+  },
+  {
+    "case_id": "readany-R5",
+    "agent": "readany",
+    "case_short": "R5",
+    "suite": "original"
+  }
+]
