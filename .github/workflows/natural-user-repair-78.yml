@@ -6,6 +6,10 @@ on:
       source_run_id:
         description: Run ID of natural-user-reproduce-78
         required: true
+      previous_repair_run_id:
+        description: Optional earlier repair run whose completed artifacts should be inherited
+        required: false
+        default: ""
       model:
         description: Defuze model ID
         required: true
@@ -13,7 +17,7 @@ on:
       timeout:
         description: Per-attempt timeout in seconds
         required: true
-        default: "1800"
+        default: "600"
 
 permissions:
   contents: read
@@ -43,11 +47,23 @@ jobs:
           repository: ${{ github.repository }}
           merge-multiple: false
           path: source-artifacts
+      - uses: actions/download-artifact@v4
+        if: inputs.previous_repair_run_id != ''
+        continue-on-error: true
+        with:
+          pattern: natural-user-repair-*
+          run-id: ${{ inputs.previous_repair_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          merge-multiple: false
+          path: previous-repair-artifacts
       - id: scan
         name: Find incomplete reproduction attempts
         run: |
           python agent_natural_user_cases/ten_cases/chat_review/build_reproduction_matrix.py > /dev/null
-          python agent_natural_user_cases/ten_cases/chat_review/find_incomplete_reproduction.py source-artifacts --output incomplete.json > /dev/null
+          mkdir -p previous-repair-artifacts
+          python agent_natural_user_cases/ten_cases/chat_review/merge_reproduction_artifacts.py source-artifacts previous-repair-artifacts scan-artifacts
+          python agent_natural_user_cases/ten_cases/chat_review/find_incomplete_reproduction.py scan-artifacts --output incomplete.json > /dev/null
           echo "matrix=$(jq -c .incomplete incomplete.json)" >> "$GITHUB_OUTPUT"
           if [ "$(jq .count incomplete.json)" -gt 0 ]; then echo "has_work=true" >> "$GITHUB_OUTPUT"; else echo "has_work=false" >> "$GITHUB_OUTPUT"; fi
 
@@ -77,12 +93,27 @@ jobs:
         with:
           python-version: "3.12"
       - uses: actions/download-artifact@v4
+        if: inputs.previous_repair_run_id != ''
+        continue-on-error: true
+        with:
+          name: natural-user-repair-${{ matrix.case_id }}
+          run-id: ${{ inputs.previous_repair_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          path: case-artifact
+      - uses: actions/download-artifact@v4
         with:
           name: natural-user-reproduce-${{ matrix.case_id }}
           run-id: ${{ inputs.source_run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           repository: ${{ github.repository }}
-          path: case-artifact
+          path: source-case-artifact
+      - name: Select latest Case artifact
+        run: |
+          if [ ! -f case-artifact/reproduction_summary.json ]; then
+            rm -rf case-artifact
+            cp -a source-case-artifact case-artifact
+          fi
       - name: Install ABB and ATIF models
         run: |
           python -m venv .venv
@@ -113,8 +144,8 @@ jobs:
               --case-id '${{ matrix.case_id }}' \
               --attempt "$attempt" \
               --case-dir case-artifact \
-              --timeout '${{ inputs.timeout || '1800' }}' \
-              --retries 3 || true
+              --timeout '${{ inputs.timeout || '600' }}' \
+              --retries 2 || true
           done
       - name: Normalize artifact permissions
         if: always()
@@ -149,6 +180,16 @@ jobs:
           merge-multiple: false
           path: source-artifacts
       - uses: actions/download-artifact@v4
+        if: inputs.previous_repair_run_id != ''
+        continue-on-error: true
+        with:
+          pattern: natural-user-repair-*
+          run-id: ${{ inputs.previous_repair_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          merge-multiple: false
+          path: previous-repair-artifacts
+      - uses: actions/download-artifact@v4
         continue-on-error: true
         with:
           pattern: natural-user-repair-*
@@ -156,8 +197,9 @@ jobs:
           path: repair-artifacts
       - name: Merge original and repaired artifacts
         run: |
-          mkdir -p repair-artifacts
-          python agent_natural_user_cases/ten_cases/chat_review/merge_reproduction_artifacts.py source-artifacts repair-artifacts merged-artifacts
+          mkdir -p repair-artifacts previous-repair-artifacts
+          python agent_natural_user_cases/ten_cases/chat_review/merge_reproduction_artifacts.py source-artifacts previous-repair-artifacts base-artifacts
+          python agent_natural_user_cases/ten_cases/chat_review/merge_reproduction_artifacts.py base-artifacts repair-artifacts merged-artifacts
       - name: Build Chinese HTML review page
         run: |
           python agent_natural_user_cases/ten_cases/chat_review/build_reproduction_matrix.py > /dev/null
