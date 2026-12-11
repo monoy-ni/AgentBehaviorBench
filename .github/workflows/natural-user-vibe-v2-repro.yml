@@ -3,6 +3,10 @@ name: natural-user-vibe-v2-repro
 on:
   workflow_dispatch:
     inputs:
+      case_id:
+        description: VibeBlog Case ID
+        required: true
+        default: "V2"
       timeout:
         description: Per-attempt timeout in seconds
         required: true
@@ -20,7 +24,7 @@ jobs:
       max-parallel: 2
       matrix:
         attempt: [1, 2]
-    name: vibe-blog V2 attempt ${{ matrix.attempt }}
+    name: vibe-blog ${{ inputs.case_id }} attempt ${{ matrix.attempt }}
     env:
       ABB_MODEL_PROVIDER: defuze_server
       DEFUZE_MODEL_FAMILY: deepseek
@@ -52,10 +56,10 @@ jobs:
           ABB_MAX_PARALLEL_CASES=1
           ABB_MAX_PARALLEL_JUDGES=1
           EOF
-      - name: Run VibeBlog V2
+      - name: Run VibeBlog Case
         run: |
           source .venv/bin/activate
-          python agent_natural_user_cases/ten_cases/github_action_runner.py vibe-blog V2 --timeout '${{ inputs.timeout || '1800' }}' || true
+          python agent_natural_user_cases/ten_cases/github_action_runner.py vibe-blog '${{ inputs.case_id }}' --timeout '${{ inputs.timeout || '1800' }}' || true
       - name: Normalize artifact permissions
         if: always()
         run: sudo chmod -R a+rX results/natural-user-actions || true
@@ -63,9 +67,9 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: natural-user-vibe-v2-attempt-${{ matrix.attempt }}
+          name: natural-user-vibe-${{ inputs.case_id }}-attempt-${{ matrix.attempt }}
           path: |
-            results/natural-user-actions/vibe-blog/V2/
+            results/natural-user-actions/vibe-blog/${{ inputs.case_id }}/
             !results/natural-user-actions/**/sdk-repo/
             !results/natural-user-actions/**/sdk-source/
             !results/natural-user-actions/**/otel/raw/

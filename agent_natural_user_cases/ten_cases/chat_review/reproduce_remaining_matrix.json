@@ -1,0 +1,14 @@
+[
+  {
+    "case_id": "vibe-blog-V10",
+    "agent": "vibe-blog",
+    "case_short": "V10",
+    "suite": "original"
+  },
+  {
+    "case_id": "vibe-blog-V3",
+    "agent": "vibe-blog",
+    "case_short": "V3",
+    "suite": "original"
+  }
+]
