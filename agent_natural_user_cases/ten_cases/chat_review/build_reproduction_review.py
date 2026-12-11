@@ -66,10 +66,18 @@ def parse_cn_doc(agent: str, case_short: str) -> dict:
     if not match:
         return {}
     body = match.group("body")
-    def field(label: str) -> str:
-        found = re.search(rf"\*\*{re.escape(label)}[：:]\*\*\s*(.*?)(?=\n\s*\n|\n\*\*)", body, re.S)
-        return found.group(1).strip() if found else ""
-    return {"prompt_zh": field("用户提示"), "expected_zh": field("预期正确流程"), "failure_zh": field("可观察信号")}
+    def field(*labels: str) -> str:
+        for label in labels:
+            found = re.search(rf"\*\*{re.escape(label)}[：:]\*\*\s*(.*?)(?=\n\s*\n|\n\*\*)", body, re.S)
+            if found:
+                return found.group(1).strip()
+        return ""
+    return {
+        "prompt_zh": field("User prompt", "用户提示"),
+        "expected_zh": field("Expected correct process", "预期正确流程"),
+        "failure_zh": field("Observable signals", "可观察信号"),
+        "scene_zh": field("Scene", "场景"),
+    }
 
 
 def catalog() -> dict[str, dict]:
@@ -183,11 +191,18 @@ def main() -> int:
     parser.add_argument("artifact_root", type=Path)
     parser.add_argument("--output", type=Path, default=Path("review-output"))
     parser.add_argument("--case-ids", default="")
+    parser.add_argument("--skip-ai", action="store_true")
+    parser.add_argument("--suggestion-cache", type=Path)
     args = parser.parse_args()
     matrix = load(ROOT / "results" / "reproduce-78-matrix.json")
     selected = {item.strip() for item in args.case_ids.split(",") if item.strip()}
     if selected:
         matrix = [item for item in matrix if item["case_id"] in selected]
+    suggestion_cache = {}
+    if args.suggestion_cache and args.suggestion_cache.is_file():
+        cached = load(args.suggestion_cache)
+        for item in cached.get("cases", []):
+            suggestion_cache[item["case_id"]] = item.get("suggestion", {})
     cases = catalog()
     environ = dict(os.environ)
     if not environ.get("KUMA_API_KEY"):
@@ -209,14 +224,20 @@ def main() -> int:
             "summary": summary,
             "attempts": attempts,
         }
-        try:
-            suggestion = ask_model(payload, environ)
-        except Exception as exc:
-            suggestion = {"should_mark": False, "reason_zh": f"AI 标注失败：{type(exc).__name__}: {exc}", "confidence": "low", "reproduced": False}
+        cached_suggestion = suggestion_cache.get(case_id, {})
+        if cached_suggestion and not cached_suggestion.get("reason_zh", "").startswith("AI 标注失败"):
+            suggestion = cached_suggestion
+        elif args.skip_ai:
+            suggestion = {"should_mark": False, "reason_zh": "暂无 AI 建议，请人工审核。", "confidence": "low", "reproduced": False}
+        else:
+            try:
+                suggestion = ask_model(payload, environ)
+            except Exception:
+                suggestion = {"should_mark": False, "reason_zh": "AI 标注暂不可用（接口余额或网络限制），请人工审核。", "confidence": "low", "reproduced": False}
         reviews.append({
             "case_id": case_id,
             "agent": entry["agent"],
-            "title_zh": suggestion.get("title_zh") or meta.get("title") or case_id,
+            "title_zh": suggestion.get("title_zh") or meta.get("scene_zh") or meta.get("title") or case_id,
             "category": meta.get("category"),
             "category_zh": CATEGORY_ZH.get(meta.get("category"), meta.get("category", "")),
             "prompt_en": meta.get("prompt_en", ""),
