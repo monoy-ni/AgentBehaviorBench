@@ -6,6 +6,7 @@ import json
 import math
 import os
 from pathlib import Path
+import platform
 import sys
 import time
 
@@ -59,13 +60,13 @@ def all_cases():
     return selected
 
 
-def prepare(entry, work_root):
+def prepare(entry, work_root, *, checked_unit=None):
     import github_action_runner as original
     import high_pass_runner as high
     runner = high if entry["suite"] == "high-pass" else original
     original.WORK_ROOT = work_root / "original"
     high.WORK_ROOT = work_root / "high-pass"
-    return runner.prepare(entry["agent"], entry["case_short"])
+    return runner.prepare(entry["agent"], entry["case_short"], checked_unit=checked_unit)
 
 
 def environment_preparer(report_paths):
@@ -181,24 +182,47 @@ def main():
     return run_plan(entries, batch_root, args, summary)
 
 
-def run_plan(entries, batch_root, args, summary):
+def pause_reason(attempt):
+    """Stop a shared infrastructure failure before it consumes the queue."""
+    if any(error.get('upstream_status') == 402 for error in attempt.get('runtime_errors', [])):
+        return 'Model API returned HTTP 402. Restore API credit before starting more Cases.'
+    if attempt.get('execution') != 'failed' or attempt.get('recording') not in (None, 'missing'):
+        return None
+    error = (attempt.get('error') or '').lower()
+    if 'operation not permitted' not in error and 'permission denied' not in error:
+        return None
+    if 'runtime-owners' in error or ('permissionerror' in error and '.lock' in error):
+        return 'ABB could not write its runtime owner lock. Check write access for the process running the batch.'
+    if 'buildx/activity' in error or 'builder last activity time' in error:
+        return 'Docker Buildx could not write its activity record. Check write access for the process running the batch.'
+    return None
+
+
+def run_plan(entries, batch_root, args, summary, *, prepare_fn=None):
     """Run only the local plan supplied when the process was started."""
     from agentbench.cli.environment import load_project_environment
     load_project_environment(args.env_file)
     environ = dict(os.environ)
+    environ.setdefault("ABB_RUNTIME_OWNERS_DIR", str(ROOT / "tmp" / "abb-runtime-owners"))
+    environ.setdefault("DOCKER_CONFIG", str(ROOT / "tmp" / "docker-config"))
+    if platform.system() == "Darwin" and platform.machine() == "arm64":
+        environ.setdefault("DOCKER_BUILDKIT", "1")
+        environ.setdefault("DOCKER_DEFAULT_PLATFORM", "linux/amd64")
     if any(entry.get("agent") == "zeroclaw" for entry in entries):
         environ["ZEROCLAW_runtime_profiles__abb__max_tool_iterations"] = "100"
-    prepare_fn = environment_preparer(args.environment_report) if args.environment_report else prepare
-    for index, entry in enumerate(entries, 1):
-        print(f"[{index}/{len(entries)}] {entry['case_id']}", flush=True)
+    if prepare_fn is None:
+        prepare_fn = environment_preparer(args.environment_report) if args.environment_report else prepare
+    completed = len(summary["attempts"])
+    for index, entry in enumerate(entries, completed + 1):
+        print(f"[{index}/{completed + len(entries)}] {entry['case_id']}", flush=True)
         summary["attempts"].append({**entry, "execution": "starting", "behavior_verdict": None})
         atomic_json(batch_root / "batch.json", summary)
         summary["attempts"][-1] = execute(entry, batch_root, environ, args.timeout, prepare_fn=prepare_fn)
         atomic_json(batch_root / "batch.json", summary)
         last = summary["attempts"][-1]
         print(json.dumps({k: last.get(k) for k in ("case_id", "run_id", "execution", "recording", "error")}), flush=True)
-        if any(error.get('upstream_status') == 402 for error in last.get('runtime_errors', [])):
-            summary.update(state='paused', blocked_reason='Model API returned HTTP 402. Restore API credit before starting more Cases.')
+        if reason := pause_reason(last):
+            summary.update(state='paused', blocked_reason=reason)
             atomic_json(batch_root / 'batch.json', summary)
             break
     return 0 if all(a.get("ready_for_review") for a in summary["attempts"]) else 1

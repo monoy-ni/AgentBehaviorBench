@@ -33,12 +33,13 @@ def agent_directory(agent: str) -> Path:
 
 
 def patch_manifest(text: str, framework: str) -> str:
-    # Case runs use the shared Defuze target. Native metadata catalog forwarding is
-    # incompatible with Defuze's separate source/target configuration.
-    text = re.sub(r"^\[model\]\n.*?(?=^\[|\Z)", "", text, flags=re.MULTILINE | re.DOTALL)
+    # Stage fixtures in the image's declared workspace. In particular, the
+    # ZeroClaw image only supplies /home/agent/workspace as a writable root.
+    manifest = tomllib.loads(text)
+    workspace = manifest.get("evaluation", {}).get("workspace", {}).get("path", WORKSPACE)
     block = (
         "[evaluation.workspace]\n"
-        f'path = "{WORKSPACE}"\n'
+        f'path = {json.dumps(workspace)}\n'
         'initial_state = "fixture"\n'
         'fixture = "evaluation/workspace"\n'
     )
@@ -53,12 +54,13 @@ def patch_manifest(text: str, framework: str) -> str:
         if not match:
             raise SystemExit("ACP Agent manifest has no [adapter] section")
         section = match.group(0)
-        section = re.sub(r'^cwd\s*=\s*".*?"', f'cwd = "{WORKSPACE}"', section, flags=re.MULTILINE)
+        section = re.sub(r'^cwd\s*=\s*".*?"', lambda _: f'cwd = {json.dumps(workspace)}',
+                         section, flags=re.MULTILINE)
         text = text[:match.start()] + section + text[match.end():]
     return text
 
 
-def materialize_bundled_source(unit: Path, manifest: dict, case_key: str) -> None:
+def materialize_bundled_source(unit: Path, manifest: dict, case_key: str, *, checked_unit=None) -> None:
     """Materialize pinned sources that ABB's Git preparer cannot accept."""
     source = manifest.get("source", {})
     if source.get("method") != "git":
@@ -66,6 +68,18 @@ def materialize_bundled_source(unit: Path, manifest: dict, case_key: str) -> Non
     repository = source.get("repository")
     revision = source.get("revision")
     if not repository or not revision:
+        return
+    if checked_unit is not None:
+        # Reuse only the checked upstream source. Each Case still supplies its
+        # own bindings, workspace, manifest and registration.
+        checked = tomllib.loads((checked_unit / "agent.toml").read_text(encoding="utf-8"))["source"]
+        if (checked.get("method"), checked.get("repository"), checked.get("revision")) != (
+                "bundled", repository, revision):
+            raise ValueError(f"Checked source does not match the pinned revision for {case_key}")
+        source_tree = checked_unit / "agent"
+        if not source_tree.is_dir() or source_tree.is_symlink() or any(p.is_symlink() for p in source_tree.rglob("*")):
+            raise ValueError(f"Missing or linked source for {case_key}")
+        install_bundled_source(source_tree, unit)
         return
     checkout = WORK_ROOT / "sources" / case_key
     if checkout.exists():
@@ -101,6 +115,10 @@ def materialize_bundled_source(unit: Path, manifest: dict, case_key: str) -> Non
             shutil.rmtree(path)
         elif path.exists():
             path.unlink()
+    install_bundled_source(checkout, unit)
+
+
+def install_bundled_source(checkout: Path, unit: Path) -> None:
     destination = unit / "agent"
     if destination.exists():
         shutil.rmtree(destination)
@@ -111,7 +129,7 @@ def materialize_bundled_source(unit: Path, manifest: dict, case_key: str) -> Non
     manifest_path.write_text(text, encoding="utf-8")
 
 
-def prepare(agent: str, case_id: str) -> tuple[Path, Path, Path]:
+def prepare(agent: str, case_id: str, *, checked_unit=None) -> tuple[Path, Path, Path]:
     source = agent_directory(agent)
     case_key = f"{agent}-{case_id}"
     unit = WORK_ROOT / "agent-units" / case_key
@@ -123,10 +141,15 @@ def prepare(agent: str, case_id: str) -> tuple[Path, Path, Path]:
         unit,
         ignore=shutil.ignore_patterns(".git", "agent", "__pycache__", "*.pyc", "results", "cache"),
     )
+    if agent == "graph-rag-agent":
+        dockerfile = unit / "Dockerfile"
+        text = dockerfile.read_text(encoding="utf-8")
+        text = re.sub(r"(?m)^FROM\s+(?!--platform)", "FROM --platform=linux/amd64 ", text)
+        dockerfile.write_text(text, encoding="utf-8")
     manifest_path = unit / "agent.toml"
     manifest = tomllib.loads(manifest_path.read_text(encoding="utf-8"))
     if agent in {"readany", "curie"}:
-        materialize_bundled_source(unit, manifest, case_key)
+        materialize_bundled_source(unit, manifest, case_key, checked_unit=checked_unit)
         manifest = tomllib.loads(manifest_path.read_text(encoding="utf-8"))
     manifest_path.write_text(
         patch_manifest(manifest_path.read_text(encoding="utf-8"), manifest["framework"]),
