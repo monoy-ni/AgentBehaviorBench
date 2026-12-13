@@ -25,6 +25,25 @@ def main() -> int:
     } for item in cases]
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    fixture_rows = []
+    for item in cases:
+        if item["suite"] == "original":
+            fixture_root = ROOT / "agent_natural_user_cases" / "ten_cases" / "fixtures" / item["agent"] / item["case_short"]
+        else:
+            fixture_root = ROOT / "agent_natural_user_cases" / "ten_cases" / "high_pass_redesign" / "fixtures" / item["agent"] / item["case_short"]
+        files = sorted(path for path in fixture_root.rglob("*") if path.is_file()) if fixture_root.is_dir() else []
+        fixture_rows.append({
+            "case_id": item["case_id"],
+            "agent": item["agent"],
+            "suite": item["suite"],
+            "fixture_root": str(fixture_root),
+            "exists": fixture_root.is_dir(),
+            "file_count": len(files),
+            "total_bytes": sum(path.stat().st_size for path in files),
+            "files": [path.relative_to(fixture_root).as_posix() for path in files],
+        })
+    fixture_output = args.output.with_name(args.output.stem + "-fixtures.json")
+    fixture_output.write_text(json.dumps(fixture_rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     summary = {
         "total": len(rows),
         "original": sum(item["suite"] == "original" for item in cases),
@@ -34,6 +53,7 @@ def main() -> int:
     for item in cases:
         summary["by_agent"][item["agent"]] = summary["by_agent"].get(item["agent"], 0) + 1
     print(json.dumps(summary, ensure_ascii=False, indent=2))
+    print(f"Fixture manifest: {fixture_output}")
     return 0
 
 
